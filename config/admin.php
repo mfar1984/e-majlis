@@ -31,8 +31,8 @@ return [
             'promotions' => ['icon' => 'tag', 'actions' => $all, 'ready' => false],
         ],
         'events' => [
-            'events' => ['icon' => 'ring', 'actions' => $all, 'ready' => false],
-            'customers' => ['icon' => 'users', 'actions' => $all, 'ready' => false],
+            'events' => ['icon' => 'ring', 'actions' => $all, 'ready' => true],
+            'customers' => ['icon' => 'users', 'actions' => $all, 'ready' => true],
         ],
         'catalogue' => [
             'cards' => ['icon' => 'card', 'actions' => $all, 'ready' => true],

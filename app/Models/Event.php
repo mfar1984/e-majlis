@@ -40,6 +40,16 @@ class Event extends Model
         return $this->hasMany(Order::class);
     }
 
+    public function rsvps(): HasMany
+    {
+        return $this->hasMany(Rsvp::class);
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(Media::class);
+    }
+
     public function coveredBy(): BelongsTo
     {
         return $this->belongsTo(Order::class, 'covered_by');

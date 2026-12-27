@@ -1,15 +1,12 @@
 import { Link, useForm } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { inShell, Page } from '../layout';
 import { useText } from '../lib';
-import { CustomerFields, EventFields } from '../people';
-import type { EventType, NewCustomer, NewEvent } from '../people';
-import { moodIcon, money, phoneText } from '../sales';
-import type { Contact, EventBrief } from '../sales';
-import { Avatar, Card, Chip, Field, Icon, TextArea } from '../ui';
+import { CustomerFields, EventFields, Finder, PersonLine } from '../people';
+import type { EventType, NewCustomer, NewEvent, OwnEvent, Person } from '../people';
+import { moodIcon, money } from '../sales';
+import { Card, Chip, Field, Icon, TextArea } from '../ui';
 
-type OwnEvent = EventBrief & { card: string | null };
-type Person = Contact & { events: OwnEvent[] };
 type Design = { slug: string; name: string; code: string; price: number; thumb: string | null };
 type Plan = { key: string; price: number; days: number; events: number };
 type Props = { customer: Person | null; event: OwnEvent | null; types: EventType[]; cards: Design[]; plans: Plan[]; addons: { key: string; price: number }[]; locales: Record<string, string> };
@@ -18,52 +15,6 @@ type Form = {
     customer_id: number | null; customer: NewCustomer; event_id: number | null; event: NewEvent;
     card: string | null; plan: string | null; addons: string[]; discount: string; note: string;
 };
-
-/** Cari pelanggan sedia ada, supaya seorang pelanggan tidak didaftarkan dua kali. */
-function Finder({ onPick }: { onPick: (person: Person) => void }) {
-    const { t } = useText();
-    const [text, setText] = useState('');
-    const [found, setFound] = useState<Person[] | null>(null);
-
-    useEffect(() => {
-        const query = text.trim();
-
-        if (query.length < 2) {
-            setFound(null);
-
-            return;
-        }
-
-        const abort = new AbortController();
-        const wait = setTimeout(() => {
-            fetch(`/admin/orders/customers?q=${encodeURIComponent(query)}`, { signal: abort.signal, headers: { Accept: 'application/json' } })
-                .then((reply) => (reply.ok ? reply.json() : []))
-                .then(setFound, () => undefined);
-        }, 250);
-
-        return () => {
-            clearTimeout(wait);
-            abort.abort();
-        };
-    }, [text]);
-
-    return (
-        <>
-            <input className="text" type="search" value={text} placeholder={t('orders.find_customer')} aria-label={t('orders.find_customer')} onChange={(event) => setText(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()} />
-            {found && (
-                <div className="picks">
-                    {found.map((person) => (
-                        <button key={person.id} type="button" onClick={() => onPick(person)}>
-                            <Avatar name={person.name} />
-                            <span className="twin"><b>{person.name}</b><small>{[phoneText(person.phone), person.email].filter(Boolean).join(', ')}</small></span>
-                        </button>
-                    ))}
-                    {found.length === 0 && <p className="note">{t('orders.not_found')}</p>}
-                </div>
-            )}
-        </>
-    );
-}
 
 export default function OrderForm({ customer, event, types, cards, plans, addons, locales }: Props) {
     const { t, format } = useText();
@@ -111,14 +62,10 @@ export default function OrderForm({ customer, event, types, cards, plans, addons
                         <Card title={t('orders.customer')} icon="user">
                             <div className="box fields">
                                 {person ? (
-                                    <div className="picked">
-                                        <Avatar name={person.name} />
-                                        <span className="twin"><b>{person.name}</b><small>{[phoneText(person.phone), person.email].filter(Boolean).join(', ')}</small></span>
-                                        <button type="button" className="button" onClick={() => pick(null)}>{t('orders.change')}</button>
-                                    </div>
+                                    <PersonLine person={person} onChange={() => pick(null)} />
                                 ) : (
                                     <>
-                                        <Finder onPick={pick} />
+                                        <Finder url="/admin/orders/customers" onPick={pick} />
                                         <p className="note">{t('orders.or_new')}</p>
                                         <CustomerFields data={data.customer} locales={locales} errors={errors} prefix="customer." onChange={(value) => setData('customer', value)} />
                                     </>

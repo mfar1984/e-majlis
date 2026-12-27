@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\CardController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\HallController;
 use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\InvitationController;
@@ -81,6 +83,37 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::get('/export', 'export')->middleware('can.do:transactions.view,special.export')->name('transactions.export');
         Route::post('/webhook', 'connect')->middleware(['can.do:integrations.edit', 'throttle:5,1'])->name('transactions.webhook');
         Route::post('/webhook/{call}/retry', 'retry')->middleware('can.do:transactions.view,orders.edit')->name('transactions.retry');
+    });
+
+    Route::controller(EventController::class)->prefix('events')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:events.view')->name('events');
+        Route::get('/create', 'create')->middleware('can.do:events.add')->name('events.create');
+        Route::get('/customers', 'customers')->middleware('can.do:events.add')->name('events.customers');
+        Route::post('/', 'store')->middleware('can.do:events.add');
+
+        Route::scopeBindings()->prefix('{event}')->group(function () {
+            Route::get('/', 'show')->middleware('can.do:events.view')->name('events.show');
+            Route::put('/', 'update')->middleware('can.do:events.edit');
+            Route::delete('/', 'destroy')->middleware('can.do:events.delete');
+            Route::put('/card', 'updateCard')->middleware('can.do:events.edit')->name('events.card');
+            Route::put('/seating', 'updateSeating')->middleware('can.do:events.edit')->name('events.seating');
+            Route::post('/rsvps', 'storeRsvp')->middleware('can.do:events.edit')->name('events.rsvps');
+            Route::put('/rsvps/{rsvp}', 'updateRsvp')->middleware('can.do:events.edit')->name('events.rsvp');
+            Route::delete('/rsvps/{rsvp}', 'destroyRsvp')->middleware('can.do:events.edit');
+            Route::get('/media/{media}', 'media')->middleware('can.do:events.view,special.photos')->name('events.media');
+            Route::post('/media/{media}/hide', 'hideMedia')->middleware('can.do:events.edit,special.photos')->name('events.media.hide');
+            Route::delete('/media/{media}', 'destroyMedia')->middleware('can.do:events.delete,special.photos');
+        });
+    });
+
+    Route::controller(CustomerController::class)->prefix('customers')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:customers.view')->name('customers');
+        Route::get('/export', 'export')->middleware('can.do:customers.view,special.export')->name('customers.export');
+        Route::post('/', 'store')->middleware('can.do:customers.add');
+        Route::get('/{customer}', 'show')->middleware('can.do:customers.view')->name('customers.show');
+        Route::put('/{customer}', 'update')->middleware('can.do:customers.edit');
+        Route::post('/{customer}/block', 'block')->middleware('can.do:customers.edit')->name('customers.block');
+        Route::delete('/{customer}', 'destroy')->middleware('can.do:customers.delete');
     });
 
     Route::controller(CardController::class)->prefix('cards')->group(function () {

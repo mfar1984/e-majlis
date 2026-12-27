@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { useText } from './lib';
-import { Card, Field, Icon, Select } from './ui';
+import { Card, Field, Icon, Select, Switch } from './ui';
 
 /* Ukuran kanvas mesti sama dengan App\Support\FloorItems. */
 const WIDTH = 1200;
@@ -9,7 +9,7 @@ const HEIGHT = 860;
 const STEP = 10;
 
 export type Shape = 'round' | 'square' | 'long';
-export type Table = { id: string; kind: 'table'; shape: Shape; label: string; seats: number; role: 'guest' | 'vip' | 'main'; x: number; y: number; turn: number };
+export type Table = { id: string; kind: 'table'; shape: Shape; label: string; seats: number; role: 'guest' | 'vip' | 'main'; x: number; y: number; turn: number; reserved?: boolean };
 export type Marker = { id: string; kind: 'marker'; what: string; x: number; y: number; turn: number };
 export type FloorItem = Table | Marker;
 export type FloorDefaults = { round_seats: number; square_seats: number; long_seats: number; markers: string[]; seat_numbers: boolean; lock_reserved: boolean };
@@ -85,7 +85,7 @@ function newLabel(items: FloorItem[], prefix: string) {
     for (let n = 1; ; n++) if (!used.has(`${prefix}${n}`.toLowerCase())) return `${prefix}${n}`;
 }
 
-function Seats({ table }: { table: Table }) {
+function Seats({ table, taken }: { table: Table; taken: number }) {
     const [width, height] = bodyOf(table);
     const spots: [number, number][] = [];
 
@@ -110,10 +110,10 @@ function Seats({ table }: { table: Table }) {
         }
     }
 
-    return spots.map(([x, y], i) => <circle key={i} className="seat" cx={x} cy={y} r="6" />);
+    return spots.map(([x, y], i) => <circle key={i} className={i < taken ? 'seat taken' : 'seat'} cx={x} cy={y} r="6" />);
 }
 
-export function Shape({ item, bare, note }: { item: FloorItem; bare?: boolean; note?: string }) {
+export function Shape({ item, bare, taken }: { item: FloorItem; bare?: boolean; taken?: number }) {
     const { t } = useText();
     const [width, height] = bodyOf(item);
 
@@ -126,16 +126,19 @@ export function Shape({ item, bare, note }: { item: FloorItem; bare?: boolean; n
         );
     }
 
+    const note = item.reserved ? t('events.reserved') : taken === undefined ? item.seats : `${taken}/${item.seats}`;
+    const look = `top ${item.role} ${item.reserved ? 'reserved' : taken && taken >= item.seats ? 'full' : ''}`;
+
     return (
         <>
             <g transform={`rotate(${item.turn})`}>
-                <Seats table={item} />
-                {item.shape === 'round' ? <circle className={`top ${item.role}`} r={width / 2} /> : <rect className={`top ${item.role}`} x={-width / 2} y={-height / 2} width={width} height={height} rx="5" />}
+                <Seats table={item} taken={taken ?? 0} />
+                {item.shape === 'round' ? <circle className={look} r={width / 2} /> : <rect className={look} x={-width / 2} y={-height / 2} width={width} height={height} rx="5" />}
             </g>
             {!bare && (
                 <>
-                    <text className="name" dy={item.shape === 'long' && !item.turn ? 6 : 0}>{item.label}{item.shape === 'long' && !item.turn && `  ${note ?? item.seats}`}</text>
-                    {(item.shape !== 'long' || item.turn !== 0) && <text className="number" dy="19">{note ?? item.seats}</text>}
+                    <text className={look.replace('top', 'name')} dy={item.shape === 'long' && !item.turn ? 6 : 0}>{item.label}{item.shape === 'long' && !item.turn && `  ${note}`}</text>
+                    {(item.shape !== 'long' || item.turn !== 0) && <text className={look.replace('top', 'number')} dy="19">{note}</text>}
                 </>
             )}
         </>
@@ -153,9 +156,12 @@ export const FloorSketch = ({ items, box = `0 0 ${WIDTH} ${HEIGHT}` }: { items: 
     </svg>
 );
 
-type EditorProps = { items: FloorItem[]; defaults: FloorDefaults; locked: boolean; error?: string; onChange: (items: FloorItem[]) => void; children?: ReactNode };
+/** Untuk majlis sebenar: tetamu di setiap meja, dan keluarga yang sedang dipilih untuk didudukkan. */
+export type Seating = { taken: Record<string, number>; picked: { pax: number } | null; onSeat: (table: Table) => void; panel: (table: Table) => ReactNode };
 
-export function FloorEditor({ items, defaults, locked, error, onChange, children }: EditorProps) {
+type EditorProps = { items: FloorItem[]; defaults: FloorDefaults; locked: boolean; error?: string; seating?: Seating; aside?: ReactNode; onChange: (items: FloorItem[]) => void; children?: ReactNode };
+
+export function FloorEditor({ items, defaults, locked, error, seating, aside, onChange, children }: EditorProps) {
     const { t } = useText();
     const [chosen, setChosen] = useState<string | null>(null);
     const [past, setPast] = useState<FloorItem[][]>([]);
@@ -226,7 +232,21 @@ export function FloorEditor({ items, defaults, locked, error, onChange, children
 
     const point = (event: PointerEvent) => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.current!.getScreenCTM()!.inverse());
 
+    const free = (item: FloorItem) => Boolean(seating?.picked && item.kind === 'table' && !item.reserved && item.seats - (seating.taken[item.id] ?? 0) >= seating.picked.pax);
+
+    // Apabila satu keluarga dipilih, ketikan pada meja mendudukkan mereka dan bukan menggerakkan meja.
+    const seat = (item: FloorItem) => {
+        if (!seating?.picked || item.kind !== 'table') return false;
+
+        setChosen(item.id);
+        seating.onSeat(item);
+
+        return true;
+    };
+
     const grab = (event: PointerEvent<SVGGElement>, item: FloorItem) => {
+        if (!locked && seat(item)) return;
+
         setChosen(item.id);
         if (locked || event.button !== 0) return;
 
@@ -262,7 +282,7 @@ export function FloorEditor({ items, defaults, locked, error, onChange, children
 
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            setChosen(item.id);
+            if (locked || !seat(item)) setChosen(item.id);
         } else if (!locked && move) {
             event.preventDefault();
             setChosen(item.id);
@@ -283,14 +303,20 @@ export function FloorEditor({ items, defaults, locked, error, onChange, children
                 title={t('halls.plan')}
                 icon="plan"
                 aside={!locked && (
-                    <button type="button" className="button" disabled={past.length === 0} onClick={undo}>
-                        <Icon name="undo" />
-                        {t('halls.undo')}
-                    </button>
+                    <span className="row">
+                        {aside}
+                        <button type="button" className="button" disabled={past.length === 0} onClick={undo}>
+                            <Icon name="undo" />
+                            {t('halls.undo')}
+                        </button>
+                    </span>
                 )}
                 footer={
                     <>
-                        <span>{t('halls.summary', { tables: tables.length, seats: tables.reduce((sum, item) => sum + (item.kind === 'table' ? item.seats : 0), 0) })}</span>
+                        <span>
+                            {t('halls.summary', { tables: tables.length, seats: tables.reduce((sum, item) => sum + (item.kind === 'table' ? item.seats : 0), 0) })}
+                            {seating && `, ${t('events.taken', { n: Object.values(seating.taken).reduce((sum, count) => sum + count, 0) })}`}
+                        </span>
                         {full ? <b className="error">{t('halls.full')}</b> : clashing.size > 0 ? <b className="error">{t('halls.overlap')}</b> : !locked && <span className="wide">{t('halls.plan_hint')}</span>}
                     </>
                 }
@@ -307,19 +333,19 @@ export function FloorEditor({ items, defaults, locked, error, onChange, children
                         {items.map((item) => (
                             <g
                                 key={item.id}
-                                className={`item ${item.id === chosen ? 'on' : ''} ${clashing.has(item.id) ? 'clash' : ''}`}
+                                className={`item ${item.id === chosen ? 'on' : ''} ${clashing.has(item.id) ? 'clash' : ''} ${free(item) ? 'free' : ''}`}
                                 transform={`translate(${item.x} ${item.y})`}
                                 tabIndex={0}
                                 role="button"
                                 aria-pressed={item.id === chosen}
-                                aria-label={item.kind === 'table' ? `${t('halls.table_title', { name: item.label })}, ${item.seats}` : t(`halls.marker.${item.what}`)}
+                                aria-label={item.kind === 'table' ? `${t('halls.table_title', { name: item.label })}, ${seating ? `${seating.taken[item.id] ?? 0}/` : ''}${item.seats}` : t(`halls.marker.${item.what}`)}
                                 onPointerDown={(event) => grab(event, item)}
                                 onPointerMove={drag}
                                 onPointerUp={drop}
                                 onPointerCancel={drop}
                                 onKeyDown={(event) => keys(event, item)}
                             >
-                                <Shape item={item} />
+                                <Shape item={item} taken={seating && (seating.taken[item.id] ?? 0)} />
                             </g>
                         ))}
                     </svg>
@@ -352,6 +378,10 @@ export function FloorEditor({ items, defaults, locked, error, onChange, children
                                                         {ROLES.map((key) => <option key={key} value={key}>{t(`halls.roles.${key}`)}</option>)}
                                                     </Select>
                                                 </div>
+                                                {seating && (
+                                                    <Switch label={t('events.reserve')} about={t('events.reserve_about')} checked={Boolean(selected.reserved)} onChange={(on) => patch({ reserved: on })} />
+                                                )}
+                                                {seating?.panel(selected)}
                                             </>
                                         )}
                                         <div className="row">

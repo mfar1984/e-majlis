@@ -57,6 +57,35 @@ class People
     }
 
     /**
+     * Carian pelanggan untuk borang tempahan dan majlis, supaya seorang pelanggan tidak didaftarkan dua kali.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function search(string $text): array
+    {
+        return trim($text) === '' ? [] : Customer::query()->whereNull('blocked_at')
+            ->whereAny(['name', 'email', 'phone'], 'like', '%'.trim($text).'%')
+            ->with(['events' => fn ($events) => $events->latest('id')->limit(10)])
+            ->orderBy('name')->limit(8)->get()->map(self::person(...))->all();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function contact(Customer $customer): array
+    {
+        return $customer->only(['id', 'name', 'email', 'phone', 'locale']);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function person(Customer $customer): array
+    {
+        return [...self::contact($customer), 'events' => $customer->events->map(fn (Event $event) => [...self::brief($event), 'card' => $event->card])];
+    }
+
+    /**
      * Pilihan jenis majlis untuk borang, dengan ikon mengikut suasananya.
      *
      * @return array<int, array{key: string, name: string, mood: string}>

@@ -62,7 +62,7 @@ class OrderController extends Controller
         $customer = $event?->customer ?? Customer::query()->find($request->integer('customer'));
 
         return Inertia::render('OrderForm', [
-            'customer' => $customer ? $this->person($customer) : null,
+            'customer' => $customer ? People::person($customer) : null,
             'event' => $event ? [...People::brief($event), 'card' => $event->card] : null,
             'types' => People::types(),
             'cards' => People::cards(),
@@ -72,17 +72,9 @@ class OrderController extends Controller
         ]);
     }
 
-    /**
-     * Carian pelanggan untuk borang tempahan baharu.
-     */
     public function customers(Request $request): array
     {
-        $text = trim((string) $request->string('q'));
-
-        return $text === '' ? [] : Customer::query()->whereNull('blocked_at')
-            ->whereAny(['name', 'email', 'phone'], 'like', "%$text%")
-            ->with(['events' => fn ($events) => $events->latest('id')->limit(10)])
-            ->orderBy('name')->limit(8)->get()->map($this->person(...))->all();
+        return People::search((string) $request->string('q'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -152,7 +144,7 @@ class OrderController extends Controller
                 'url' => $order->url(),
                 'eventsLeft' => $order->eventsLeft(),
             ],
-            'customer' => $this->contact($order->customer),
+            'customer' => People::contact($order->customer),
             'event' => People::brief($order->event),
             'payments' => $order->payments->map(fn (Payment $payment) => [...TransactionController::row($payment->setRelation('order', $order)), 'refundable' => $payment->refundable()]),
             'chip' => $chip->ready(),
@@ -290,21 +282,5 @@ class OrderController extends Controller
             ->when(self::TABS[$this->tab($request)], fn (Builder $query, array $states) => $query->whereIn('status', $states))
             ->when(trim((string) $request->string('q')), fn (Builder $query, string $text) => $query->search($text))
             ->orderByDesc('id');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function contact(Customer $customer): array
-    {
-        return $customer->only(['id', 'name', 'email', 'phone', 'locale']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function person(Customer $customer): array
-    {
-        return [...$this->contact($customer), 'events' => $customer->events->map(fn (Event $event) => [...People::brief($event), 'card' => $event->card])];
     }
 }

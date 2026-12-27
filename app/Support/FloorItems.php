@@ -37,10 +37,11 @@ class FloorItems
             'items.*.label' => ['required_if:items.*.kind,table', 'string', 'max:12', 'distinct:ignore_case'],
             'items.*.seats' => ['required_if:items.*.kind,table', 'integer:strict', 'between:1,30'],
             'items.*.role' => ['required_if:items.*.kind,table', Rule::in(self::ROLES)],
+            'items.*.reserved' => ['sometimes', 'boolean:strict'],
         ], ['items.*.label.distinct' => __('admin.halls.label_taken'), 'items.*.label.required_if' => __('admin.halls.label_empty')])['items'];
 
         return array_map(fn (array $item) => $item['kind'] === 'table'
-            ? ['id' => $item['id'], 'kind' => 'table', 'shape' => $item['shape'], 'label' => $item['label'], 'seats' => $item['seats'], 'role' => $item['role'], 'x' => $item['x'], 'y' => $item['y'], 'turn' => $item['turn']]
+            ? ['id' => $item['id'], 'kind' => 'table', 'shape' => $item['shape'], 'label' => $item['label'], 'seats' => $item['seats'], 'role' => $item['role'], 'x' => $item['x'], 'y' => $item['y'], 'turn' => $item['turn'], ...($item['reserved'] ?? false) ? ['reserved' => true] : []]
             : ['id' => $item['id'], 'kind' => 'marker', 'what' => $item['what'], 'x' => $item['x'], 'y' => $item['y'], 'turn' => $item['turn']], $items);
     }
 

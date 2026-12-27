@@ -1,9 +1,15 @@
+import { useEffect, useState } from 'react';
 import { useText } from './lib';
-import { Field, Select } from './ui';
+import { phoneText } from './sales';
+import type { Contact, EventBrief } from './sales';
+import { Avatar, Field, Select } from './ui';
 
 export type NewCustomer = { name: string; email: string; phone: string; locale: string };
 export type NewEvent = { name: string; type: string; date: string; time: string; venue: string };
 export type EventType = { key: string; name: string; mood: string };
+
+export type OwnEvent = EventBrief & { card: string | null };
+export type Person = Contact & { events: OwnEvent[] };
 
 type Errors = Record<string, string | undefined>;
 
@@ -36,6 +42,64 @@ export function EventFields({ data, types, errors, prefix = '', disabled, onChan
             <div className="whole">
                 <Field label={t('events.venue')} maxLength={200} disabled={disabled} value={data.venue} error={errors[`${prefix}venue`]} onChange={(event) => onChange({ ...data, venue: event.target.value })} />
             </div>
+        </div>
+    );
+}
+
+/** Cari pelanggan sedia ada, supaya seorang pelanggan tidak didaftarkan dua kali. */
+export function Finder({ url, onPick }: { url: string; onPick: (person: Person) => void }) {
+    const { t } = useText();
+    const [text, setText] = useState('');
+    const [found, setFound] = useState<Person[] | null>(null);
+
+    useEffect(() => {
+        const query = text.trim();
+
+        if (query.length < 2) {
+            setFound(null);
+
+            return;
+        }
+
+        const abort = new AbortController();
+        const wait = setTimeout(() => {
+            fetch(`${url}?q=${encodeURIComponent(query)}`, { signal: abort.signal, headers: { Accept: 'application/json' } })
+                .then((reply) => (reply.ok ? reply.json() : []))
+                .then(setFound, () => undefined);
+        }, 250);
+
+        return () => {
+            clearTimeout(wait);
+            abort.abort();
+        };
+    }, [text, url]);
+
+    return (
+        <>
+            <input className="text" type="search" value={text} placeholder={t('orders.find_customer')} aria-label={t('orders.find_customer')} onChange={(event) => setText(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()} />
+            {found && (
+                <div className="picks">
+                    {found.map((person) => (
+                        <button key={person.id} type="button" onClick={() => onPick(person)}>
+                            <Avatar name={person.name} />
+                            <span className="twin"><b>{person.name}</b><small>{[phoneText(person.phone), person.email].filter(Boolean).join(', ')}</small></span>
+                        </button>
+                    ))}
+                    {found.length === 0 && <p className="note">{t('orders.not_found')}</p>}
+                </div>
+            )}
+        </>
+    );
+}
+
+export function PersonLine({ person, onChange }: { person: Contact; onChange?: () => void }) {
+    const { t } = useText();
+
+    return (
+        <div className="picked">
+            <Avatar name={person.name} />
+            <span className="twin"><b>{person.name}</b><small>{[phoneText(person.phone), person.email].filter(Boolean).join(', ')}</small></span>
+            {onChange && <button type="button" className="button" onClick={onChange}>{t('orders.change')}</button>}
         </div>
     );
 }
