@@ -24,6 +24,15 @@ return [
         'zh' => ['prefix' => 'zh', 'html' => 'zh-Hans', 'label' => '中文', 'name' => '中文', 'og' => 'zh_CN'],
     ],
 
+    // Jenis majlis di hero. Warnanya mengubah latar, kad dan taburan hero. Butang laman kekal terracotta.
+    'events' => [
+        'wedding' => ['accent' => '#B85D3B', 'soft' => '#EFCDBD', 'shape' => 'petal', 'main' => 'merenjis', 'focus' => '78% 50%', 'shot' => 'akad', 'side' => 'tabur'],
+        'engagement' => ['accent' => '#A8475F', 'soft' => '#F0CBD2', 'shape' => 'petal', 'main' => 'sarung', 'focus' => '28% 0%', 'shot' => 'cincin', 'side' => 'tangan'],
+        'aqiqah' => ['accent' => '#4A6741', 'soft' => '#CFDDC4', 'shape' => 'dot', 'main' => 'tapak', 'focus' => '50% 50%', 'shot' => 'bayi', 'side' => 'ungu'],
+        'graduation' => ['accent' => '#3F5A7D', 'soft' => '#C6D4E4', 'shape' => 'paper', 'main' => 'topi', 'focus' => '50% 60%', 'shot' => 'jubah', 'side' => 'graduan'],
+        'corporate' => ['accent' => '#8A6426', 'soft' => '#EAD7AC', 'shape' => 'paper', 'main' => 'lampu', 'focus' => '50% 50%', 'shot' => 'jamuan', 'side' => 'meja'],
+    ],
+
     // Laluan blueprint yang belum dibina. Buang daripada senarai apabila halamannya siap.
     'upcoming' => [
         'korporat' => 'nav.corporate',

@@ -9,7 +9,8 @@
     "devDependencies": {
         "@fontsource-variable/jetbrains-mono": "^6.0.0",
         "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
-        "@fontsource/instrument-serif": "^6.0.0",
+        "@fontsource/noto-serif-sc": "^6.0.0",
+        "@fontsource/playfair-display": "^6.0.0",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",

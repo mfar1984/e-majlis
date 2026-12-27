@@ -29,10 +29,10 @@
     <meta name="theme-color" content="#FAF8F5">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <script>document.documentElement.classList.add('js')</script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', ...(app()->getLocale() === 'zh' ? ['resources/css/zh.css'] : [])])
 </head>
 <body class="bg-cream font-sans text-ink antialiased">
-    <a href="#kandungan" class="btn btn-ink fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">{{ __('nav.skip') }}</a>
+    <a href="#kandungan" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">{{ __('nav.skip') }}</a>
     <x-marketing.navbar :page="$page" />
     <main id="kandungan">{{ $slot }}</main>
     <x-marketing.footer />

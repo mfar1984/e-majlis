@@ -2,38 +2,56 @@ import { calm } from './motion';
 
 const FILM = 15;
 
-/** Babak hero: [langkah, tempoh ms]. Imbas sekali, kemudian tiga gambar. */
-const SHOT = [[3, 1100], [4, 350], [5, 1900]];
-const TIMELINE = [[0, 700, 0], [1, 2300, 0], [2, 1000, 0], ...[0, 1, 2].flatMap((shot) => SHOT.map(([step, ms]) => [step, ms, shot])), [5, 2600, 2]];
+/** Hero: [langkah, tempoh ms] untuk satu jenis majlis. Jumlahnya sama dengan animasi "maju" dalam CSS. */
+const TIMELINE = [[0, 700], [1, 1700], [2, 900], [3, 1200], [4, 300], [5, 3600]];
 
-export const scene = () => ({
-    step: 5, shot: 2, playing: false, ready: false, at: 0, timer: null, visible: true,
+/** Imbas, tangkap, cetak. Kemudian bertukar kepada jenis majlis seterusnya. */
+export const stage = (total) => ({
+    at: 0, step: 5, shape: 'petal', playing: false, ready: false, visible: true, timer: null, beat: 0,
     init() {
+        this.dress(0);
         if (calm()) return;
         this.ready = this.playing = true;
-        this.$el.classList.add('hidup');
         new IntersectionObserver(([entry]) => {
             this.visible = entry.isIntersecting;
-            this.schedule();
+            this.run();
         }).observe(this.$el);
     },
-    get left() {
-        return FILM - this.shot - (this.step >= 4 ? 1 : 0);
+    /** Pakaikan warna, bentuk taburan dan gambar untuk majlis ini, dan muatkan gambar majlis berikutnya. */
+    dress(index) {
+        const { accent, soft, shape } = this.$root.querySelectorAll('.tabs button')[index].dataset;
+        this.at = index;
+        this.shape = shape;
+        this.$root.style.setProperty('--accent', accent);
+        this.$root.style.setProperty('--soft', soft);
+        [index, (index + 1) % total].forEach((n) => this.$root.querySelectorAll('.stage-arch, .stage-side, .stage-shot, .stage-cam').forEach((layer) => {
+            const image = layer.querySelectorAll('img')[n];
+            if (image.dataset.src) image.src = image.dataset.src;
+            delete image.dataset.src;
+        }));
     },
-    schedule() {
+    run() {
         clearTimeout(this.timer);
-        if (! this.playing || ! this.visible) return;
-        const [step, ms, shot] = TIMELINE[this.at];
+        const moving = this.playing && this.visible;
+        this.$root.dataset.lari = moving && this.beat === 0 ? 'ya' : moving ? this.$root.dataset.lari : '';
+        if (! moving) return;
+        const [step, ms] = TIMELINE[this.beat];
         this.step = step;
-        this.shot = shot;
         this.timer = setTimeout(() => {
-            this.at = (this.at + 1) % TIMELINE.length;
-            this.schedule();
+            this.beat = (this.beat + 1) % TIMELINE.length;
+            if (this.beat === 0) this.dress((this.at + 1) % total);
+            this.run();
         }, ms);
+    },
+    choose(index) {
+        this.dress(index);
+        this.beat = 0;
+        this.step = 5;
+        this.run();
     },
     toggle() {
         this.playing = ! this.playing;
-        this.schedule();
+        this.run();
     },
 });
 

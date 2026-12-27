@@ -1,0 +1,1 @@
+<svg {{ $attributes->merge(['class' => 'shrink-0']) }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">@for ($i = 0; $i < 8; $i++)<ellipse cx="12" cy="5.5" rx="2" ry="4.6" transform="rotate({{ $i * 45 }} 12 12)"/>@endfor</svg>

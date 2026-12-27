@@ -18,7 +18,7 @@ class LandingPageTest extends TestCase
         return [
             'BM' => ['/', 'ms', 'Majlis anda, dilihat dari setiap meja'],
             'EN' => ['/en', 'en', 'Your event, seen from every table'],
-            '中文' => ['/zh', 'zh-Hans', '从每一桌，看见您的喜宴'],
+            '中文' => ['/zh', 'zh-Hans', '从每一桌，看见您的盛会'],
         ];
     }
 
