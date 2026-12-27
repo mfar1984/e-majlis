@@ -337,19 +337,7 @@ class Sales
 
     public function sendReceipt(Order $order): bool
     {
-        if (! $order->customer->email || in_array(config('mail.default'), ['log', 'array'], true) && ! app()->runningUnitTests()) {
-            return false;
-        }
-
-        try {
-            $order->customer->notify(new Receipt($order));
-
-            return true;
-        } catch (Throwable $error) {
-            report($error);
-
-            return false;
-        }
+        return Post::send($order->customer, new Receipt($order));
     }
 
     private function finishRefund(Payment $refund, ?string $reference): void

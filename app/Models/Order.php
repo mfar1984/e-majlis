@@ -88,7 +88,7 @@ class Order extends Model
      */
     public function url(): string
     {
-        return lroute('tempahan', ['token' => $this->token], isset(site_locales()[$this->customer->locale]) ? $this->customer->locale : 'ms');
+        return lroute('tempahan', ['token' => $this->token], $this->customer->preferredLocale());
     }
 
     /**

@@ -465,7 +465,7 @@ export function Payment({ event, data }: { event: EventHead; data: { orders: Ord
             icon="cart"
             aside={me.may('orders.add') && <Link className="button" href={`/admin/orders/create?event=${event.id}`}><Icon name="plus" />{t('orders.add')}</Link>}
         >
-            <OrderList brief orders={data.orders} empty={t('events.no_orders')} />
+            <OrderList brief="own" orders={data.orders} empty={t('events.no_orders')} />
         </Card>
     );
 }

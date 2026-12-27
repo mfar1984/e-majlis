@@ -12,6 +12,7 @@ use App\Support\Audit;
 use App\Support\Chip;
 use App\Support\Csv;
 use App\Support\People;
+use App\Support\Post;
 use App\Support\Sales;
 use App\Support\SalesError;
 use Closure;
@@ -148,7 +149,7 @@ class OrderController extends Controller
             'event' => People::brief($order->event),
             'payments' => $order->payments->map(fn (Payment $payment) => [...TransactionController::row($payment->setRelation('order', $order)), 'refundable' => $payment->refundable()]),
             'chip' => $chip->ready(),
-            'mail' => ! in_array(config('mail.default'), ['log', 'array'], true),
+            'mail' => Post::ready(),
             'methods' => Payment::MANUAL_METHODS,
         ]);
     }

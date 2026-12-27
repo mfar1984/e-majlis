@@ -84,7 +84,6 @@ return [
         'polisi-privasi' => 'footer.privacy',
         'polisi-bayaran-balik' => 'footer.refund',
         'hubungi' => 'footer.contact',
-        'tiket' => 'help.ticket',
         'log-masuk' => 'nav.login',
     ],
 

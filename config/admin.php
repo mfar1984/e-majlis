@@ -41,7 +41,7 @@ return [
             'halls' => ['icon' => 'plan', 'actions' => $all, 'ready' => true],
         ],
         'support' => [
-            'tickets' => ['icon' => 'tick', 'actions' => $all, 'ready' => false],
+            'tickets' => ['icon' => 'tick', 'actions' => $all, 'ready' => true],
         ],
         'system' => [
             'settings' => ['icon' => 'cog', 'actions' => ['view', 'edit'], 'ready' => true],

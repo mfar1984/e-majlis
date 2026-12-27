@@ -79,28 +79,31 @@ export function useWhen() {
     };
 }
 
-export function OrderList({ orders, empty, brief }: { orders: OrderRow[]; empty: string; brief?: boolean }) {
+/** own: dalam halaman pelanggan atau majlis itu sendiri. short: di Ringkasan. */
+const COLUMNS = { full: '84px 1fr 1.4fr 1.3fr 1.2fr 80px 112px', own: '84px 1.4fr 1.3fr 80px 112px', short: '84px 1fr 1.4fr 72px 112px' };
+
+export function OrderList({ orders, empty, brief }: { orders: OrderRow[]; empty: string; brief?: 'own' | 'short' }) {
     const { t } = useText();
     const when = useWhen();
 
     return (
-        <div className="list" style={{ '--columns': brief ? '84px 1.4fr 1.3fr 80px 112px' : '84px 1fr 1.4fr 1.3fr 1.2fr 80px 112px' } as CSSProperties}>
+        <div className="list" style={{ '--columns': COLUMNS[brief ?? 'full'] } as CSSProperties}>
             <div className="list-head">
                 <span>{t('orders.number')}</span>
-                {!brief && <span>{t('orders.customer')}</span>}
+                {brief !== 'own' && <span>{t('orders.customer')}</span>}
                 {!brief && <span>{t('orders.event')}</span>}
                 <span>{t('orders.package')}</span>
-                <span>{t('orders.time')}</span>
+                {brief !== 'short' && <span>{t('orders.time')}</span>}
                 <span className="end">{t('orders.total')}</span>
                 <span>{t('common.status')}</span>
             </div>
             {orders.map((order) => (
                 <Link key={order.id} className="list-row" href={`/admin/orders/${order.id}`}>
                     <span className="main"><span>{order.number}</span></span>
-                    {!brief && <span>{order.customer}</span>}
+                    {brief !== 'own' && <span>{order.customer}</span>}
                     {!brief && <span className="quiet">{order.event}</span>}
                     <span className="quiet"><Tagged icon={packageIcon(order.kind, order.plan)}>{order.package ?? ''}</Tagged></span>
-                    <span className="quiet">{when(order.at)}</span>
+                    {brief !== 'short' && <span className="quiet">{when(order.at)}</span>}
                     <b className="end">{money(order.total)}</b>
                     <OrderState status={order.status} />
                 </Link>

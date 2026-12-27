@@ -5,7 +5,7 @@ import { inShell, Page } from '../layout';
 import { useMe, useText } from '../lib';
 import { moodIcon, money, OrderState, packageIcon, PaymentState, phoneText, useMethod, useWhen } from '../sales';
 import type { Contact, EventBrief, OrderRow, PaymentRow } from '../sales';
-import { Avatar, Card, Chip, Field, Icon, Select, Sheet, TextArea } from '../ui';
+import { Avatar, Card, Chip, CopyButton, Field, Icon, Select, Sheet, TextArea } from '../ui';
 
 type Item = { id: number; kind: string; item: string; name: string; list: number; price: number };
 type Refundable = PaymentRow & { refundable: number };
@@ -18,21 +18,6 @@ type Props = {
     mail: boolean;
     methods: string[];
 };
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-    const { t } = useText();
-    const [copied, setCopied] = useState(false);
-
-    // Papan keratan hanya wujud pada HTTPS dan localhost.
-    if (!('clipboard' in navigator)) return null;
-
-    return (
-        <button type="button" className="button primary" onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false))}>
-            <Icon name={copied ? 'check' : 'copy'} />
-            {copied ? t('staff.copied') : label}
-        </button>
-    );
-}
 
 function PaySheet({ order, methods, onClose }: { order: Props['order']; methods: string[]; onClose: () => void }) {
     const { t } = useText();

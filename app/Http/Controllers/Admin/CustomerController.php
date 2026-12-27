@@ -72,6 +72,7 @@ class CustomerController extends Controller
             ],
             'events' => $staff->allows('events.view') ? $customer->events()->orderByDesc('starts_at')->get()->map(fn (Event $event) => People::brief($event)) : null,
             'orders' => $staff->allows('orders.view') ? $customer->orders()->with(['customer', 'event', 'items'])->orderByDesc('id')->get()->map(OrderController::row(...)) : null,
+            'tickets' => $staff->allows('tickets.view') ? $customer->tickets()->latest('last_at')->limit(10)->get()->map(TicketController::row(...)) : null,
             'locales' => $this->locales(),
             'deletable' => ! $customer->events()->exists() && ! $customer->orders()->exists(),
         ]);

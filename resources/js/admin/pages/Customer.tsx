@@ -5,17 +5,20 @@ import { useMe, useText } from '../lib';
 import { CustomerFields } from '../people';
 import { EventState, moodIcon, money, OrderList, phoneText } from '../sales';
 import type { Contact, EventBrief, OrderRow } from '../sales';
+import { TicketLines } from '../tickets';
+import type { TicketRow } from '../tickets';
 import { Card, Chip, Icon, Sheet, State, TextArea } from '../ui';
 
 type Props = {
     customer: Contact & { note: string | null; blocked: string | null; joined: string; spent: number };
     events: EventBrief[] | null;
     orders: OrderRow[] | null;
+    tickets: TicketRow[] | null;
     locales: Record<string, string>;
     deletable: boolean;
 };
 
-export default function Customer({ customer, events, orders, locales, deletable }: Props) {
+export default function Customer({ customer, events, orders, tickets, locales, deletable }: Props) {
     const { t, format } = useText();
     const me = useMe();
     const locked = !me.may('customers.edit');
@@ -56,9 +59,10 @@ export default function Customer({ customer, events, orders, locales, deletable 
                             icon="cart"
                             aside={me.may('orders.add') && !customer.blocked && <Link className="button" href={`/admin/orders/create?customer=${customer.id}`}><Icon name="plus" />{t('orders.add')}</Link>}
                         >
-                            <OrderList brief orders={orders} empty={t('orders.none')} />
+                            <OrderList brief="own" orders={orders} empty={t('orders.none')} />
                         </Card>
                     )}
+                    {tickets && tickets.length > 0 && <Card title={t('modules.tickets.name')} icon="tick"><TicketLines tickets={tickets} /></Card>}
                 </div>
                 <div className="stack">
                     <Card title={t('customers.details')} icon="user">

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'phone', 'locale', 'note'])]
-class Customer extends Model
+class Customer extends Model implements HasLocalePreference
 {
     use Notifiable;
 
@@ -53,6 +54,11 @@ class Customer extends Model
         return $this->hasMany(Order::class);
     }
 
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
     public function payments(): HasManyThrough
     {
         return $this->hasManyThrough(Payment::class, Order::class);
@@ -60,6 +66,6 @@ class Customer extends Model
 
     public function preferredLocale(): string
     {
-        return $this->locale;
+        return isset(site_locales()[$this->locale]) ? $this->locale : 'ms';
     }
 }

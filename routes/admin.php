@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SongController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -114,6 +115,16 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::put('/{customer}', 'update')->middleware('can.do:customers.edit');
         Route::post('/{customer}/block', 'block')->middleware('can.do:customers.edit')->name('customers.block');
         Route::delete('/{customer}', 'destroy')->middleware('can.do:customers.delete');
+    });
+
+    Route::controller(TicketController::class)->prefix('tickets')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:tickets.view')->name('tickets');
+        Route::get('/customers', 'customers')->middleware('can.do:tickets.add,customers.view')->name('tickets.customers');
+        Route::post('/', 'store')->middleware('can.do:tickets.add');
+        Route::get('/{ticket}', 'show')->middleware('can.do:tickets.view')->name('tickets.show');
+        Route::post('/{ticket}/reply', 'reply')->middleware(['can.do:tickets.edit', 'throttle:30,1'])->name('tickets.reply');
+        Route::post('/{ticket}/resolve', 'resolve')->middleware('can.do:tickets.edit')->name('tickets.resolve');
+        Route::delete('/{ticket}', 'destroy')->middleware('can.do:tickets.delete');
     });
 
     Route::controller(CardController::class)->prefix('cards')->group(function () {

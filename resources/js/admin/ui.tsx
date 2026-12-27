@@ -180,6 +180,21 @@ export function Search({ url, tab, query, label }: { url: string; tab?: string; 
     return <input className="text" type="search" value={text} placeholder={label} aria-label={label} onChange={(event) => setText(event.target.value)} />;
 }
 
+export function CopyButton({ text, label }: { text: string; label: string }) {
+    const { t } = useText();
+    const [copied, setCopied] = useState(false);
+
+    // Papan keratan hanya wujud pada HTTPS dan localhost.
+    if (!('clipboard' in navigator)) return null;
+
+    return (
+        <button type="button" className="button primary" onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false))}>
+            <Icon name={copied ? 'check' : 'copy'} />
+            {copied ? t('staff.copied') : label}
+        </button>
+    );
+}
+
 /** Panel tepi di komputer, helaian bawah di telefon. Esc dan klik di luar menutupnya. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
     const { t } = useText();

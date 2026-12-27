@@ -4,6 +4,7 @@ use App\Http\Controllers\CardController;
 use App\Http\Controllers\ChipWebhookController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,6 +29,11 @@ foreach (config('site.locales') as $locale => $options) {
                 Route::get('/tempahan/{token}', [OrderController::class, 'show'])->name('tempahan');
                 Route::post('/tempahan/{token}/bayar', [OrderController::class, 'pay'])->name('tempahan.bayar');
             });
+
+            Route::get('/tiket', [TicketController::class, 'create'])->name('tiket');
+            Route::post('/tiket', [TicketController::class, 'store'])->middleware('throttle:6,10');
+            Route::get('/tiket/{token}', [TicketController::class, 'show'])->middleware('throttle:30,1')->name('tiket.papar');
+            Route::post('/tiket/{token}', [TicketController::class, 'reply'])->middleware('throttle:10,10');
 
             foreach (array_keys(config('site.upcoming')) as $page) {
                 Route::get("/$page", [LandingController::class, 'upcoming'])->defaults('page', $page)->name($page);

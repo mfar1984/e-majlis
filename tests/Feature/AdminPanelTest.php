@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\Customer;
 use App\Models\Role;
 use App\Models\Staff;
 use App\Support\Permissions;
@@ -147,7 +148,7 @@ class AdminPanelTest extends TestCase
 
         $this->signIn($staff)->get('/admin')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('nav', fn ($nav) => collect($nav)->flatMap(fn ($group) => Arr::pluck($group['items'], 'key'))->all() === ['orders', 'users'])
-            ->where('signins', null)->where('activity', null)->where('setup', null));
+            ->where('activity', null)->where('setup', null));
 
         $this->get('/admin/orders')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Orders'));
         $this->signIn(Staff::factory()->can(['promotions.view'])->create())->get('/admin/promotions')->assertInertia(fn (AssertableInertia $page) => $page->component('Soon'));
@@ -321,18 +322,34 @@ class AdminPanelTest extends TestCase
 
     // Ringkasan, bahasa dan arahan
 
-    public function test_the_overview_counts_sign_ins_by_malaysian_day(): void
+    public function test_the_overview_counts_only_real_sales_by_malaysian_day(): void
     {
-        $staff = $this->administrator();
         $this->travelTo('2026-12-27 17:30:00'); // 28 Disember 1:30 pagi di Malaysia
-        $this->post('/admin/login', ['email' => $staff->email, 'password' => 'salah']);
-        $this->post('/admin/login', ['email' => $staff->email, 'password' => self::PASSWORD]);
+        $staff = $this->administrator();
+        $customer = Customer::query()->create(['name' => 'Sofea', 'email' => 'sofea@contoh.my', 'locale' => 'ms']);
+        $event = $customer->events()->create(['name' => 'Danial & Sofea', 'type' => 'walimatulurus', 'starts_at' => now()]);
+        $order = $customer->orders()->create(['event_id' => $event->id, 'total' => 9900]);
+        $pay = fn (string $at, int $amount, bool $test = false) => $order->payments()->create(['provider' => 'chip', 'reference' => $at.$amount, 'status' => 'done', 'amount' => $amount, 'is_test' => $test, 'completed_at' => $at]);
+        $pay('2026-12-27 16:05:00', 9900);
+        $pay('2026-12-27 15:55:00', 1000);
+        $pay('2026-12-13 17:00:00', 2000);
+        $pay('2026-12-27 17:00:00', 7700, true);
 
-        $this->get('/admin')->assertInertia(fn (AssertableInertia $page) => $page
-            ->has('signins', 14)
-            ->where('signins.13', ['date' => '2026-12-28', 'ok' => 1, 'bad' => 1])
-            ->where('signins.12', ['date' => '2026-12-27', 'ok' => 0, 'bad' => 0])
-            ->where('cards.total', fn (int $total) => $total > 0));
+        $this->signIn($staff)->get('/admin')->assertInertia(fn (AssertableInertia $page) => $page
+            ->has('sales', 14)
+            ->where('sales.13', ['date' => '2026-12-28', 'now' => 9900, 'before' => 2000])
+            ->where('sales.12', ['date' => '2026-12-27', 'now' => 1000, 'before' => 0])
+            ->where('orders.owed', 9900)
+            ->where('events.today', 1)
+            ->where('tickets.new', 0));
+    }
+
+    public function test_the_overview_follows_the_permissions_of_the_role(): void
+    {
+        $this->signIn(Staff::factory()->can(['cards.view'])->create())->get('/admin')->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('cards.total', fn (int $total) => $total > 0)
+            ->where('sales', null)->where('orders', null)->where('events', null)->where('tickets', null)->where('packages', null)
+            ->where('staff', null)->where('activity', null)->where('setup', null));
     }
 
     public function test_the_language_choice_is_remembered_for_each_staff_member(): void

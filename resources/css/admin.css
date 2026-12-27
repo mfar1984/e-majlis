@@ -195,7 +195,7 @@ h2 { font-size: 15px; font-weight: 600; }
 .meter .a2 { background: #c98a70; }
 .meter .a3 { background: #dfa68f; }
 .dash { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-auto-rows: minmax(300px, auto); gap: 16px; }
-.dash > .card:only-child { grid-column: 1 / -1; }
+.dash > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .legend > span { white-space: nowrap; }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--mute); }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; }
@@ -207,8 +207,17 @@ h2 { font-size: 15px; font-weight: 600; }
 .plot .column { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; border-radius: 4px; }
 .plot .column i { width: min(18px, 34%); min-height: 2px; border-radius: 3px 3px 0 0; }
 .plot .column i[data-zero=true] { min-height: 0; }
-.ok-fill { background: #4f9a6d; }
-.bad-fill { background: #c4504c; }
+.sale-fill { background: var(--accent); }
+.plot.money { padding-left: 62px; }
+.plot.money .grid span::after { left: 46px; }
+.plot .column u { position: absolute; left: 50%; width: min(26px, 70%); height: 2px; translate: -50% 0; background: #71717a; }
+.legend .was { height: 2px; vertical-align: middle; background: #71717a; }
+.shares { display: grid; gap: 4px; padding: 8px 18px 16px; }
+.shares > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 8px 0; }
+.shares small { display: block; }
+.shares b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.shares .bar-line { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #ececee; overflow: hidden; }
+.shares .bar-line i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
 .plot .column > span { position: absolute; left: -8px; right: -8px; bottom: -27px; font-size: 13px; text-align: center; color: var(--mute); font-variant-numeric: tabular-nums; }
 .plot .column:last-child > span { font-weight: 600; color: var(--ink); }
 .plot .tip { position: absolute; z-index: 5; bottom: calc(100% - 20px); left: 50%; translate: -50% 0; display: none; padding: 8px 11px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 13px; white-space: nowrap; box-shadow: var(--shadow-pop); pointer-events: none; }
@@ -438,6 +447,15 @@ i.tag { margin-left: 8px; font-style: normal; }
 .layouts { display: grid; gap: 16px; }
 .layouts button { border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
 .layouts b { display: block; padding: 10px 14px; }
+
+/* Tiket */
+.talks { display: grid; gap: 12px; padding: 18px; }
+.talks article { justify-self: start; max-width: min(640px, 92%); padding: 12px 16px; border-radius: 10px; background: #f0f0f2; }
+.talks .ours { justify-self: end; background: #f9ece6; }
+.talks header { display: flex; flex-wrap: wrap; gap: 0 12px; margin-bottom: 4px; font-size: 13px; color: var(--mute); }
+.talks header b { font-weight: 600; color: var(--ink); }
+.talks p { white-space: pre-line; overflow-wrap: anywhere; }
+.lines > div > .icon:first-child { width: 34px; color: #85858e; }
 
 /* Panel tepi dan makluman */
 dialog { width: min(440px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 22px; border: 0; background: #fff; color: var(--ink); box-shadow: var(--shadow-pop); overflow-y: auto; }
