@@ -34,6 +34,10 @@ class Settings
             'print_price' => 'site.addons.print.price', 'print_on' => 'site.addons.print.on',
         ],
         'filters' => ['tones' => 'site.tones'],
+        'floor' => [
+            'round_seats' => 'site.floor.round_seats', 'square_seats' => 'site.floor.square_seats', 'long_seats' => 'site.floor.long_seats',
+            'markers' => 'site.floor.markers', 'seat_numbers' => 'site.floor.seat_numbers', 'lock_reserved' => 'site.floor.lock_reserved',
+        ],
         'chip' => ['brand_id' => 'services.chip.brand_id', 'secret' => 'services.chip.secret'],
         'r2' => ['account_id' => 'filesystems.disks.r2.account_id', 'bucket' => 'filesystems.disks.r2.bucket', 'key' => 'filesystems.disks.r2.key', 'secret' => 'filesystems.disks.r2.secret'],
         'smtp' => ['host' => 'mail.mailers.smtp.host', 'port' => 'mail.mailers.smtp.port', 'username' => 'mail.mailers.smtp.username', 'password' => 'mail.mailers.smtp.password'],

@@ -107,6 +107,16 @@ return [
     // Tona filem yang ditawarkan kepada tetamu. Rupanya ditetapkan oleh [data-tone] dalam app.css.
     'tones' => ['warm', 'classic', 'mono'],
 
+    // Nilai permulaan pelan dewan: kerusi bagi setiap jenis meja, penanda yang ditawarkan dan peraturan meja VIP.
+    'floor' => [
+        'round_seats' => 10,
+        'square_seats' => 8,
+        'long_seats' => 12,
+        'markers' => ['pelamin', 'buffet', 'cake', 'entrance'],
+        'seat_numbers' => true,
+        'lock_reserved' => true,
+    ],
+
     'payments' => ['FPX', 'DuitNow QR', 'Visa', 'Mastercard', 'TNG eWallet', 'GrabPay', 'ShopeePay'],
 
     // Testimoni sebenar sahaja: ['name' => '', 'event' => '', 'quote' => '', 'image' => 'meja']

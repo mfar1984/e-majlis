@@ -345,6 +345,33 @@ article + .day { border-top: 1px solid var(--line); }
 .tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
 .tones img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 
+/* Pelan dewan */
+.seating { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.floor-scroll { overflow-x: auto; }
+.floor { display: block; width: 100%; user-select: none; }
+.floor text { text-anchor: middle; font-size: 17px; font-weight: 500; fill: #3f3f46; pointer-events: none; }
+.floor .name { font-size: 18px; font-weight: 600; fill: var(--ink); }
+.floor .number { font-size: 16px; }
+.floor .seat { fill: #fff; stroke: #9a9aa3; stroke-width: 1.2; }
+.floor .top { fill: #fff; stroke: #71717a; stroke-width: 1.4; }
+.floor .top.vip { fill: #fbf1d9; stroke: #b98a2c; }
+.floor .top.main { fill: #f9ece6; stroke: #b0522f; }
+.floor .marker { fill: #ececef; stroke: #b4b4bb; }
+.floor .item { cursor: grab; touch-action: none; outline: 0; }
+.floor .item:active { cursor: grabbing; }
+.floor .item:is(.on, :focus-visible) :is(.top, .marker) { stroke: var(--accent); stroke-width: 3; }
+.floor .clash :is(.top, .marker) { stroke: var(--bad); stroke-dasharray: 5 4; stroke-width: 2.4; }
+.sketch { background: #fafafa; border-bottom: 1px solid var(--line); }
+.even { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stepper { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.stepper span { flex: 1; }
+.stepper b { width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.stepper .button { width: var(--control); padding: 0; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.order { display: flex; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.order li { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; font-weight: 500; }
+.order .first { border-color: var(--accent); background: #f9ece6; color: var(--accent-deep); }
+
 /* Panel tepi dan makluman */
 dialog { width: min(440px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 22px; border: 0; background: #fff; color: var(--ink); box-shadow: var(--shadow-pop); overflow-y: auto; }
 dialog[open] { animation: slide .18s ease-out; }
@@ -398,7 +425,7 @@ dialog .menu .icon { color: var(--mute); }
 }
 
 @media (max-width: 1120px) {
-    .dash, .split, .duo { grid-template-columns: minmax(0, 1fr); }
+    .dash, .split, .duo, .seating { grid-template-columns: minmax(0, 1fr); }
     .dash { grid-auto-rows: auto; }
     .preview { position: static; }
     .preview ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
@@ -426,6 +453,9 @@ dialog .menu .icon { color: var(--mute); }
     .tabs { padding: 0 16px; }
     .tabs a, .tabs > span { height: 44px; }
     .content { padding: 14px 16px 24px; gap: 14px; }
+    .floor-scroll .floor { width: 860px; }
+    .card > footer .wide { display: none; }
+    .order li { width: 34px; height: 34px; }
     .columns-2, .trio { grid-template-columns: minmax(0, 1fr); }
     .sticky { position: static; }
     .gallery { grid-template-columns: 1fr 1fr; gap: 18px 14px; padding: 14px; }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\CardController;
+use App\Http\Controllers\Admin\HallController;
 use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
@@ -90,6 +91,16 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::put('/filters', 'filters')->middleware('can.do:packages.edit')->name('packages.filters');
         Route::put('/addons/{addon}', 'addon')->middleware('can.do:packages.edit')->name('packages.addon');
         Route::put('/{plan}', 'update')->middleware('can.do:packages.edit')->name('packages.update');
+    });
+
+    Route::controller(HallController::class)->prefix('halls')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:halls.view')->name('halls');
+        Route::get('/create', 'create')->middleware('can.do:halls.add')->name('halls.create');
+        Route::post('/', 'store')->middleware('can.do:halls.add');
+        Route::put('/defaults', 'defaults')->middleware('can.do:halls.edit')->name('halls.defaults');
+        Route::get('/{plan}', 'edit')->middleware('can.do:halls.view')->name('halls.edit');
+        Route::put('/{plan}', 'update')->middleware('can.do:halls.edit');
+        Route::delete('/{plan}', 'destroy')->middleware('can.do:halls.delete');
     });
 
     Route::get('/logs', [LogController::class, 'index'])->middleware('can.do:logs.view')->name('logs');

@@ -38,7 +38,7 @@ return [
             'cards' => ['icon' => 'card', 'actions' => $all, 'ready' => true],
             'songs' => ['icon' => 'song', 'actions' => $all, 'ready' => true],
             'packages' => ['icon' => 'cam', 'actions' => ['view', 'edit'], 'ready' => true],
-            'halls' => ['icon' => 'plan', 'actions' => $all, 'ready' => false],
+            'halls' => ['icon' => 'plan', 'actions' => $all, 'ready' => true],
         ],
         'support' => [
             'tickets' => ['icon' => 'tick', 'actions' => $all, 'ready' => false],

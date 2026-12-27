@@ -11,6 +11,7 @@ const EVENT_ICONS: Record<string, IconName> = {
     card_created: 'card', card_updated: 'card', card_deleted: 'trash', card_theme_created: 'tag', card_theme_updated: 'tag', card_theme_deleted: 'trash',
     song_created: 'song', song_updated: 'song', song_deleted: 'trash', song_category_created: 'tag', song_category_updated: 'tag', song_category_deleted: 'trash', song_licence_created: 'shield', song_licence_updated: 'shield', song_licence_deleted: 'trash',
     package_updated: 'cam', addon_updated: 'cam', filters_updated: 'cam',
+    hall_created: 'plan', hall_updated: 'plan', hall_deleted: 'trash', hall_defaults_updated: 'plan',
     settings_updated: 'cog', integration_saved: 'plug', integration_tested: 'plug', integration_removed: 'plug',
 };
 
@@ -37,6 +38,7 @@ export function useLogText() {
     const label = (field: string, event: string) => {
         if (event.startsWith('settings_')) return t(field === 'hidden_locales' ? 'settings.site_locales' : `settings.${field}`);
         if (/^(package|addon|filters)_/.test(event)) return t(`packages.${field}`);
+        if (event.startsWith('hall_')) return t(`halls.${field}`);
         if (event.startsWith('song_')) return t(`songs.${field}`);
         if (event.startsWith('card_') && field !== 'name') return t(`cards.${field}`);
         if (event.startsWith('integration_')) return t(`integrations.${field}`);
@@ -53,7 +55,7 @@ export function useLogText() {
         if (change.field === 'hidden_locales') return (content as string[] | null)?.length ? `${t('logs.fields.no')}: ${(content as string[]).join(', ')}` : t('logs.fields.yes');
         if (typeof content === 'boolean') return t(content ? 'logs.fields.yes' : 'logs.fields.no');
 
-        if (change.field === 'tones') return (content as string[]).join(', ');
+        if (change.field === 'tones' || change.field === 'markers') return (content as string[]).join(', ') || t('logs.empty');
 
         if (Array.isArray(content)) {
             const names = content.map((item) => (change.field === 'permissions.special' ? t(`special.${item}.name`) : t(`actions.${item}`)));
