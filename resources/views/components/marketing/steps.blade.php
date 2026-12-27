@@ -4,7 +4,7 @@
         <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('steps.title') }}</h2>
         <ol class="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-3 lg:mt-20">
             <li data-rise>
-                <div class="step arch bg-blush">
+                <div class="step arch lift bg-blush">
                     <div class="printer" data-play>
                         <div class="printer-sheet">
                             @foreach ([1, 2] as $n)
@@ -16,7 +16,7 @@
                 <x-marketing.step-text n="1" />
             </li>
             <li data-rise>
-                <div class="step arch">
+                <div class="step arch lift">
                     <img src="{{ asset('images/ramai.webp') }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
                     <div class="absolute inset-x-[7%] bottom-[6%] grid gap-2" data-play>
                         @foreach ([['Mak Teh', 'phone'], ['Hafiz', 'voice'], ['Jia Wen', 'note']] as $i => [$name, $kind])
@@ -37,7 +37,7 @@
                 <x-marketing.step-text n="2" />
             </li>
             <li data-rise>
-                <div class="step arch bg-gold-soft">
+                <div class="step arch lift bg-gold-soft">
                     <div class="zip" data-play>
                         @foreach (['tangan', 'cincin', 'merenjis', 'akad', 'lampu'] as $i => $image)
                             <img src="{{ asset("images/kecil-$image.webp") }}" alt="" loading="lazy" style="--i:{{ $i }}">

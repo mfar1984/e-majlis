@@ -2,8 +2,8 @@
 <section id="ciri" class="bg-cream py-24 lg:py-32">
     <div class="wrap">
         <h2 data-rise class="t-2 max-w-[15em]">{{ __('features.title') }}</h2>
-        <div class="mt-14 grid gap-4 md:grid-cols-6 lg:mt-20 lg:grid-cols-12">
-            <article data-rise class="tile bg-gold-soft md:col-span-6 lg:col-span-5" x-data="counter">
+        <div class="mt-14 grid gap-7 md:grid-cols-6 lg:mt-20 lg:grid-cols-12">
+            <article data-rise class="tile lift bg-gold-soft md:col-span-6 lg:col-span-5" x-data="counter">
                 <x-marketing.tile-text name="film" class="text-muted" />
                 <button type="button" x-on:click="shoot" class="flex flex-1 items-end justify-between gap-6 p-7 text-left text-terra-deep" aria-label="{{ __('demo.shoot') }}">
                     <span class="reel font-serif" aria-hidden="true"><span x-bind:style="`transform:translateY(${(left - 15) * 100 / 16}%)`" style="transform:translateY(0)">@for ($n = 15; $n >= 0; $n--)<i>{{ $n }}</i>@endfor</span></span>
@@ -11,7 +11,7 @@
                 </button>
             </article>
 
-            <article data-rise class="tile bg-white shadow-1 md:col-span-6 lg:col-span-7">
+            <article data-rise class="tile lift bg-white md:col-span-6 lg:col-span-7">
                 <x-marketing.tile-text name="tone" class="text-muted" />
                 <div class="tone-pair mt-7 flex-1" data-play>
                     <img src="{{ asset('images/tona-asal.webp') }}" alt="{{ __('compare.original') }}" loading="lazy">
@@ -20,7 +20,7 @@
                 </div>
             </article>
 
-            <article data-rise class="tile bg-white shadow-1 md:col-span-3 lg:col-span-4" x-data="queue">
+            <article data-rise class="tile lift bg-white md:col-span-3 lg:col-span-4" x-data="queue">
                 <x-marketing.tile-text name="offline" class="text-muted" />
                 <div class="mt-auto grid gap-2 p-7">
                     @foreach (['akad', 'tangan', 'lampu'] as $i => $image)
@@ -34,22 +34,22 @@
                 </div>
             </article>
 
-            <article data-rise class="tile bg-blush md:col-span-3 lg:col-span-4">
+            <article data-rise class="tile lift bg-blush md:col-span-3 lg:col-span-4">
                 <x-marketing.tile-text name="voice" class="text-muted" />
                 <div class="wave mt-auto h-44 px-7 pb-7" data-play aria-hidden="true">
                     @for ($i = 0; $i < 26; $i++)<i style="--h:{{ round(18 + abs(sin($i * 1.5) * cos($i * .47)) * 82) }}%;--d:{{ $i * -.13 }}s"></i>@endfor
                 </div>
             </article>
 
-            <article data-rise class="tile bg-white shadow-1 md:col-span-6 lg:col-span-4" x-data="copy('000012345678')">
+            <article data-rise class="tile lift bg-white md:col-span-6 lg:col-span-4" x-data="copy('000012345678')">
                 <x-marketing.tile-text name="kaut" class="text-muted" />
                 <div class="mt-auto flex flex-wrap items-end gap-5 p-7">
-                    <div class="w-28 shrink-0 rounded-xl bg-white p-3"><x-marketing.qr :qr="$qr" /></div>
+                    <div class="w-28 shrink-0 rounded-xl bg-white p-3 shadow-2"><x-marketing.qr :qr="$qr" /></div>
                     <div class="grid gap-1"><span class="t-small text-muted">{{ __('features.kaut.sample') }}</span><b class="font-mono text-lg font-medium">0000 1234 5678</b><button type="button" class="btn btn-secondary btn-md mt-2" x-on:click="run" x-text="done ? '{{ __('features.kaut.copied') }}' : '{{ __('features.kaut.copy') }}'">{{ __('features.kaut.copy') }}</button></div>
                 </div>
             </article>
 
-            <article data-rise class="tile bg-sand md:col-span-6 lg:col-span-12 lg:min-h-[380px] lg:!flex-row lg:items-stretch" x-data="{ mode: 'live' }">
+            <article data-rise class="tile lift bg-sand md:col-span-6 lg:col-span-12 lg:min-h-[380px] lg:!flex-row lg:items-stretch" x-data="{ mode: 'live' }">
                 <div class="flex flex-col lg:w-5/12">
                     <x-marketing.tile-text name="privacy" class="text-muted" />
                     <div class="mt-auto flex flex-wrap gap-2 p-7">

@@ -1,8 +1,8 @@
 <section id="harga" class="wrap py-24 lg:py-32">
     <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('pricing.title') }}</h2>
-    <div class="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_minmax(0,5fr)]">
+    <div class="mt-14 grid gap-7 lg:mt-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_minmax(0,5fr)]">
         @foreach (config('site.plans') as $key => $plan)
-            <article data-rise @class(['flex flex-col rounded-[28px] p-7 sm:p-9', 'bg-terra text-white shadow-3 lg:-my-4 lg:py-13' => $plan['featured'], 'bg-white shadow-1' => ! $plan['featured']])>
+            <article data-rise @class(['lift flex flex-col rounded-[28px] p-7 sm:p-9', 'bg-terra text-white lg:-my-4 lg:py-13' => $plan['featured'], 'bg-white' => ! $plan['featured']])>
                 <div class="flex items-center justify-between gap-3">
                     <h3 class="t-3">{{ __("pricing.$key.name") }}</h3>
                     @if ($plan['featured'])<span class="rounded-full bg-white px-3.5 py-1 t-small font-semibold text-terra">{{ __('pricing.recommended') }}</span>@endif

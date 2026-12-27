@@ -3,7 +3,7 @@
         <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('voice.title') }}</h2>
         <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">
             @foreach ([1 => 8, 2 => 9] as $n => $seconds)
-                <article x-data="voice({{ $seconds }})" class="min-w-0 rounded-[28px] bg-white p-7 shadow-2 sm:p-10">
+                <article x-data="voice({{ $seconds }})" class="min-w-0 rounded-[28px] lift bg-white p-7 sm:p-10">
                     <div class="flex items-center gap-5">
                         <button type="button" x-on:click="toggle" class="grid size-16 shrink-0 place-items-center rounded-full bg-terra text-white shadow-2 transition-transform active:scale-95" x-bind:aria-label="playing ? '{{ __('voice.pause') }}' : '{{ __('voice.play') }}'" aria-label="{{ __('voice.play') }}">
                             <svg width="22" height="22" fill="currentColor" aria-hidden="true"><path x-show="! playing" d="M6 3l13 8-13 8z"/><path x-show="playing" x-cloak d="M4 3h5v16H4zM13 3h5v16h-5z"/></svg>
