@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SongController;
 use App\Http\Controllers\Admin\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +68,20 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         // POST kerana borang ini boleh membawa gambar.
         Route::post('/{card}', 'update')->middleware('can.do:cards.edit');
         Route::delete('/{card}', 'destroy')->middleware('can.do:cards.delete');
+    });
+
+    Route::controller(SongController::class)->prefix('songs')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:songs.view')->name('songs');
+        Route::post('/', 'store')->middleware('can.do:songs.add');
+        Route::post('/categories', 'storeCategory')->middleware('can.do:songs.add')->name('songs.categories');
+        Route::put('/categories/{category}', 'updateCategory')->middleware('can.do:songs.edit')->name('songs.category');
+        Route::delete('/categories/{category}', 'destroyCategory')->middleware('can.do:songs.delete');
+        Route::post('/licences', 'storeLicence')->middleware('can.do:songs.add')->name('songs.licences');
+        Route::put('/licences/{licence}', 'updateLicence')->middleware('can.do:songs.edit')->name('songs.licence');
+        Route::delete('/licences/{licence}', 'destroyLicence')->middleware('can.do:songs.delete');
+        Route::get('/{song}/audio', 'audio')->middleware('can.do:songs.view')->name('songs.audio');
+        Route::post('/{song}', 'update')->middleware('can.do:songs.edit')->name('songs.update');
+        Route::delete('/{song}', 'destroy')->middleware('can.do:songs.delete');
     });
 
     Route::get('/logs', [LogController::class, 'index'])->middleware('can.do:logs.view')->name('logs');
