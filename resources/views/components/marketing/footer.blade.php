@@ -26,7 +26,7 @@
         </div>
         <div class="mt-16 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-t border-white/20 pt-7 t-small text-white/75">
             <p>© {{ date('Y') }} {{ $site['name'] }}. {{ __('footer.chip') }}</p>
-            <x-marketing.languages class="-ml-2 [&_a]:!text-white [&_a]:!decoration-white" />
+            <x-marketing.languages class="lang-up" />
         </div>
         <details class="mt-4 t-small text-white/75"><summary class="min-h-11 cursor-pointer py-3">{{ __('footer.credits') }}</summary><p class="pb-4">{{ __('footer.credits.body') }} @foreach ($site['credits'] as $credit)<a href="{{ $credit['url'] }}" class="underline">{{ $credit['name'] }}</a>@if (! $loop->last), @endif @endforeach. <a href="https://creativecommons.org/licenses/by/2.0/" class="underline">CC BY 2.0</a></p></details>
     </div>

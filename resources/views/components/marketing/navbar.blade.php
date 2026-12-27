@@ -8,7 +8,7 @@
                 <a href="{{ $url }}" class="link py-3 t-small font-medium">{{ __($label) }}</a>
             @endforeach
         </nav>
-        <x-marketing.languages :page="$page" class="hidden sm:flex" />
+        <x-marketing.languages :page="$page" />
         <a href="{{ lroute('log-masuk') }}" class="link hidden py-3 t-small font-medium lg:block">{{ __('nav.login') }}</a>
         <a href="{{ lroute('tempah') }}" class="btn btn-primary btn-md max-lg:hidden">{{ __('nav.create') }}</a>
         <button type="button" class="-mr-2 grid size-11 place-items-center lg:hidden" x-on:click="open = ! open" x-bind:aria-expanded="open" aria-controls="menu" aria-label="{{ __('nav.menu') }}">
@@ -20,7 +20,6 @@
             @foreach ($links + ['nav.login' => lroute('log-masuk')] as $label => $url)
                 <a href="{{ $url }}" class="border-b border-ink/10 py-4 text-lg font-medium">{{ __($label) }}</a>
             @endforeach
-            <x-marketing.languages :page="$page" class="-ml-2 pt-4 sm:hidden" />
         </nav>
     </div>
 </header>
