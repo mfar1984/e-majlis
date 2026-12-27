@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Staff;
 use App\Support\Audit;
+use App\Support\Csv;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -37,23 +38,11 @@ class LogController extends Controller
         $query = $this->query($request);
         Audit::security('logs_exported', $channel);
 
-        return response()->streamDownload(function () use ($query) {
-            $out = fopen('php://output', 'w');
-            $write = fn (array $row) => fputcsv($out, array_map(self::cell(...), $row), escape: '');
-
-            $write(['time', 'staff', 'event', 'subject', 'result', 'changes', 'ip', 'device']);
-
-            foreach ($query->lazy(500) as $log) {
-                $write([
-                    $log->created_at->setTimezone(config('admin.timezone'))->format('Y-m-d H:i:s'),
-                    $log->actor, $log->event, $log->subject, $log->status,
-                    $log->changes ? json_encode($log->changes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '',
-                    $log->ip, $log->device,
-                ]);
-            }
-
-            fclose($out);
-        }, "log-$channel-".now(config('admin.timezone'))->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        return Csv::download("log-$channel", ['time', 'staff', 'event', 'subject', 'result', 'changes', 'ip', 'device'], $query->lazy(500)->map(fn (AuditLog $log) => [
+            Csv::time($log->created_at), $log->actor, $log->event, $log->subject, $log->status,
+            $log->changes ? json_encode($log->changes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '',
+            $log->ip, $log->device,
+        ]));
     }
 
     /**
@@ -89,13 +78,5 @@ class LogController extends Controller
             ->when($request->integer('staff'), fn (Builder $query, int $staff) => $query->where('staff_id', $staff))
             ->orderByDesc('created_at')
             ->orderByDesc('id');
-    }
-
-    /**
-     * Excel menganggap sel yang bermula dengan = + - @ sebagai formula.
-     */
-    private static function cell(?string $value): string
-    {
-        return $value !== null && preg_match('/^[=+\-@\t\r]/', $value) ? "'$value" : (string) $value;
     }
 }

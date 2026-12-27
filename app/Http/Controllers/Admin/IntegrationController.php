@@ -53,6 +53,11 @@ class IntegrationController extends Controller
 
         if ($changes) {
             Audit::security('integration_saved', $service, $changes);
+
+            // Webhook milik akaun lama tidak berguna untuk akaun baharu.
+            if ($service === 'chip') {
+                $settings->forget('chip_webhook');
+            }
         }
 
         Inertia::flash('done', 'saved');
@@ -79,6 +84,11 @@ class IntegrationController extends Controller
         $this->known($service);
 
         $settings->forget($service);
+
+        if ($service === 'chip') {
+            $settings->forget('chip_webhook');
+        }
+
         Audit::security('integration_removed', $service, status: 'bad');
         Inertia::flash('done', 'disconnected');
 

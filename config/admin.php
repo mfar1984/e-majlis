@@ -26,8 +26,8 @@ return [
 
     'groups' => [
         'sales' => [
-            'orders' => ['icon' => 'cart', 'actions' => $all, 'ready' => false],
-            'transactions' => ['icon' => 'pay', 'actions' => ['view'], 'ready' => false],
+            'orders' => ['icon' => 'cart', 'actions' => $all, 'ready' => true],
+            'transactions' => ['icon' => 'pay', 'actions' => ['view'], 'ready' => true],
             'promotions' => ['icon' => 'tag', 'actions' => $all, 'ready' => false],
         ],
         'events' => [

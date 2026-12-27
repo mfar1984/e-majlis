@@ -1,10 +1,10 @@
-import { Link, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import { Fragment } from 'react';
 import { inShell, Page } from '../layout';
 import { useMe, useText } from '../lib';
 import { iconOf, toneOf, useLogText } from '../logs';
 import type { LogRow } from '../types';
-import { Card, Chip, Icon, Tabs } from '../ui';
+import { Card, Chip, Icon, Pager, Tabs } from '../ui';
 
 type Props = {
     tab: 'activity' | 'security';
@@ -61,15 +61,7 @@ export default function Logs({ tab, staffId, staff, logs, total, from, to, previ
         >
             <Card
                 className="fill"
-                footer={
-                    <>
-                        <span>{total ? t('logs.range', { from: from ?? 0, to: to ?? 0, total }) : t('common.records', { n: 0 })}</span>
-                        <span className="row">
-                            {previous && <Link className="link" href={previous}>{t('common.previous')}</Link>}
-                            {next && <Link className="link" href={next}>{t('common.next')}</Link>}
-                        </span>
-                    </>
-                }
+                footer={<Pager page={{ total, from, to, previous, next }} />}
             >
                 <div className="tools">
                     <select aria-label={t('logs.filter_staff')} value={staffId ?? ''} onChange={(event) => router.get('/admin/logs', { tab, ...(event.target.value ? { staff: event.target.value } : {}) }, { preserveState: true })}>

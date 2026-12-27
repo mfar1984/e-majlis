@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { ICONS } from './icons';
@@ -120,13 +120,13 @@ export function Select({ label, error, value, onChange, children, disabled }: {
     );
 }
 
-export function TextArea({ label, error, value, onChange, disabled }: { label: string; error?: string; value: string; onChange: (value: string) => void; disabled?: boolean }) {
+export function TextArea({ label, error, value, rows = 3, onChange, disabled }: { label: string; error?: string; value: string; rows?: number; onChange: (value: string) => void; disabled?: boolean }) {
     const id = useId();
 
     return (
         <div className="field">
             <label htmlFor={id}>{label}</label>
-            <textarea id={id} rows={3} value={value} disabled={disabled} aria-invalid={Boolean(error)} onChange={(event) => onChange(event.target.value)} />
+            <textarea id={id} rows={rows} value={value} disabled={disabled} aria-invalid={Boolean(error)} onChange={(event) => onChange(event.target.value)} />
             {error && <p className="error">{error}</p>}
         </div>
     );
@@ -142,6 +142,42 @@ export function Switch({ label, about, checked, disabled, onChange }: { label: s
             <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
         </label>
     );
+}
+
+/** Kaki senarai yang dibahagikan kepada halaman oleh pelayan. */
+export type Paged<Row> = { rows: Row[]; total: number; from: number | null; to: number | null; previous: string | null; next: string | null };
+
+export function Pager({ page }: { page: Omit<Paged<unknown>, 'rows'> }) {
+    const { t } = useText();
+
+    return (
+        <>
+            <span>{page.total ? t('logs.range', { from: page.from ?? 0, to: page.to ?? 0, total: page.total }) : t('common.records', { n: 0 })}</span>
+            <span className="row">
+                {page.previous && <Link className="link" href={page.previous}>{t('common.previous')}</Link>}
+                {page.next && <Link className="link" href={page.next}>{t('common.next')}</Link>}
+            </span>
+        </>
+    );
+}
+
+/** Carian di pelayan, kerana senarai jualan boleh menjadi panjang. */
+export function Search({ url, tab, query, label }: { url: string; tab?: string; query: string; label: string }) {
+    const [text, setText] = useState(query);
+    const sent = useRef(query);
+
+    useEffect(() => {
+        if (text.trim() === sent.current) return;
+
+        const wait = setTimeout(() => {
+            sent.current = text.trim();
+            router.get(url, { ...(tab ? { tab } : {}), ...(sent.current ? { q: sent.current } : {}) }, { preserveState: true, preserveScroll: true, replace: true });
+        }, 300);
+
+        return () => clearTimeout(wait);
+    }, [text, tab, url]);
+
+    return <input className="text" type="search" value={text} placeholder={label} aria-label={label} onChange={(event) => setText(event.target.value)} />;
 }
 
 /** Panel tepi di komputer, helaian bawah di telefon. Esc dan klik di luar menutupnya. */

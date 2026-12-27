@@ -39,6 +39,7 @@ class Settings
             'markers' => 'site.floor.markers', 'seat_numbers' => 'site.floor.seat_numbers', 'lock_reserved' => 'site.floor.lock_reserved',
         ],
         'chip' => ['brand_id' => 'services.chip.brand_id', 'secret' => 'services.chip.secret'],
+        'chip_webhook' => ['id' => 'services.chip.webhook_id', 'key' => 'services.chip.webhook_key'],
         'r2' => ['account_id' => 'filesystems.disks.r2.account_id', 'bucket' => 'filesystems.disks.r2.bucket', 'key' => 'filesystems.disks.r2.key', 'secret' => 'filesystems.disks.r2.secret'],
         'smtp' => ['host' => 'mail.mailers.smtp.host', 'port' => 'mail.mailers.smtp.port', 'username' => 'mail.mailers.smtp.username', 'password' => 'mail.mailers.smtp.password'],
         'whatsapp' => ['phone_id' => 'services.whatsapp.phone_id', 'token' => 'services.whatsapp.token'],

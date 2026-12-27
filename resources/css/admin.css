@@ -162,7 +162,7 @@ h2 { font-size: 15px; font-weight: 600; }
 
 /* Senarai: satu baris padat di komputer, bertindan di telefon */
 .tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.tools .text, .tools select { width: 260px; height: var(--control); margin: 0; }
+.tools .text, .tools select { width: 300px; height: var(--control); margin: 0; }
 .tools select { width: auto; min-width: 180px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; }
 .list { flex: 1; }
 .list-head, .list-row { display: grid; grid-template-columns: var(--columns); gap: 16px; align-items: center; width: 100%; padding: 0 16px; }
@@ -372,6 +372,41 @@ article + .day { border-top: 1px solid var(--line); }
 .order li { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; font-weight: 500; }
 .order .first { border-color: var(--accent); background: #f9ece6; color: var(--accent-deep); }
 
+/* Jualan */
+.head .title > .fit { flex: none; }
+input:is([type=radio], [type=checkbox]) { accent-color: var(--accent); }
+.end { text-align: right; }
+.tagged { display: flex; align-items: center; gap: 8px; }
+.tagged .icon { width: 16px; height: 16px; color: #85858e; }
+.tagged span { overflow: hidden; text-overflow: ellipsis; }
+i.tag { margin-left: 8px; font-style: normal; }
+.receipt { padding: 6px 18px; }
+.receipt > * { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 0; }
+.receipt > div + div { border-top: 1px solid var(--line); }
+.receipt span:not(.chip) { flex: 1; }
+.receipt b { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.receipt s { margin-right: 4px; font-weight: 400; color: var(--mute); }
+.receipt .total, .receipt .total b { font-size: 17px; font-weight: 600; }
+.divided { border-top: 1px solid var(--line); }
+.after-field { margin-top: 12px; }
+.block { display: block; }
+.lines small { overflow-wrap: anywhere; }
+.banner { display: flex; align-items: center; gap: 14px; }
+.banner > div { flex: 1; }
+.picked { display: flex; align-items: center; gap: 12px; }
+.picked > .twin { flex: 1; }
+.picks { display: grid; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.picks > * { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 7px 12px; }
+.picks > * + * { border-top: 1px solid var(--line); }
+.fields > .text { margin-top: 0; }
+.designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 12px; max-height: 470px; margin-top: 14px; padding: 3px; overflow-y: auto; }
+.designs label { position: relative; cursor: pointer; }
+.designs :is(img, .blank) { display: grid; place-items: center; width: 100%; aspect-ratio: 480 / 888; margin-bottom: 6px; border-radius: 6px; background: #f0f0f2; object-fit: cover; color: #85858e; }
+.designs :checked + * { outline: 3px solid var(--accent); outline-offset: -1px; }
+.designs :focus-visible + * { outline: 3px solid var(--ink); }
+.designs b, .designs small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.designs b { font-weight: 500; }
+
 /* Panel tepi dan makluman */
 dialog { width: min(440px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 22px; border: 0; background: #fff; color: var(--ink); box-shadow: var(--shadow-pop); overflow-y: auto; }
 dialog[open] { animation: slide .18s ease-out; }
@@ -414,7 +449,7 @@ dialog .menu .icon { color: var(--mute); }
     .button.primary:not(:disabled):hover { background: var(--accent-deep); }
     .button.danger.primary:not(:disabled):hover { background: #991b1b; }
     .find:hover, a.kpi:hover { border-color: #b4b4bb; }
-    a.list-row:hover, button.list-row:not(:disabled):hover, .lines a:hover, .matrix tbody tr:not(.group):hover { background: #fafafa; }
+    a.list-row:hover, .picks button:hover, button.list-row:not(:disabled):hover, .lines a:hover, .matrix tbody tr:not(.group):hover { background: #fafafa; }
     .link:hover { text-decoration: underline; }
     .plot .column:hover { background: #f4f4f5; }
 }
@@ -475,6 +510,9 @@ dialog .menu .icon { color: var(--mute); }
     .list-row .quiet { grid-column: 1; font-size: 13px; white-space: normal; }
     .list-row .state { grid-area: 1 / 2; }
     .list-row .go { grid-area: 2 / 2; }
+    .list-row .end { grid-area: 2 / 2; }
+    .payment, .banner { flex-wrap: wrap; }
+    .payment .words, .banner > div { flex: 1 1 60%; }
     .list-row.song { grid-template-columns: 44px minmax(0, 1fr) auto; }
     .song > .icon-button:first-child { grid-area: 1 / 1 / 4 / 2; }
     .song > .twin { grid-area: 1 / 2; }

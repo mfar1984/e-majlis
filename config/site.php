@@ -95,12 +95,15 @@ return [
         'double' => ['price' => 149, 'was' => null, 'days' => 120, 'events' => 2, 'route' => 'tempah', 'features' => 5],
         'corporate' => ['price' => 499, 'was' => null, 'days' => 180, 'events' => 5, 'route' => 'korporat', 'features' => 5],
     ],
+    // Tempahan yang tidak dibayar dibatalkan secara automatik selepas tempoh ini.
+    'order_days' => 7,
+
     'recommended_plan' => 'basic',
 
     // Tambahan yang boleh dijual bersama pakej. Dimatikan sehingga harganya ditetapkan dalam panel admin.
     'addons' => [
         'hall' => ['price' => null, 'on' => false],
-        'extend' => ['price' => null, 'on' => false],
+        'extend' => ['price' => null, 'on' => false, 'days' => 90],
         'print' => ['price' => null, 'on' => false],
     ],
 

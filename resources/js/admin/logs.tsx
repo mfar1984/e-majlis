@@ -12,6 +12,8 @@ const EVENT_ICONS: Record<string, IconName> = {
     song_created: 'song', song_updated: 'song', song_deleted: 'trash', song_category_created: 'tag', song_category_updated: 'tag', song_category_deleted: 'trash', song_licence_created: 'shield', song_licence_updated: 'shield', song_licence_deleted: 'trash',
     package_updated: 'cam', addon_updated: 'cam', filters_updated: 'cam',
     hall_created: 'plan', hall_updated: 'plan', hall_deleted: 'trash', hall_defaults_updated: 'plan',
+    order_created: 'cart', order_paid: 'pay', order_cancelled: 'cross', order_expired: 'cross', order_refunded: 'undo', order_note_updated: 'cart', order_receipt_sent: 'mail',
+    orders_exported: 'down', transactions_exported: 'down', webhook_retried: 'plug', webhook_connected: 'plug',
     settings_updated: 'cog', integration_saved: 'plug', integration_tested: 'plug', integration_removed: 'plug',
 };
 
@@ -39,6 +41,7 @@ export function useLogText() {
         if (event.startsWith('settings_')) return t(field === 'hidden_locales' ? 'settings.site_locales' : `settings.${field}`);
         if (/^(package|addon|filters)_/.test(event)) return t(`packages.${field}`);
         if (event.startsWith('hall_')) return t(`halls.${field}`);
+        if (event.startsWith('order_')) return t(field === 'method' || field === 'reason' ? `transactions.${field}` : field === 'amount' ? 'orders.refund_amount' : `orders.${field}`);
         if (event.startsWith('song_')) return t(`songs.${field}`);
         if (event.startsWith('card_') && field !== 'name') return t(`cards.${field}`);
         if (event.startsWith('integration_')) return t(`integrations.${field}`);
@@ -62,6 +65,9 @@ export function useLogText() {
 
             return names.join(', ') || t('logs.empty');
         }
+
+        if (change.field === 'method' && content) return t(`transactions.methods.${content}`);
+        if ((change.field === 'total' || change.field === 'discount') && content !== null) return `RM${content}`;
 
         return content === null ? '' : String(content);
     };

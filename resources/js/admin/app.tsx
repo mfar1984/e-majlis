@@ -15,3 +15,13 @@ router.on('flash', ({ detail }) => {
 router.on('networkError', () => {
     showToast('errors.network');
 });
+
+// Borang panjang: bawa staf ke medan pertama yang perlu dibetulkan.
+router.on('error', () => {
+    setTimeout(() => {
+        const field = document.querySelector<HTMLElement>('dialog[open] [aria-invalid=true], [aria-invalid=true]');
+
+        (field ?? document.querySelector('.error, .alert'))?.scrollIntoView({ block: 'center' });
+        field?.focus({ preventScroll: true });
+    }, 50);
+});

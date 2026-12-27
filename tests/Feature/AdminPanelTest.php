@@ -149,7 +149,9 @@ class AdminPanelTest extends TestCase
             ->where('nav', fn ($nav) => collect($nav)->flatMap(fn ($group) => Arr::pluck($group['items'], 'key'))->all() === ['orders', 'users'])
             ->where('signins', null)->where('activity', null)->where('setup', null));
 
-        $this->get('/admin/orders')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Soon'));
+        $this->get('/admin/orders')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Orders'));
+        $this->signIn(Staff::factory()->can(['promotions.view'])->create())->get('/admin/promotions')->assertInertia(fn (AssertableInertia $page) => $page->component('Soon'));
+        $this->signIn($staff);
         $this->get('/admin/users')->assertOk();
 
         foreach (['/admin/roles', '/admin/logs', '/admin/logs/export', '/admin/settings', '/admin/integrations', '/admin/roles/create'] as $url) {

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\RoleController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SongController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,6 +59,28 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::get('/{role}', 'edit')->middleware('can.do:roles.view')->name('roles.edit');
         Route::put('/{role}', 'update')->middleware('can.do:roles.edit');
         Route::delete('/{role}', 'destroy')->middleware('can.do:roles.delete');
+    });
+
+    Route::controller(OrderController::class)->prefix('orders')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:orders.view')->name('orders');
+        Route::get('/export', 'export')->middleware('can.do:orders.view,special.export')->name('orders.export');
+        Route::get('/create', 'create')->middleware('can.do:orders.add')->name('orders.create');
+        Route::get('/customers', 'customers')->middleware('can.do:orders.add')->name('orders.customers');
+        Route::post('/', 'store')->middleware('can.do:orders.add');
+        Route::get('/{order}', 'show')->middleware('can.do:orders.view')->name('orders.show');
+        Route::put('/{order}/note', 'note')->middleware('can.do:orders.edit')->name('orders.note');
+        Route::post('/{order}/pay', 'pay')->middleware('can.do:orders.edit')->name('orders.pay');
+        Route::post('/{order}/cancel', 'cancel')->middleware('can.do:orders.edit')->name('orders.cancel');
+        Route::post('/{order}/receipt', 'receipt')->middleware(['can.do:orders.edit', 'throttle:10,1'])->name('orders.receipt');
+        Route::post('/payments/{payment}/check', 'check')->middleware(['can.do:orders.edit', 'throttle:20,1'])->name('orders.check');
+        Route::post('/payments/{payment}/refund', 'refund')->middleware('can.do:orders.view,special.refund')->name('orders.refund');
+    });
+
+    Route::controller(TransactionController::class)->prefix('transactions')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:transactions.view')->name('transactions');
+        Route::get('/export', 'export')->middleware('can.do:transactions.view,special.export')->name('transactions.export');
+        Route::post('/webhook', 'connect')->middleware(['can.do:integrations.edit', 'throttle:5,1'])->name('transactions.webhook');
+        Route::post('/webhook/{call}/retry', 'retry')->middleware('can.do:transactions.view,orders.edit')->name('transactions.retry');
     });
 
     Route::controller(CardController::class)->prefix('cards')->group(function () {
