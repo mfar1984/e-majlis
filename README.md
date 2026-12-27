@@ -34,6 +34,7 @@ Arahan yang sama dengan e-mel yang sama memulihkan akses jika Administrator terl
 - Settings dan Integrations disimpan dalam jadual `settings` dan mengatasi nilai `.env` melalui `app/Support/Settings.php`. Kod lain hanya membaca `config()`.
 - Kunci CHIP, R2, SMTP dan WhatsApp disulitkan dengan `APP_KEY`. Jika `APP_KEY` ditukar, kunci itu perlu dimasukkan semula.
 - `storage/app/private/settings.json` ialah salinan jadual `settings` supaya laman utama tidak memerlukan pangkalan data. Padam fail itu selepas memulihkan pangkalan data daripada sandaran, dan ia dibina semula.
+- Kad dan tema yang diubah dalam panel disimpan dalam `public/koleksi-kad-panel/` (tidak masuk git) dan mengatasi `public/koleksi-kad/`. Folder ini perlu disandarkan bersama pangkalan data.
 - Setiap laluan dalam `routes/admin.php` menyemak kebenaran di pelayan melalui `can.do:modul.tindakan`.
 - Setiap perubahan data mesti direkodkan dengan `App\Support\Audit`.
 

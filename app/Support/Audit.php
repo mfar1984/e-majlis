@@ -19,6 +19,21 @@ class Audit
     }
 
     /**
+     * Medan yang bertukar antara dua keadaan, dalam bentuk yang disimpan dalam log.
+     *
+     * @param  array<string, mixed>  $before
+     * @param  array<string, mixed>  $after
+     * @return array<int, array{field: string, old: mixed, new: mixed}>
+     */
+    public static function diff(array $before, array $after): array
+    {
+        return collect($after)
+            ->filter(fn (mixed $value, string $field) => ($before[$field] ?? null) !== $value)
+            ->map(fn (mixed $value, string $field) => ['field' => $field, 'old' => $before[$field] ?? null, 'new' => $value])
+            ->values()->all();
+    }
+
+    /**
      * Log masuk, kata laluan dan perubahan akses.
      *
      * @param  array<int, array{field: string, old: mixed, new: mixed}>  $changes

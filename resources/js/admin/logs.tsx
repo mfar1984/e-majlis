@@ -8,6 +8,7 @@ const EVENT_ICONS: Record<string, IconName> = {
     password_changed: 'lock', password_reset: 'lock', link_created: 'link', invitation_accepted: 'check',
     role_created: 'grid', role_updated: 'grid', role_deleted: 'trash', role_changed: 'grid',
     staff_deleted: 'trash', staff_suspended: 'cross', logs_exported: 'down',
+    card_created: 'card', card_updated: 'card', card_deleted: 'trash', card_theme_created: 'tag', card_theme_updated: 'tag', card_theme_deleted: 'trash',
     settings_updated: 'cog', integration_saved: 'plug', integration_tested: 'plug', integration_removed: 'plug',
 };
 
@@ -31,6 +32,7 @@ export function useLogText() {
 
     const label = (field: string, event: string) => {
         if (event.startsWith('settings_')) return t(field === 'hidden_locales' ? 'settings.site_locales' : `settings.${field}`);
+        if (event.startsWith('card_') && field !== 'name') return t(`cards.${field}`);
         if (event.startsWith('integration_')) return t(`integrations.${field}`);
         if (!field.startsWith('permissions.')) return t(`logs.fields.${field}`);
 

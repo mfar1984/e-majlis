@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\CardController;
 use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
@@ -53,6 +54,19 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::get('/{role}', 'edit')->middleware('can.do:roles.view')->name('roles.edit');
         Route::put('/{role}', 'update')->middleware('can.do:roles.edit');
         Route::delete('/{role}', 'destroy')->middleware('can.do:roles.delete');
+    });
+
+    Route::controller(CardController::class)->prefix('cards')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:cards.view')->name('cards');
+        Route::get('/create', 'create')->middleware('can.do:cards.add')->name('cards.create');
+        Route::post('/', 'store')->middleware('can.do:cards.add');
+        Route::post('/themes', 'storeTheme')->middleware('can.do:cards.add')->name('cards.themes');
+        Route::put('/themes/{theme}', 'updateTheme')->middleware('can.do:cards.edit')->name('cards.theme');
+        Route::delete('/themes/{theme}', 'destroyTheme')->middleware('can.do:cards.delete');
+        Route::get('/{card}', 'edit')->middleware('can.do:cards.view')->name('cards.edit');
+        // POST kerana borang ini boleh membawa gambar.
+        Route::post('/{card}', 'update')->middleware('can.do:cards.edit');
+        Route::delete('/{card}', 'destroy')->middleware('can.do:cards.delete');
     });
 
     Route::get('/logs', [LogController::class, 'index'])->middleware('can.do:logs.view')->name('logs');
