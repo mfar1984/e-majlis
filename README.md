@@ -1,8 +1,8 @@
 # e-majlis
 
-Kamera tetamu dan album majlis. Buat masa ini repositori ini mengandungi laman utama dalam BM, English dan 中文.
+Kamera tetamu dan album majlis. Repositori ini mengandungi laman utama dalam BM, English dan 中文, serta panel admin di `/admin`.
 
-Laravel 13 (PHP 8.3 ke atas), Blade, Tailwind CSS 4, Alpine.js dan Vite.
+Laravel 13 (PHP 8.3 ke atas) dan Vite. Laman utama: Blade, Tailwind CSS 4 dan Alpine.js. Panel admin: React, TypeScript dan Inertia.
 
 ## Jalankan di komputer
 
@@ -11,11 +11,28 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
+php artisan migrate
 npm run build
 php artisan serve
 ```
 
-Ujian: `php artisan test`
+Ujian: `php artisan test`. Semakan TypeScript: `npm run types`.
+
+## Panel admin
+
+Daftarkan Administrator pertama, kemudian buka pautan yang dipaparkan untuk memilih kata laluan:
+
+```sh
+php artisan admin:create
+```
+
+Arahan yang sama dengan e-mel yang sama memulihkan akses jika Administrator terlupa kata laluan.
+
+- Bahasa lalai ialah English. Setiap staf boleh memilih BM.
+- Akaun staf (`staff`) berasingan daripada akaun pelanggan (`users`).
+- Menu, tab dan matrix kebenaran datang daripada `config/admin.php`. Tukar `ready` kepada `true` apabila sesuatu modul siap.
+- Setiap laluan dalam `routes/admin.php` menyemak kebenaran di pelayan melalui `can.do:modul.tindakan`.
+- Setiap perubahan data mesti direkodkan dengan `App\Support\Audit`.
 
 ## Di mana mengubah apa
 
@@ -30,11 +47,14 @@ Ujian: `php artisan test`
 | Warna, fon dan animasi | `resources/css/app.css` |
 | Kamera demo dan interaksi | `resources/js/` |
 | Laluan awam | `routes/marketing.php` |
+| Panel admin: skrin, rupa dan teks | `resources/js/admin/`, `resources/css/admin.css`, `lang/{en,ms}/admin.php` |
 
 Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SSM]`.
 
 ## Belum siap
 
+- Panel admin: log masuk, Users, Roles dan Logs sudah berfungsi. Menu lain masih menunjukkan apa yang akan dibina.
+- E-mel belum disambungkan, jadi pautan jemputan staf perlu disalin dan dihantar sendiri.
 - Ringkasan tempahan kad belum menghantar apa-apa. Akaun, bayaran CHIP dan tetapan harga di backend belum dibina.
 - Halaman tempahan, korporat, rakan niaga, semakan tempahan, hubungi dan polisi masih halaman "sedang disediakan" (`site.upcoming`).
 - Nota suara hanya paparan contoh. Rakaman sebenar belum ada.
@@ -46,3 +66,5 @@ Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SS
 
 Tetapkan document root domain kepada folder `public`. `public/build` tidak disimpan dalam Git, jadi jalankan `npm run build` di pelayan atau muat naik folder itu selepas membinanya.
 Selepas mengubah `.env`, jalankan `php artisan optimize`.
+Jalankan `php artisan migrate --force` selepas setiap kemas kini, dan gunakan `SESSION_SECURE_COOKIE=true` apabila domain sudah HTTPS.
+Jika domain melalui proksi Cloudflare, tetapkan proksi dipercayai dahulu (`trustProxies` dalam `bootstrap/app.php`), supaya log dan had log masuk melihat IP sebenar.
