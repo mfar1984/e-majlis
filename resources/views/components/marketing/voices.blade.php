@@ -1,4 +1,5 @@
-<section class="bg-blush py-24 lg:py-32">
+<section class="mood relative isolate overflow-hidden py-24 lg:py-32">
+    <x-marketing.backdrop motif="gelombang" />
     <div class="wrap">
         <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('voice.title') }}</h2>
         <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">

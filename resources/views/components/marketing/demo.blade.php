@@ -1,8 +1,8 @@
 @props(['qr'])
-<section id="demo" x-data="camera" class="wrap pb-24 text-white lg:pb-32">
+<section id="demo" x-data="camera" class="demo pb-20 text-white lg:pb-28">
     <div class="hall" x-ref="hall">
         <div class="hall-photo" style="background-image:url({{ asset('images/dewan-malam.webp') }})" data-src="{{ asset('images/dewan-malam.webp') }}" x-ref="photo"></div>
-        <div class="relative z-10 p-7 sm:p-12 lg:p-16">
+        <div class="demo-text">
             <div class="max-w-md">
                 <h2 class="t-2">{{ __('demo.title') }}</h2>
                 <p class="t-lead mt-5 max-w-md">{{ __('demo.body') }}</p>

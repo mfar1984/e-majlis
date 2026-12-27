@@ -1,4 +1,6 @@
-<section id="harga" class="wrap py-24 lg:py-32">
+<section id="harga" class="relative isolate overflow-hidden py-20 lg:py-28">
+    <x-marketing.backdrop :petals="14" />
+    <div class="wrap">
     <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('pricing.title') }}</h2>
     <div class="mt-14 grid gap-7 lg:mt-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_minmax(0,5fr)]">
         @foreach (config('site.plans') as $key => $plan)
@@ -31,5 +33,6 @@
             </ul>
         </div>
         <p class="max-w-lg t-body text-muted lg:justify-self-end">{{ __('pricing.note') }}</p>
+    </div>
     </div>
 </section>

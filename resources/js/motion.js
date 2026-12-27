@@ -22,3 +22,10 @@ export function playOnView() {
 
     document.querySelectorAll('[data-play]').forEach((element) => watcher.observe(element));
 }
+
+/** Latar [data-hidup] hanya bergerak semasa berada di skrin, supaya telefon tidak bekerja untuk latar yang tidak kelihatan. */
+export function liveOnView() {
+    const watcher = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('hidup', e.isIntersecting)));
+
+    document.querySelectorAll('[data-hidup]').forEach((element) => watcher.observe(element));
+}

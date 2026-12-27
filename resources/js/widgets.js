@@ -57,28 +57,103 @@ export const stage = (total) => ({
     },
 });
 
-/** Gambar bersepah tersusun menjadi grid apabila blok "after" naik ke tengah skrin. */
+/**
+ * Gambar yang terperangkap dalam telefon tetamu masuk dari tepi skrin, kemudian berkumpul menjadi album.
+ * --q: seksyen mula masuk skrin. --p: telefon berselerak (0) kepada album tersusun (1).
+ */
 export const gather = () => ({
     init() {
         if (calm()) return;
-        const grid = this.$refs.stage.firstElementChild;
-        let value = null;
+        const { stage, grid, after } = this.$refs;
+        this.$el.classList.add('drift');
+        const cells = [...grid.children];
+        const now = {};
         let frame = 0;
-        const target = () => {
-            const start = innerHeight * 1.05;
-            const end = innerHeight * 0.4;
-            return Math.min(1, Math.max(0, (start - this.$refs.after.getBoundingClientRect().top) / (start - end)));
+        const clamp = (v) => Math.min(1, Math.max(0, v));
+        const measure = () => {
+            const wide = matchMedia('(min-width: 1024px)').matches;
+            const from = grid.getBoundingClientRect(), to = stage.getBoundingClientRect();
+            cells.forEach((cell) => {
+                const at = cell.dataset.at.split(',').map(Number);
+                const [x, y] = wide ? at : at.slice(2);
+                const dx = to.width * x / 100 - (from.left - to.left + cell.offsetLeft + cell.offsetWidth / 2);
+                const dy = to.height * y / 100 - (from.top - to.top + cell.offsetTop + cell.offsetHeight / 2);
+                cell.style.cssText += `;--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;--side:${x < 50 ? -1 : 1}`;
+            });
+            wake();
         };
         const tick = () => {
-            const goal = target();
-            value = value === null || Math.abs(goal - value) < 0.002 ? goal : value + (goal - value) * 0.14;
-            grid.style.setProperty('--p', value.toFixed(4));
-            frame = value === goal ? 0 : requestAnimationFrame(tick);
+            const top = after.getBoundingClientRect().top / innerHeight;
+            const goals = { p: clamp((1.02 - top) / 0.55), q: clamp((1.15 - this.$el.getBoundingClientRect().top / innerHeight) / 0.95) };
+            let busy = false;
+            for (const [key, goal] of Object.entries(goals)) {
+                const value = now[key] ?? goal;
+                now[key] = Math.abs(goal - value) < 0.002 ? goal : value + (goal - value) * 0.13;
+                busy ||= now[key] !== goal;
+                grid.parentElement.style.setProperty(`--${key}`, now[key].toFixed(4));
+            }
+            frame = busy ? requestAnimationFrame(tick) : 0;
         };
         const wake = () => { frame ||= requestAnimationFrame(tick); };
         addEventListener('scroll', wake, { passive: true });
-        addEventListener('resize', wake);
-        tick();
+        new ResizeObserver(measure).observe(stage);
+    },
+});
+
+/** Benang emas yang melilit dari tepi skrin ke medal 1, 2 dan 3, dan dilukis mengikut skrol. */
+export const thread = () => ({
+    init() {
+        const { svg, shade, line, glint } = this.$refs;
+        const medals = [...this.$el.querySelectorAll('[data-medal]')];
+        const still = calm();
+        let value = still ? 1 : 0, frame = 0, stops = [];
+        const spot = (medal) => {
+            let x = 0, y = 0; // left:50% dan translate -50% menjadikan titik ini pusat medal
+            for (let node = medal; node && node !== this.$el; node = node.offsetParent) [x, y] = [x + node.offsetLeft, y + node.offsetTop];
+            return [x, y];
+        };
+        const draw = () => {
+            const width = this.$el.clientWidth;
+            const points = medals.map(spot);
+            const tall = points[1][1] - points[0][1] > 40;
+            const first = points[0], last = points[2];
+            const all = tall ? [[width / 2, first[1] - 60], ...points] : [[-20, first[1] - 40], ...points, [width + 20, last[1] - 40]];
+            const drop = tall ? 0 : (points[1][0] - points[0][0]) * 0.27;
+            const d = all.map(([x, y], i) => {
+                if (! i) return `M${x} ${y}`;
+                const [a, b] = all[i - 1];
+                if (tall && i > 1) {
+                    const side = i % 2 ? width * 1.15 : width * -0.15;
+
+                    return `C${side} ${b} ${side} ${y} ${x} ${y}`;
+                }
+
+                return `C${a + (x - a) * 0.3} ${b + drop * 1.33} ${x - (x - a) * 0.3} ${y + drop * 1.33} ${x} ${y}`;
+            }).join('');
+            [shade, line, glint].forEach((path) => path.setAttribute('d', d));
+            const total = line.getTotalLength();
+            stops = all.map((_, i) => i / (all.length - 1)).slice(1, 4);
+            svg.style.setProperty('--long', total);
+            show();
+        };
+        const show = () => {
+            svg.style.setProperty('--draw', value.toFixed(4));
+            medals.forEach((medal, i) => { medal.dataset.on = value >= stops[i] - 0.02; });
+        };
+        const goal = () => {
+            const list = medals[0].closest('ol').getBoundingClientRect();
+            const span = list.height > innerHeight * 1.4 ? list.height : innerHeight * 0.55;
+
+            return Math.min(1, Math.max(0, (innerHeight * 0.86 - list.top) / span));
+        };
+        const tick = () => {
+            const aim = goal();
+            value = Math.abs(aim - value) < 0.002 ? aim : value + (aim - value) * 0.08;
+            show();
+            frame = value === aim ? 0 : requestAnimationFrame(tick);
+        };
+        new ResizeObserver(draw).observe(this.$el);
+        if (! still) addEventListener('scroll', () => { frame ||= requestAnimationFrame(tick); }, { passive: true });
     },
 });
 
@@ -86,6 +161,18 @@ export const counter = () => ({
     left: FILM,
     shoot() {
         this.left = this.left ? this.left - 1 : FILM;
+    },
+});
+
+export const rsvp = () => ({
+    coming: true, guests: 2, sent: false,
+    answer(coming) {
+        this.coming = coming;
+        this.sent = false;
+    },
+    change(by) {
+        this.guests = Math.min(10, Math.max(1, this.guests + by));
+        this.sent = false;
     },
 });
 

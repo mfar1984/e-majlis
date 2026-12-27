@@ -1,8 +1,9 @@
 @props(['qr'])
-<section id="ciri" class="bg-cream py-24 lg:py-32">
+<section id="ciri" class="relative isolate overflow-hidden py-20 lg:py-28">
+    <x-marketing.backdrop motif="gerbang" :petals="10" />
     <div class="wrap">
         <h2 data-rise class="t-2 max-w-[15em]">{{ __('features.title') }}</h2>
-        <div class="mt-14 grid gap-7 md:grid-cols-6 lg:mt-20 lg:grid-cols-12">
+        <div class="mt-12 grid gap-7 md:grid-cols-6 lg:mt-16 lg:grid-cols-12">
             <article data-rise class="tile lift bg-gold-soft md:col-span-6 lg:col-span-5" x-data="counter">
                 <x-marketing.tile-text name="film" class="text-muted" />
                 <button type="button" x-on:click="shoot" class="flex flex-1 items-end justify-between gap-6 p-7 text-left text-terra-deep" aria-label="{{ __('demo.shoot') }}">
@@ -19,6 +20,9 @@
                     <span class="chip left-5">{{ __('compare.film') }}</span><span class="chip right-5">{{ __('compare.original') }}</span>
                 </div>
             </article>
+
+            <x-marketing.rsvp />
+            <x-marketing.wall />
 
             <article data-rise class="tile lift bg-white md:col-span-3 lg:col-span-4" x-data="queue">
                 <x-marketing.tile-text name="offline" class="text-muted" />

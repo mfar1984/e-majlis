@@ -1,9 +1,12 @@
 @props(['qr'])
-<section id="cara" class="bg-sand py-24 lg:py-32">
-    <div class="wrap">
-        <h2 data-rise class="t-2 mx-auto max-w-[14em] text-center">{{ __('steps.title') }}</h2>
-        <ol class="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-3 lg:mt-20">
-            <li data-rise>
+<section id="cara" x-data="thread" class="tint relative isolate overflow-hidden pt-20 pb-36 lg:pt-28 lg:pb-52">
+    <x-marketing.backdrop motif="songket" />
+    <svg class="thread" x-ref="svg" aria-hidden="true"><path x-ref="shade"/><path x-ref="line"/><path x-ref="glint"/></svg>
+    <div class="wrap relative">
+        <h2 data-rise class="t-1 mx-auto max-w-[14em] text-center">{{ __('steps.title') }}</h2>
+        <ol class="mt-20 grid gap-x-8 gap-y-24 md:grid-cols-3 lg:mt-28">
+            <li data-rise class="relative">
+                <span class="medal" data-medal aria-hidden="true">1</span>
                 <div class="step arch lift bg-blush">
                     <div class="printer" data-play>
                         <div class="printer-sheet">
@@ -15,7 +18,8 @@
                 </div>
                 <x-marketing.step-text n="1" />
             </li>
-            <li data-rise>
+            <li data-rise class="relative">
+                <span class="medal" data-medal aria-hidden="true">2</span>
                 <div class="step arch lift">
                     <img src="{{ asset('images/ramai.webp') }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
                     <div class="absolute inset-x-[7%] bottom-[6%] grid gap-2" data-play>
@@ -36,7 +40,8 @@
                 </div>
                 <x-marketing.step-text n="2" />
             </li>
-            <li data-rise>
+            <li data-rise class="relative">
+                <span class="medal" data-medal aria-hidden="true">3</span>
                 <div class="step arch lift bg-gold-soft">
                     <div class="zip" data-play>
                         @foreach (['tangan', 'cincin', 'merenjis', 'akad', 'lampu'] as $i => $image)

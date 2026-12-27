@@ -1,7 +1,7 @@
 @props(['page' => 'home'])
 @php($links = ['nav.how' => lroute('home').'#cara', 'nav.features' => lroute('home').'#ciri', 'nav.demo' => lroute('home').'#demo', 'nav.pricing' => lroute('home').'#harga', 'nav.corporate' => lroute('korporat')])
 <header x-data="{ open: false }" x-on:keydown.escape="open = false" class="sticky top-0 z-40 bg-cream shadow-1">
-    <div class="wrap flex h-[72px] items-center gap-4 xl:gap-8">
+    <div class="wrap flex h-18 items-center gap-4 xl:gap-8">
         <a href="{{ lroute('home') }}" class="mr-auto"><x-marketing.logo /></a>
         <nav class="hidden items-center gap-6 lg:flex">
             @foreach ($links as $label => $url)

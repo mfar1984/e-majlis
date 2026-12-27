@@ -1,4 +1,6 @@
-<section id="soalan" class="wrap grid gap-x-[7vw] gap-y-10 pb-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pb-32">
+<section id="soalan" class="tint relative isolate overflow-clip py-20 lg:py-28">
+    <x-marketing.backdrop motif="bunga" class="backdrop-side" />
+    <div class="wrap grid gap-x-[7vw] gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
     <h2 data-rise class="t-2 self-start lg:sticky lg:top-28">{{ __('faq.title') }}</h2>
     <div x-data="{ open: 1 }" class="border-t border-terra/25">
         @for ($n = 1; $n <= 8; $n++)
@@ -8,5 +10,6 @@
                 <div id="jawapan-{{ $n }}" x-show="open === {{ $n }}" x-collapse><p class="max-w-[38em] pr-10 t-body pb-6 text-muted">{{ __("faq.$n.a") }}</p></div>
             </div>
         @endfor
+    </div>
     </div>
 </section>
