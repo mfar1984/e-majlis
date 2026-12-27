@@ -14,14 +14,13 @@
     "harga": 15,
     "majlis": [
         "party",
-        "aqiqah",
-        "engagement"
+        "aqiqah"
     ],
     "huruf": "skrip",
     "bukaan": "pintu",
     "ruang_tulisan": {
-        "atas": 17,
-        "bawah": 44
+        "atas": 16,
+        "bawah": 49
     },
     "warna": {
         "dinding": "#f6c6d1",
