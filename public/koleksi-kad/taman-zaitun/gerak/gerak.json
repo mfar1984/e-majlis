@@ -1,0 +1,121 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "tulis",
+    "bahan": {
+        "daun-1": {
+            "fail": [
+                "daun-1.webp"
+            ],
+            "paksi": [50.0, 96.15]
+        },
+        "daun-2": {
+            "fail": [
+                "daun-2.webp"
+            ],
+            "paksi": [50.0, 96.15]
+        },
+        "daun-3": {
+            "fail": [
+                "daun-3.webp"
+            ],
+            "paksi": [50.0, 96.15]
+        },
+        "buah": {
+            "fail": [
+                "buah.webp"
+            ],
+            "paksi": [50.0, 10.0]
+        },
+        "bunga": {
+            "fail": [
+                "bunga.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 1,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 50.0, "y": 3.51, "lebar": 16.8, "putar": 96.3, "mula": 0.0, "buai": 5.39 },
+                { "bahan": "buah", "x": 50.0, "y": 3.51, "lebar": 3.5, "putar": 0, "mula": 0.5, "buai": 14 },
+                { "bahan": "daun-2", "x": 55.74, "y": 3.91, "lebar": 18.96, "putar": 110.7, "mula": 0.04, "buai": 5.77 },
+                { "bahan": "daun-3", "x": 61.39, "y": 5.1, "lebar": 12.8, "putar": 116.7, "mula": 0.09, "buai": 5.83 },
+                { "bahan": "daun-1", "x": 66.84, "y": 7.05, "lebar": 16.98, "putar": 139.4, "mula": 0.14, "buai": 3.34 },
+                { "bahan": "buah", "x": 66.84, "y": 7.05, "lebar": 3.5, "putar": 0, "mula": 0.64, "buai": 14 },
+                { "bahan": "daun-2", "x": 72.0, "y": 9.74, "lebar": 15.77, "putar": 131.9, "mula": 0.18, "buai": 4.63 },
+                { "bahan": "daun-3", "x": 76.79, "y": 13.12, "lebar": 16.47, "putar": 133.6, "mula": 0.22, "buai": 3.65 },
+                { "bahan": "daun-1", "x": 81.11, "y": 17.13, "lebar": 14.49, "putar": 163.7, "mula": 0.27, "buai": 5.3 },
+                { "bahan": "buah", "x": 81.11, "y": 17.13, "lebar": 3.5, "putar": 0, "mula": 0.77, "buai": 14 },
+                { "bahan": "daun-2", "x": 84.91, "y": 21.7, "lebar": 13.68, "putar": 166.3, "mula": 0.32, "buai": 3.42 },
+                { "bahan": "daun-3", "x": 88.11, "y": 26.76, "lebar": 16.77, "putar": 153.8, "mula": 0.36, "buai": 3.01 },
+                { "bahan": "daun-1", "x": 90.65, "y": 32.21, "lebar": 18.48, "putar": 160.5, "mula": 0.4, "buai": 3.65 },
+                { "bahan": "buah", "x": 90.65, "y": 32.21, "lebar": 3.5, "putar": 0, "mula": 0.91, "buai": 14 },
+                { "bahan": "daun-2", "x": 92.5, "y": 37.97, "lebar": 19.23, "putar": 181.9, "mula": 0.45, "buai": 3.87 },
+                { "bahan": "daun-3", "x": 93.62, "y": 43.93, "lebar": 19.09, "putar": 177.2, "mula": 0.49, "buai": 5.03 },
+                { "bahan": "daun-1", "x": 94.0, "y": 50.0, "lebar": 13.98, "putar": 191.5, "mula": 0.54, "buai": 5.07 },
+                { "bahan": "buah", "x": 94.0, "y": 50.0, "lebar": 3.5, "putar": 0, "mula": 1.04, "buai": 14 },
+                { "bahan": "daun-2", "x": 93.62, "y": 56.07, "lebar": 19.12, "putar": 194.1, "mula": 0.58, "buai": 3.9 },
+                { "bahan": "daun-3", "x": 92.5, "y": 62.03, "lebar": 15.04, "putar": 179.1, "mula": 0.63, "buai": 3.44 },
+                { "bahan": "daun-1", "x": 90.65, "y": 67.79, "lebar": 13.04, "putar": 186.8, "mula": 0.67, "buai": 4.81 },
+                { "bahan": "buah", "x": 90.65, "y": 67.79, "lebar": 3.5, "putar": 0, "mula": 1.17, "buai": 14 },
+                { "bahan": "daun-2", "x": 88.11, "y": 73.24, "lebar": 12.62, "putar": 201.1, "mula": 0.72, "buai": 4.01 },
+                { "bahan": "daun-3", "x": 84.91, "y": 78.3, "lebar": 14.69, "putar": 209.7, "mula": 0.77, "buai": 4.44 },
+                { "bahan": "daun-1", "x": 81.11, "y": 82.87, "lebar": 14.73, "putar": 206.6, "mula": 0.81, "buai": 5.11 },
+                { "bahan": "buah", "x": 81.11, "y": 82.87, "lebar": 3.5, "putar": 0, "mula": 1.31, "buai": 14 },
+                { "bahan": "daun-2", "x": 76.79, "y": 86.88, "lebar": 12.98, "putar": 226.0, "mula": 0.85, "buai": 3.07 },
+                { "bahan": "daun-3", "x": 72.0, "y": 90.26, "lebar": 17.66, "putar": 230.5, "mula": 0.9, "buai": 3.05 },
+                { "bahan": "daun-1", "x": 66.84, "y": 92.95, "lebar": 17.92, "putar": 227.5, "mula": 0.94, "buai": 4.74 },
+                { "bahan": "buah", "x": 66.84, "y": 92.95, "lebar": 3.5, "putar": 0, "mula": 1.44, "buai": 14 },
+                { "bahan": "daun-2", "x": 61.39, "y": 94.9, "lebar": 12.66, "putar": 230.6, "mula": 0.99, "buai": 3.54 },
+                { "bahan": "daun-3", "x": 55.74, "y": 96.09, "lebar": 19.05, "putar": 247.7, "mula": 1.03, "buai": 5.27 },
+                { "bahan": "daun-1", "x": 50.0, "y": 96.49, "lebar": 18.88, "putar": 281.5, "mula": 1.08, "buai": 4.03 },
+                { "bahan": "buah", "x": 50.0, "y": 96.49, "lebar": 3.5, "putar": 0, "mula": 1.58, "buai": 14 },
+                { "bahan": "daun-2", "x": 44.26, "y": 96.09, "lebar": 14.99, "putar": -74.9, "mula": 1.12, "buai": 5.33 },
+                { "bahan": "daun-3", "x": 38.61, "y": 94.9, "lebar": 13.33, "putar": -55.9, "mula": 1.17, "buai": 5.39 },
+                { "bahan": "daun-1", "x": 33.16, "y": 92.95, "lebar": 18.4, "putar": -63.1, "mula": 1.21, "buai": 5.84 },
+                { "bahan": "buah", "x": 33.16, "y": 92.95, "lebar": 3.5, "putar": 0, "mula": 1.71, "buai": 14 },
+                { "bahan": "daun-2", "x": 28.0, "y": 90.26, "lebar": 13.22, "putar": -45.7, "mula": 1.26, "buai": 4.83 },
+                { "bahan": "daun-3", "x": 23.21, "y": 86.88, "lebar": 18.8, "putar": -37.9, "mula": 1.3, "buai": 5.77 },
+                { "bahan": "daun-1", "x": 18.89, "y": 82.87, "lebar": 16.28, "putar": -32.0, "mula": 1.35, "buai": 3.95 },
+                { "bahan": "buah", "x": 18.89, "y": 82.87, "lebar": 3.5, "putar": 0, "mula": 1.85, "buai": 14 },
+                { "bahan": "daun-2", "x": 15.09, "y": 78.3, "lebar": 13.8, "putar": -32.4, "mula": 1.4, "buai": 3.45 },
+                { "bahan": "daun-3", "x": 11.89, "y": 73.24, "lebar": 17.25, "putar": -3.5, "mula": 1.44, "buai": 3.48 },
+                { "bahan": "daun-1", "x": 9.35, "y": 67.79, "lebar": 12.93, "putar": 0.7, "mula": 1.48, "buai": 4.6 },
+                { "bahan": "buah", "x": 9.35, "y": 67.79, "lebar": 3.5, "putar": 0, "mula": 1.98, "buai": 14 },
+                { "bahan": "daun-2", "x": 7.5, "y": 62.03, "lebar": 15.34, "putar": -14.6, "mula": 1.53, "buai": 4.78 },
+                { "bahan": "daun-3", "x": 6.38, "y": 56.07, "lebar": 18.18, "putar": -5.0, "mula": 1.57, "buai": 4.27 },
+                { "bahan": "daun-1", "x": 6.0, "y": 50.0, "lebar": 12.98, "putar": 10.8, "mula": 1.62, "buai": 3.1 },
+                { "bahan": "buah", "x": 6.0, "y": 50.0, "lebar": 3.5, "putar": 0, "mula": 2.12, "buai": 14 },
+                { "bahan": "daun-2", "x": 6.38, "y": 43.93, "lebar": 15.93, "putar": 12.7, "mula": 1.67, "buai": 3.39 },
+                { "bahan": "daun-3", "x": 7.5, "y": 37.97, "lebar": 17.54, "putar": 19.5, "mula": 1.71, "buai": 4.89 },
+                { "bahan": "daun-1", "x": 9.35, "y": 32.21, "lebar": 17.92, "putar": 1.7, "mula": 1.75, "buai": 4.3 },
+                { "bahan": "buah", "x": 9.35, "y": 32.21, "lebar": 3.5, "putar": 0, "mula": 2.25, "buai": 14 },
+                { "bahan": "daun-2", "x": 11.89, "y": 26.76, "lebar": 13.61, "putar": 25.4, "mula": 1.8, "buai": 3.88 },
+                { "bahan": "daun-3", "x": 15.09, "y": 21.7, "lebar": 15.66, "putar": 34.4, "mula": 1.84, "buai": 5.56 },
+                { "bahan": "daun-1", "x": 18.89, "y": 17.13, "lebar": 19.19, "putar": 25.9, "mula": 1.89, "buai": 4.46 },
+                { "bahan": "buah", "x": 18.89, "y": 17.13, "lebar": 3.5, "putar": 0, "mula": 2.39, "buai": 14 },
+                { "bahan": "daun-2", "x": 23.21, "y": 13.12, "lebar": 17.52, "putar": 33.1, "mula": 1.93, "buai": 3.87 },
+                { "bahan": "daun-3", "x": 28.0, "y": 9.74, "lebar": 15.33, "putar": 32.4, "mula": 1.98, "buai": 4.13 },
+                { "bahan": "daun-1", "x": 33.16, "y": 7.05, "lebar": 19.27, "putar": 63.0, "mula": 2.02, "buai": 4.88 },
+                { "bahan": "buah", "x": 33.16, "y": 7.05, "lebar": 3.5, "putar": 0, "mula": 2.52, "buai": 14 },
+                { "bahan": "daun-2", "x": 38.61, "y": 5.1, "lebar": 15.97, "putar": 58.2, "mula": 2.07, "buai": 3.27 },
+                { "bahan": "daun-3", "x": 44.26, "y": 3.91, "lebar": 14.44, "putar": 82.9, "mula": 2.11, "buai": 5.6 },
+                { "bahan": "bunga", "x": 10.0, "y": 8.65, "lebar": 13.87, "putar": 0, "mula": 1.8, "buai": 7 },
+                { "bahan": "bunga", "x": 17.5, "y": 5.14, "lebar": 9.6, "putar": 20, "mula": 1.95, "buai": 7 },
+                { "bahan": "bunga", "x": 91.0, "y": 90.81, "lebar": 14.93, "putar": 40, "mula": 2.1, "buai": 7 },
+                { "bahan": "bunga", "x": 82.5, "y": 95.14, "lebar": 10.13, "putar": 60, "mula": 2.25, "buai": 7 },
+                { "bahan": "bunga", "x": 6.0, "y": 14.05, "lebar": 8.0, "putar": 80, "mula": 2.4, "buai": 7 },
+                { "bahan": "bunga", "x": 95.0, "y": 85.41, "lebar": 8.0, "putar": 100, "mula": 2.55, "buai": 7 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "helai-1.webp",
+            "helai-2.webp"
+        ],
+        "bilangan": 9
+    }
+}

@@ -1,0 +1,60 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "tompok-1": {
+            "fail": [
+                "tompok-1.webp"
+            ],
+            "paksi": [93.75, 3.57]
+        },
+        "tompok-2": {
+            "fail": [
+                "tompok-2.webp"
+            ],
+            "paksi": [6.67, 92.0]
+        },
+        "bunga-1": {
+            "fail": [
+                "bunga-1.webp"
+            ],
+            "paksi": [33.82, 98.04]
+        },
+        "bunga-2": {
+            "fail": [
+                "bunga-2.webp"
+            ],
+            "paksi": [33.33, 98.1]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [100.0, 0.0],
+            "buai": 1.5,
+            "lapisan": [
+                { "bahan": "tompok-1", "x": 100.0, "y": 0.0, "lebar": 40.0, "putar": 0, "mula": 0.2, "buai": 3, "masa": 6 }
+            ]
+        },
+        {
+            "paksi": [0.0, 100.0],
+            "buai": 1.5,
+            "lapisan": [
+                { "bahan": "tompok-2", "x": 0.0, "y": 100.0, "lebar": 37.5, "putar": 0, "mula": 0.4, "buai": 3, "masa": 7 }
+            ]
+        },
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 0,
+            "lapisan": [
+                { "bahan": "bunga-1", "x": 74.0, "y": 31.35, "lebar": 34.0, "putar": 0, "mula": 0.7, "buai": 4.5, "masuk": "lukis", "masa": 4.2 },
+                { "bahan": "bunga-2", "x": 21.0, "y": 100.0, "lebar": 30.0, "putar": 0, "mula": 1, "buai": 4, "masuk": "lukis", "masa": 4.8 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "helai.webp"
+        ],
+        "bilangan": 6
+    }
+}

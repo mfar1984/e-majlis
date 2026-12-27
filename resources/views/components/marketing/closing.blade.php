@@ -9,6 +9,6 @@
         </div>
     </div>
     <div class="arches" data-play aria-hidden="true">
-        @foreach (config('site.events') as $event)<div class="arch" style="--n:{{ $loop->index }}"><img src="{{ asset("images/{$event['main']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $event['focus'] }}"></div>@endforeach
+        @foreach (array_filter(config('site.events'), fn ($event) => $event['tab'] ?? true) as $event)<div class="arch" style="--n:{{ $loop->index }}"><img src="{{ asset("images/{$event['main']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $event['focus'] }}"></div>@endforeach
     </div>
 </section>

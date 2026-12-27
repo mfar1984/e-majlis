@@ -1,0 +1,74 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "daun-1": {
+            "fail": [
+                "daun-1.webp"
+            ],
+            "paksi": [50.0, 96.15]
+        },
+        "daun-2": {
+            "fail": [
+                "daun-2.webp"
+            ],
+            "paksi": [50.0, 96.15]
+        },
+        "juntai-1": {
+            "fail": [
+                "juntai-1.webp"
+            ],
+            "paksi": [50.0, 0.7]
+        },
+        "juntai-2": {
+            "fail": [
+                "juntai-2.webp"
+            ],
+            "paksi": [50.0, 0.98]
+        },
+        "juntai-3": {
+            "fail": [
+                "juntai-3.webp"
+            ],
+            "paksi": [50.0, 1.39]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 0.0],
+            "buai": 0.8,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 0.0, "y": 3.74, "lebar": 15.97, "putar": 215.4, "mula": 0.0, "buai": 4 },
+                { "bahan": "daun-2", "x": 8.25, "y": 4.69, "lebar": 15.95, "putar": 230.7, "mula": 0.05, "buai": 4 },
+                { "bahan": "daun-1", "x": 16.5, "y": 1.98, "lebar": 13.79, "putar": 233.2, "mula": 0.1, "buai": 4 },
+                { "bahan": "daun-2", "x": 24.75, "y": 3.82, "lebar": 17.22, "putar": 133.6, "mula": 0.15, "buai": 4 },
+                { "bahan": "daun-1", "x": 33.0, "y": 3.29, "lebar": 12.07, "putar": 185.3, "mula": 0.2, "buai": 4 },
+                { "bahan": "daun-2", "x": 41.25, "y": 3.6, "lebar": 10.23, "putar": 146.0, "mula": 0.25, "buai": 4 },
+                { "bahan": "daun-1", "x": 49.5, "y": 2.72, "lebar": 17.34, "putar": 211.9, "mula": 0.3, "buai": 4 },
+                { "bahan": "daun-2", "x": 57.75, "y": 2.37, "lebar": 16.4, "putar": 136.7, "mula": 0.35, "buai": 4 },
+                { "bahan": "daun-1", "x": 66.0, "y": 3.73, "lebar": 11.12, "putar": 120.2, "mula": 0.4, "buai": 4 },
+                { "bahan": "daun-2", "x": 74.25, "y": 4.48, "lebar": 11.77, "putar": 145.9, "mula": 0.45, "buai": 4 },
+                { "bahan": "daun-1", "x": 82.5, "y": 4.81, "lebar": 17.0, "putar": 154.7, "mula": 0.5, "buai": 4 },
+                { "bahan": "daun-2", "x": 90.75, "y": 4.75, "lebar": 14.37, "putar": 201.3, "mula": 0.55, "buai": 4 },
+                { "bahan": "daun-1", "x": 99.0, "y": 2.5, "lebar": 17.54, "putar": 202.9, "mula": 0.6, "buai": 4 },
+                { "bahan": "juntai-3", "x": 33.0, "y": 3.78, "lebar": 17.1, "putar": 0, "mula": 0.46, "buai": 4.43, "masuk": "tumbuh", "masa": 5.0 },
+                { "bahan": "juntai-2", "x": 58.0, "y": 3.78, "lebar": 15.3, "putar": 0, "mula": 0.42, "buai": 3.1, "masuk": "tumbuh", "masa": 4.2 },
+                { "bahan": "juntai-2", "x": 13.0, "y": 3.78, "lebar": 15.3, "putar": 0, "mula": 0.73, "buai": 2.83, "masuk": "tumbuh", "masa": 3.8 },
+                { "bahan": "juntai-3", "x": 67.0, "y": 3.78, "lebar": 16.2, "putar": 0, "mula": 0.58, "buai": 2.63, "masuk": "tumbuh", "masa": 4.1 },
+                { "bahan": "juntai-2", "x": 42.0, "y": 3.78, "lebar": 17.1, "putar": 0, "mula": 0.54, "buai": 3.71, "masuk": "tumbuh", "masa": 3.6 },
+                { "bahan": "juntai-2", "x": 86.5, "y": 3.78, "lebar": 16.2, "putar": 0, "mula": 0.85, "buai": 3.86, "masuk": "tumbuh", "masa": 4.1 },
+                { "bahan": "juntai-1", "x": 22.0, "y": 3.78, "lebar": 17.1, "putar": 0, "mula": 0.81, "buai": 3.12, "masuk": "tumbuh", "masa": 4.9 },
+                { "bahan": "juntai-1", "x": 76.5, "y": 3.78, "lebar": 15.84, "putar": 0, "mula": 0.83, "buai": 3.46, "masuk": "tumbuh", "masa": 4.1 },
+                { "bahan": "juntai-1", "x": 3.0, "y": 3.78, "lebar": 15.84, "putar": 0, "mula": 1.07, "buai": 3.46, "masuk": "tumbuh", "masa": 4.7 },
+                { "bahan": "juntai-1", "x": 96.0, "y": 3.78, "lebar": 18.36, "putar": 0, "mula": 1.1, "buai": 2.61, "masuk": "tumbuh", "masa": 5.2 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kelopak-1.webp",
+            "kelopak-2.webp"
+        ],
+        "bilangan": 18
+    }
+}

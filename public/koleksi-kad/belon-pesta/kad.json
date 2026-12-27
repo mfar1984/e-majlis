@@ -1,0 +1,47 @@
+{
+    "kod": "PA001",
+    "nama": {
+        "ms": "Belon pesta",
+        "en": "Balloon party",
+        "zh": "气球派对"
+    },
+    "cerita": {
+        "ms": "Belon warna-warni naik dari bawah kad, dengan bendera kecil dan konfeti.",
+        "en": "Colourful balloons rise from the bottom of the card, with bunting and confetti.",
+        "zh": "缤纷气球从卡片下方升起，伴着彩旗与彩纸。"
+    },
+    "tema": "party",
+    "harga": 15,
+    "majlis": [
+        "party",
+        "aqiqah"
+    ],
+    "huruf": "klasik",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 20,
+        "bawah": 45
+    },
+    "warna": {
+        "dinding": "#f8cbb0",
+        "teks": "#4a1f1f",
+        "kertas": "#fffaf2",
+        "tulisan": "#7c2832",
+        "garis": "#e0962c",
+        "pintu": "#d9505c",
+        "hiasan": "#ffe2a8",
+        "butang": "#c93f4c",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Adam Rayyan",
+        "singkatan": "AR",
+        "oleh": "Mama & Papa",
+        "jenis": {
+            "ms": "Hari jadi ke-7",
+            "en": "7th birthday",
+            "zh": "7岁生日"
+        },
+        "majlis": "party"
+    }
+}

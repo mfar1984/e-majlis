@@ -1,0 +1,70 @@
+{
+    "tulisan": "naik",
+    "bahan": {
+        "tirai": {
+            "fail": [
+                "tirai.webp"
+            ],
+            "paksi": [4.62, 0.53]
+        },
+        "lampu": {
+            "fail": [
+                "lampu.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "bunga-1": {
+            "fail": [
+                "bunga-1-1.webp",
+                "bunga-1-2.webp",
+                "bunga-1-3.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "bunga-2": {
+            "fail": [
+                "bunga-2-1.webp",
+                "bunga-2-2.webp",
+                "bunga-2-3.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "tirai-kanan": {
+            "fail": [
+                "tirai-kanan.webp"
+            ],
+            "paksi": [95.38, 0.53]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 0,
+            "lapisan": [
+                { "bahan": "tirai", "x": 0.0, "y": 0.0, "lebar": 32.5, "putar": 0, "mula": 0.1, "buai": 1.2, "masuk": "kiri", "masa": 5 },
+                { "bahan": "tirai-kanan", "x": 100.0, "y": 0.0, "lebar": 32.5, "putar": 0, "mula": 0.1, "buai": 1.2, "masuk": "kanan", "masa": 5.4 },
+                { "bahan": "lampu", "x": 24.0, "y": 1.89, "lebar": 8.0, "putar": 0, "mula": 0.8, "buai": 0, "gerak": "kelip", "masa": 1.8 },
+                { "bahan": "lampu", "x": 29.2, "y": 3.72, "lebar": 8.0, "putar": 0, "mula": 0.86, "buai": 0, "gerak": "kelip", "masa": 2.3 },
+                { "bahan": "lampu", "x": 34.4, "y": 5.14, "lebar": 8.0, "putar": 0, "mula": 0.92, "buai": 0, "gerak": "kelip", "masa": 2.8 },
+                { "bahan": "lampu", "x": 39.6, "y": 6.15, "lebar": 8.0, "putar": 0, "mula": 0.98, "buai": 0, "gerak": "kelip", "masa": 3.3 },
+                { "bahan": "lampu", "x": 44.8, "y": 6.76, "lebar": 8.0, "putar": 0, "mula": 1.04, "buai": 0, "gerak": "kelip", "masa": 1.8 },
+                { "bahan": "lampu", "x": 50.0, "y": 6.96, "lebar": 8.0, "putar": 0, "mula": 1.1, "buai": 0, "gerak": "kelip", "masa": 2.3 },
+                { "bahan": "lampu", "x": 55.2, "y": 6.76, "lebar": 8.0, "putar": 0, "mula": 1.16, "buai": 0, "gerak": "kelip", "masa": 2.8 },
+                { "bahan": "lampu", "x": 60.4, "y": 6.15, "lebar": 8.0, "putar": 0, "mula": 1.22, "buai": 0, "gerak": "kelip", "masa": 3.3 },
+                { "bahan": "lampu", "x": 65.6, "y": 5.14, "lebar": 8.0, "putar": 0, "mula": 1.28, "buai": 0, "gerak": "kelip", "masa": 1.8 },
+                { "bahan": "lampu", "x": 70.8, "y": 3.72, "lebar": 8.0, "putar": 0, "mula": 1.34, "buai": 0, "gerak": "kelip", "masa": 2.3 },
+                { "bahan": "lampu", "x": 76.0, "y": 1.89, "lebar": 8.0, "putar": 0, "mula": 1.4, "buai": 0, "gerak": "kelip", "masa": 2.8 },
+                { "bahan": "bunga-1", "x": 5.5, "y": 33.78, "lebar": 14.3, "putar": 0, "mula": 0.9, "buai": 7 },
+                { "bahan": "bunga-2", "x": 11.5, "y": 35.41, "lebar": 8.25, "putar": 25, "mula": 1.02, "buai": 7 },
+                { "bahan": "bunga-1", "x": 94.5, "y": 33.78, "lebar": 14.3, "putar": 50, "mula": 1.14, "buai": 7 },
+                { "bahan": "bunga-2", "x": 88.5, "y": 35.41, "lebar": 8.25, "putar": 75, "mula": 1.26, "buai": 7 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kelopak.webp"
+        ],
+        "bilangan": 14
+    }
+}

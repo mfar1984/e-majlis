@@ -1,0 +1,47 @@
+{
+    "kod": "PA002",
+    "nama": {
+        "ms": "Malam neon",
+        "en": "Neon night",
+        "zh": "霓虹之夜"
+    },
+    "cerita": {
+        "ms": "Bola disko, lampu neon dan lantai tarian untuk parti malam.",
+        "en": "A disco ball, neon lights and a dance floor for a night party.",
+        "zh": "迪斯科球、霓虹灯与舞池，献给夜晚派对。"
+    },
+    "tema": "party",
+    "harga": 20,
+    "majlis": [
+        "party",
+        "corporate"
+    ],
+    "huruf": "moden",
+    "bukaan": "tirai",
+    "ruang_tulisan": {
+        "atas": 35,
+        "bawah": 25
+    },
+    "warna": {
+        "dinding": "#241046",
+        "teks": "#f6ecff",
+        "kertas": "#1d0d38",
+        "tulisan": "#f6ecff",
+        "garis": "#9b6bff",
+        "pintu": "#1a0b33",
+        "hiasan": "#ff4fa3",
+        "butang": "#ff4fa3",
+        "atas_butang": "#1a0b33"
+    },
+    "contoh": {
+        "nama": "Dania",
+        "singkatan": "D",
+        "oleh": "Dania & BFF",
+        "jenis": {
+            "ms": "Parti hari jadi ke-21",
+            "en": "21st birthday party",
+            "zh": "21岁生日派对"
+        },
+        "majlis": "party"
+    }
+}

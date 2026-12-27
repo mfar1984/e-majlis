@@ -1,0 +1,104 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "tapak": {
+            "fail": [
+                "tapak.webp"
+            ],
+            "paksi": [50.0, 20.0]
+        },
+        "kek-1": {
+            "fail": [
+                "kek-1.webp"
+            ],
+            "paksi": [50.0, 97.87]
+        },
+        "kek-2": {
+            "fail": [
+                "kek-2.webp"
+            ],
+            "paksi": [50.0, 97.62]
+        },
+        "kek-3": {
+            "fail": [
+                "kek-3.webp"
+            ],
+            "paksi": [50.0, 97.3]
+        },
+        "lilin-1": {
+            "fail": [
+                "lilin-1.webp"
+            ],
+            "paksi": [50.0, 95.83]
+        },
+        "lilin-2": {
+            "fail": [
+                "lilin-2.webp"
+            ],
+            "paksi": [50.0, 95.83]
+        },
+        "lilin-3": {
+            "fail": [
+                "lilin-3.webp"
+            ],
+            "paksi": [50.0, 95.83]
+        },
+        "api": {
+            "fail": [
+                "api.webp"
+            ],
+            "paksi": [50.0, 70.83]
+        },
+        "reben": {
+            "fail": [
+                "reben.webp"
+            ],
+            "paksi": [50.0, 32.5]
+        },
+        "bendera": {
+            "fail": [
+                "bendera.webp"
+            ],
+            "paksi": [0.93, 3.64]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 0.0],
+            "buai": 0.5,
+            "lapisan": [
+                { "bahan": "bendera", "x": -2.5, "y": 1.08, "lebar": 107.0, "putar": 0, "mula": 0.05, "buai": 1.4, "masuk": "turun", "masa": 4.6 },
+                { "bahan": "reben", "x": 6.5, "y": 3.24, "lebar": 20.8, "putar": -12, "mula": 0.5, "buai": 8 },
+                { "bahan": "reben", "x": 93.5, "y": 3.24, "lebar": 20.8, "putar": 12, "mula": 0.62, "buai": 8 }
+            ]
+        },
+        {
+            "paksi": [50.0, 100.0],
+            "buai": 0.35,
+            "lapisan": [
+                { "bahan": "tapak", "x": 50.0, "y": 94.05, "lebar": 75.0, "putar": 0, "mula": 0.1, "buai": 0, "masuk": "naik", "gerak": "diam" },
+                { "bahan": "kek-1", "x": 50.0, "y": 93.78, "lebar": 63.0, "putar": 0, "mula": 0.4, "buai": 0, "masuk": "turun", "gerak": "diam" },
+                { "bahan": "kek-2", "x": 50.0, "y": 83.38, "lebar": 46.0, "putar": 0, "mula": 0.72, "buai": 0, "masuk": "turun", "gerak": "diam" },
+                { "bahan": "kek-3", "x": 50.0, "y": 74.46, "lebar": 30.0, "putar": 0, "mula": 1.04, "buai": 0, "masuk": "turun", "gerak": "diam" },
+                { "bahan": "lilin-1", "x": 41.0, "y": 67.09, "lebar": 3.5, "putar": 0, "mula": 1.6, "buai": 0, "masuk": "tumbuh", "gerak": "diam" },
+                { "bahan": "api", "x": 41.0, "y": 61.42, "lebar": 12.0, "putar": 0, "mula": 2.3, "buai": 5, "gerak": "nyala", "masa": 0.7 },
+                { "bahan": "lilin-2", "x": 47.0, "y": 66.69, "lebar": 3.5, "putar": 0, "mula": 1.7, "buai": 0, "masuk": "tumbuh", "gerak": "diam" },
+                { "bahan": "api", "x": 47.0, "y": 61.01, "lebar": 12.0, "putar": 0, "mula": 2.46, "buai": 5, "gerak": "nyala", "masa": 0.83 },
+                { "bahan": "lilin-3", "x": 53.0, "y": 66.69, "lebar": 3.5, "putar": 0, "mula": 1.8, "buai": 0, "masuk": "tumbuh", "gerak": "diam" },
+                { "bahan": "api", "x": 53.0, "y": 61.01, "lebar": 12.0, "putar": 0, "mula": 2.62, "buai": 5, "gerak": "nyala", "masa": 0.96 },
+                { "bahan": "lilin-1", "x": 59.0, "y": 67.09, "lebar": 3.5, "putar": 0, "mula": 1.9, "buai": 0, "masuk": "tumbuh", "gerak": "diam" },
+                { "bahan": "api", "x": 59.0, "y": 61.42, "lebar": 12.0, "putar": 0, "mula": 2.78, "buai": 5, "gerak": "nyala", "masa": 1.09 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kertas-1.webp",
+            "kertas-2.webp",
+            "kertas-3.webp",
+            "kertas-4.webp"
+        ],
+        "bilangan": 26
+    }
+}

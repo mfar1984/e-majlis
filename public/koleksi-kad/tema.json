@@ -23,5 +23,10 @@
         "ms": "Moden",
         "en": "Modern",
         "zh": "现代"
+    },
+    "party": {
+        "ms": "Party",
+        "en": "Party",
+        "zh": "派对"
     }
 }

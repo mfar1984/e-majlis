@@ -1,5 +1,5 @@
 @props(['qr'])
-@php($events = config('site.events'))
+@php($events = array_filter(config('site.events'), fn ($event) => $event['tab'] ?? true))
 @php($first = array_key_first($events))
 <section data-hero x-data="stage({{ count($events) }})" x-bind:data-step="step" data-step="5" class="hero mood">
     <div class="petals" x-bind:data-shape="shape" data-shape="{{ $events[$first]['shape'] }}" aria-hidden="true">@for ($i = 0; $i < 16; $i++)<i style="--n:{{ $i }};left:{{ ($i * 37 + 4) % 100 }}%"></i>@endfor</div>

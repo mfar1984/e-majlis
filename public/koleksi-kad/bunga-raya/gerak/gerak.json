@@ -1,0 +1,76 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "daun-1": {
+            "fail": [
+                "daun-1.webp"
+            ],
+            "paksi": [50.0, 97.17]
+        },
+        "bunga-1": {
+            "fail": [
+                "bunga-1.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "daun-2": {
+            "fail": [
+                "daun-2.webp"
+            ],
+            "paksi": [50.0, 97.17]
+        },
+        "bunga-2": {
+            "fail": [
+                "bunga-2.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [92.5, 4.05],
+            "buai": 2.6,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 92.5, "y": 4.05, "lebar": 28.57, "putar": 139.4, "mula": 0.46, "buai": 3.59 },
+                { "bahan": "daun-2", "x": 92.5, "y": 4.05, "lebar": 31.69, "putar": 161.4, "mula": 0.37, "buai": 3.84 },
+                { "bahan": "daun-1", "x": 92.5, "y": 4.05, "lebar": 22.78, "putar": 180.7, "mula": 0.28, "buai": 3.89 },
+                { "bahan": "daun-2", "x": 92.5, "y": 4.05, "lebar": 28.83, "putar": 207.0, "mula": 0.19, "buai": 2.23 },
+                { "bahan": "daun-1", "x": 92.5, "y": 4.05, "lebar": 27.07, "putar": 222.5, "mula": 0.1, "buai": 3.09 },
+                { "bahan": "daun-2", "x": 92.5, "y": 4.05, "lebar": 28.1, "putar": 242.1, "mula": 0.19, "buai": 2.43 },
+                { "bahan": "daun-1", "x": 92.5, "y": 4.05, "lebar": 25.22, "putar": 273.2, "mula": 0.28, "buai": 3.53 },
+                { "bahan": "daun-2", "x": 92.5, "y": 4.05, "lebar": 24.06, "putar": 294.0, "mula": 0.37, "buai": 2.28 },
+                { "bahan": "daun-1", "x": 92.5, "y": 4.05, "lebar": 28.52, "putar": 309.3, "mula": 0.46, "buai": 2.0 },
+                { "bahan": "bunga-1", "x": 104.33, "y": 17.77, "lebar": 26.5, "putar": 61.0, "mula": 1.26, "buai": 4.63 },
+                { "bahan": "bunga-2", "x": 65.43, "y": -1.56, "lebar": 28.62, "putar": 15.1, "mula": 1.04, "buai": 6.95 },
+                { "bahan": "bunga-1", "x": 65.98, "y": 18.39, "lebar": 21.2, "putar": 61.1, "mula": 0.82, "buai": 4.87 },
+                { "bahan": "bunga-2", "x": 88.96, "y": 5.97, "lebar": 48.76, "putar": 67.3, "mula": 0.6, "buai": 5.62 }
+            ]
+        },
+        {
+            "paksi": [7.5, 96.22],
+            "buai": 2.6,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 7.5, "y": 96.22, "lebar": 29.11, "putar": -46.0, "mula": 0.76, "buai": 3.88 },
+                { "bahan": "daun-2", "x": 7.5, "y": 96.22, "lebar": 29.23, "putar": -16.3, "mula": 0.67, "buai": 3.79 },
+                { "bahan": "daun-1", "x": 7.5, "y": 96.22, "lebar": 25.41, "putar": -0.4, "mula": 0.58, "buai": 2.33 },
+                { "bahan": "daun-2", "x": 7.5, "y": 96.22, "lebar": 23.92, "putar": 18.7, "mula": 0.49, "buai": 2.6 },
+                { "bahan": "daun-1", "x": 7.5, "y": 96.22, "lebar": 28.38, "putar": 40.0, "mula": 0.4, "buai": 3.36 },
+                { "bahan": "daun-2", "x": 7.5, "y": 96.22, "lebar": 25.79, "putar": 65.1, "mula": 0.49, "buai": 3.64 },
+                { "bahan": "daun-1", "x": 7.5, "y": 96.22, "lebar": 27.19, "putar": 87.2, "mula": 0.58, "buai": 2.96 },
+                { "bahan": "daun-2", "x": 7.5, "y": 96.22, "lebar": 29.37, "putar": 106.6, "mula": 0.67, "buai": 3.95 },
+                { "bahan": "daun-1", "x": 7.5, "y": 96.22, "lebar": 22.72, "putar": 135.5, "mula": 0.76, "buai": 3.69 },
+                { "bahan": "bunga-1", "x": -4.33, "y": 82.5, "lebar": 26.5, "putar": 1.3, "mula": 1.56, "buai": 6.36 },
+                { "bahan": "bunga-2", "x": 34.57, "y": 101.83, "lebar": 28.62, "putar": 25.6, "mula": 1.34, "buai": 5.74 },
+                { "bahan": "bunga-1", "x": 34.02, "y": 81.88, "lebar": 21.2, "putar": 0.6, "mula": 1.12, "buai": 4.14 },
+                { "bahan": "bunga-2", "x": 11.04, "y": 94.31, "lebar": 48.76, "putar": 12.7, "mula": 0.9, "buai": 6.87 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kelopak.webp"
+        ],
+        "bilangan": 9
+    }
+}

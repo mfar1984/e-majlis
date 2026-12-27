@@ -1,11 +1,30 @@
 @php($home = lroute('home'))
 @php($stages = config('site.menu_features'))
-@php($events = config('site.events'))
+@inject('catalog', 'App\Support\CardCatalog')
+@php($shop = lroute('kad-digital'))
+@php($picks = $catalog->only(config('site.card_picks')))
+@php($go = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>')
+<style>{!! $catalog->css($picks) !!}</style>
 <header x-data="navbar" data-solid="false" x-bind:data-solid="solid || open ? 'true' : 'false'" x-on:keydown.escape="escape" x-on:click.outside="shut" x-on:focusout="if ($event.relatedTarget && ! $el.contains($event.relatedTarget)) shut()" class="nav">
     <div class="wrap nav-bar">
         <a href="{{ $home }}" class="flex justify-self-start"><x-marketing.logo /></a>
         <nav class="nav-links" aria-label="{{ __('nav.menu') }}">
-            <a href="{{ $home }}#kad" x-bind:data-on="here === 'kad' ? 'true' : 'false'">{{ __('nav.card') }}</a>
+            <div class="nav-drop" x-on:pointerenter="hover($event, 'cards')" x-on:pointerleave="leave($event)">
+                <button type="button" data-menu="cards" x-on:click="toggle('cards')" aria-expanded="false" x-bind:aria-expanded="panel === 'cards' ? 'true' : 'false'" aria-controls="menu-kad" x-bind:data-on="here === 'kad' ? 'true' : 'false'">{{ __('nav.card') }}<x-marketing.arrow /></button>
+                <div id="menu-kad" class="nav-panel nav-mega" x-show="panel === 'cards'" x-cloak x-transition.opacity.duration.200ms x-on:click="shut">
+                    <div class="nav-cards">
+                        <div class="nav-themes">
+                            <h2>{{ __('menu.themes') }}</h2>
+                            @foreach ($catalog->themes() as $key => $theme)<a href="{{ $shop }}?tema={{ $key }}">{{ $theme }}</a>@endforeach
+                        </div>
+                        <div>
+                            <h2>{{ __('menu.picks') }}</h2>
+                            <div class="nav-picks">@foreach ($picks as $card)<x-marketing.nav-pick :card="$card" />@endforeach</div>
+                        </div>
+                    </div>
+                    <p><a href="{{ $shop }}">{{ __('shop.all', ['count' => $catalog->all()->count()]) }}{!! $go !!}</a><span class="ml-auto">{{ __('menu.free') }}</span></p>
+                </div>
+            </div>
 
             <div class="nav-drop" x-on:pointerenter="hover($event, 'features')" x-on:pointerleave="leave($event)">
                 <button type="button" data-menu="features" x-on:click="toggle('features')" aria-expanded="false" x-bind:aria-expanded="panel === 'features' ? 'true' : 'false'" aria-controls="menu-ciri" x-bind:data-on="here === 'ciri' ? 'true' : 'false'">{{ __('menu.features') }}<x-marketing.arrow /></button>
@@ -25,12 +44,18 @@
                 </div>
             </div>
 
-            <div class="nav-drop relative" x-on:pointerenter="hover($event, 'events')" x-on:pointerleave="leave($event)">
+            <div class="nav-drop" x-on:pointerenter="hover($event, 'events')" x-on:pointerleave="leave($event)">
                 <button type="button" data-menu="events" x-on:click="toggle('events')" aria-expanded="false" x-bind:aria-expanded="panel === 'events' ? 'true' : 'false'" aria-controls="menu-majlis">{{ __('menu.events') }}<x-marketing.arrow /></button>
-                <div id="menu-majlis" class="nav-panel nav-events" x-show="panel === 'events'" x-cloak x-transition.opacity.duration.200ms x-on:click="shut">
-                    @foreach ($events as $event => $look)
-                        <a href="{{ $home }}#kad" x-on:click="$dispatch('pilih-majlis', {{ $loop->index }})" style="--tint:{{ $look['soft'] }}"><img src="{{ asset("images/kecil-{$look['main']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $look['focus'] }}"><span><b>{{ __("events.$event") }}</b><small>{{ __("events.$event.line") }}</small></span></a>
-                    @endforeach
+                <div id="menu-majlis" class="nav-panel nav-mega nav-wide" x-show="panel === 'events'" x-cloak x-transition.opacity.duration.200ms x-on:click="shut">
+                    <div class="nav-events">
+                        @foreach (config('site.occasions') as $group => $of)
+                            <div>
+                                <div class="arch"><img src="{{ asset("images/kecil-{$of['image']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $of['focus'] }}"></div>
+                                <h2>{{ __("occasions.$group") }}</h2>
+                                @foreach (array_keys($of['items']) as $occasion)<a href="{{ $shop }}?majlis={{ $occasion }}">{{ __("occasions.$occasion") }}</a>@endforeach
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
 
@@ -48,7 +73,17 @@
 
     <div id="menu" x-show="open" x-cloak x-collapse class="nav-menu nav-phone lg:hidden">
         <nav class="wrap" aria-label="{{ __('nav.menu') }}" x-on:click="if ($event.target.closest('a')) shut()">
-            <a href="{{ $home }}#kad">{{ __('nav.card') }}</a>
+            <button type="button" x-on:click="toggle('cards')" x-bind:aria-expanded="panel === 'cards' ? 'true' : 'false'" aria-controls="telefon-kad">{{ __('nav.card') }}<x-marketing.arrow /></button>
+            <div id="telefon-kad" x-show="panel === 'cards'" x-cloak x-collapse>
+                <div class="nav-cards">
+                    <div class="nav-picks">@foreach ($picks as $card)<x-marketing.nav-pick :card="$card" />@endforeach</div>
+                    <div class="nav-themes">
+                        <h2>{{ __('menu.themes') }}</h2>
+                        @foreach ($catalog->themes() as $key => $theme)<a href="{{ $shop }}?tema={{ $key }}">{{ $theme }}</a>@endforeach
+                    </div>
+                    <a href="{{ $shop }}" class="btn btn-secondary">{{ __('shop.all', ['count' => $catalog->all()->count()]) }}</a>
+                </div>
+            </div>
             <button type="button" x-on:click="toggle('features')" x-bind:aria-expanded="panel === 'features' ? 'true' : 'false'" aria-controls="telefon-ciri">{{ __('menu.features') }}<x-marketing.arrow /></button>
             <div id="telefon-ciri" x-show="panel === 'features'" x-cloak x-collapse>
                 <div class="nav-stages">
@@ -65,8 +100,12 @@
             <button type="button" x-on:click="toggle('events')" x-bind:aria-expanded="panel === 'events' ? 'true' : 'false'" aria-controls="telefon-majlis">{{ __('menu.events') }}<x-marketing.arrow /></button>
             <div id="telefon-majlis" x-show="panel === 'events'" x-cloak x-collapse>
                 <div class="nav-events">
-                    @foreach ($events as $event => $look)
-                        <a href="{{ $home }}#kad" x-on:click="$dispatch('pilih-majlis', {{ $loop->index }})" style="--tint:{{ $look['soft'] }}"><img src="{{ asset("images/kecil-{$look['main']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $look['focus'] }}"><b>{{ __("events.$event") }}</b></a>
+                    @foreach (config('site.occasions') as $group => $of)
+                        <div>
+                            <div class="arch"><img src="{{ asset("images/kecil-{$of['image']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $of['focus'] }}"></div>
+                            <h2>{{ __("occasions.$group") }}</h2>
+                            @foreach (array_keys($of['items']) as $occasion)<a href="{{ $shop }}?majlis={{ $occasion }}">{{ __("occasions.$occasion") }}</a>@endforeach
+                        </div>
                     @endforeach
                 </div>
             </div>

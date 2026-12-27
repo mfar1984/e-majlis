@@ -1,0 +1,41 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "sinar": {
+            "fail": [
+                "sinar.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "topi": {
+            "fail": [
+                "topi.webp"
+            ],
+            "paksi": [50.0, 37.7]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 0,
+            "lapisan": [
+                { "bahan": "sinar", "x": 50.0, "y": 24.05, "lebar": 320.0, "putar": 0, "mula": 0.1, "buai": 0, "masuk": "pudar", "gerak": "pusing", "masa": 90 },
+                { "bahan": "topi", "x": 19.0, "y": 13.51, "lebar": 26.4, "putar": -28, "mula": 0.3, "buai": 7, "masuk": "lambung", "gerak": "apung", "masa": 3.4 },
+                { "bahan": "topi", "x": 83.5, "y": 12.43, "lebar": 28.8, "putar": 24, "mula": 0.46, "buai": 10, "masuk": "lambung", "gerak": "apung", "masa": 3.9 },
+                { "bahan": "topi", "x": 84.5, "y": 40.54, "lebar": 20.16, "putar": 30, "mula": 0.62, "buai": 13, "masuk": "lambung", "gerak": "apung", "masa": 4.3 },
+                { "bahan": "topi", "x": 15.0, "y": 38.65, "lebar": 20.16, "putar": -20, "mula": 0.78, "buai": 7, "masuk": "lambung", "gerak": "apung", "masa": 4.8 },
+                { "bahan": "topi", "x": 50.0, "y": 22.97, "lebar": 60.0, "putar": -8, "mula": 0.94, "buai": 10, "masuk": "lambung", "gerak": "apung", "masa": 5.2 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kertas-1.webp",
+            "kertas-2.webp",
+            "kertas-3.webp",
+            "kertas-4.webp"
+        ],
+        "bilangan": 34
+    }
+}

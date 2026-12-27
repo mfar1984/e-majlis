@@ -33,4 +33,4 @@
     <a href="{{ lroute('tempah') }}" class="btn btn-primary btn-md">{{ __('nav.create') }}</a>
 </div>
 @endif
-<x-marketing.whatsapp icon class="icon-btn ask" />
+<x-marketing.help />

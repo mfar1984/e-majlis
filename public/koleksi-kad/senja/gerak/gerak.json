@@ -1,0 +1,72 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "naik",
+    "bahan": {
+        "matahari": {
+            "fail": [
+                "matahari.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "gelang-1": {
+            "fail": [
+                "gelang-1.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "gelang-2": {
+            "fail": [
+                "gelang-2.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "bukit-1": {
+            "fail": [
+                "bukit-1.webp"
+            ],
+            "paksi": [8.33, 28.0]
+        },
+        "bukit-2": {
+            "fail": [
+                "bukit-2.webp"
+            ],
+            "paksi": [8.33, 28.0]
+        },
+        "bukit-3": {
+            "fail": [
+                "bukit-3.webp"
+            ],
+            "paksi": [8.33, 28.0]
+        },
+        "bukit-4": {
+            "fail": [
+                "bukit-4.webp"
+            ],
+            "paksi": [8.33, 28.0]
+        },
+        "burung": {
+            "fail": [
+                "burung.webp"
+            ],
+            "paksi": [50.0, 62.5]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 0,
+            "lapisan": [
+                { "bahan": "gelang-2", "x": 65.5, "y": 30.0, "lebar": 66.5, "putar": 0, "mula": 1.1, "buai": 5, "gerak": "nyala", "masa": 5 },
+                { "bahan": "gelang-1", "x": 65.5, "y": 30.0, "lebar": 55.5, "putar": 0, "mula": 0.9, "buai": 4, "gerak": "nyala", "masa": 4 },
+                { "bahan": "matahari", "x": 65.5, "y": 30.0, "lebar": 45.0, "putar": 0, "mula": 0.2, "buai": 1.5, "masuk": "naik", "gerak": "nyala", "masa": 6 },
+                { "bahan": "burung", "x": 17.5, "y": 20.27, "lebar": 6.5, "putar": 0, "mula": 1.4, "buai": 120, "masuk": "kiri", "gerak": "hanyut", "masa": 9 },
+                { "bahan": "burung", "x": 23.5, "y": 18.65, "lebar": 6.5, "putar": 0, "mula": 1.55, "buai": 120, "masuk": "kiri", "gerak": "hanyut", "masa": 10 },
+                { "bahan": "burung", "x": 30.0, "y": 21.08, "lebar": 6.5, "putar": 0, "mula": 1.7, "buai": 120, "masuk": "kiri", "gerak": "hanyut", "masa": 11 },
+                { "bahan": "bukit-1", "x": 0.0, "y": 75.68, "lebar": 120.0, "putar": 0, "mula": 0.15, "buai": 2.2, "masuk": "naik", "gerak": "hanyut", "masa": 11.0 },
+                { "bahan": "bukit-2", "x": 0.0, "y": 81.08, "lebar": 120.0, "putar": 0, "mula": 0.29, "buai": 2.8, "masuk": "naik", "gerak": "hanyut", "masa": 9.4 },
+                { "bahan": "bukit-3", "x": 0.0, "y": 87.57, "lebar": 120.0, "putar": 0, "mula": 0.43, "buai": 3.4, "masuk": "naik", "gerak": "hanyut", "masa": 7.8 },
+                { "bahan": "bukit-4", "x": 0.0, "y": 94.05, "lebar": 120.0, "putar": 0, "mula": 0.57, "buai": 4.0, "masuk": "naik", "gerak": "hanyut", "masa": 6.2 }
+            ]
+        }
+    ]
+}

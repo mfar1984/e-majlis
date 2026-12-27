@@ -1,4 +1,4 @@
-@props(['samples', 'qr', 'card' => null])
+@props(['samples', 'qr', 'card' => null, 'designs' => []])
 {{-- Kad yang boleh dibuka, di dalam x-data="kad(...)". Tiada data dihantar: RSVP dan ucapan kekal dalam pelayar pelawat. --}}
 @php
     $first = $samples->first();
@@ -14,7 +14,7 @@
     <div class="handset">
         <div class="kad-screen" x-bind:data-open="open ? 'true' : 'false'" data-open="true">
             <div class="kad-paper" x-ref="paper" tabindex="0" role="region" aria-label="{{ __('kad.sample') }}" x-bind:inert="! open">
-                <x-marketing.kad-cover :samples="$samples" :card="$card" live moving />
+                <x-marketing.kad-cover :samples="$samples" :card="$card" :designs="$designs" live moving />
                 <section>
                     <p x-text="card.host">{{ $first['host'] }}</p>
                     <b class="kad-name" x-text="card.by">{{ $first['by'] }}</b>

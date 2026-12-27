@@ -2,6 +2,20 @@ import { calm } from './motion';
 
 const FILM = 15;
 
+/** Pilihan kamera dan majlis diingati sepanjang lawatan, supaya sama di katalog, halaman kad dan tempahan. */
+const recall = (key) => {
+    try { return sessionStorage.getItem(key) || ''; } catch { return ''; }
+};
+const keep = (key, value) => {
+    try { sessionStorage.setItem(key, value); } catch { /* Storan disekat: pilihan kekal di halaman ini sahaja. */ }
+};
+const basket = {
+    get plan() { return recall('kamera'); },
+    set plan(plan) { keep('kamera', plan); },
+    get event() { return recall('majlis'); },
+    set event(event) { keep('majlis', event); },
+};
+
 /** Hero: [langkah, tempoh ms] untuk satu jenis majlis. Jumlahnya sama dengan animasi "maju" dalam CSS. */
 const TIMELINE = [[0, 700], [1, 1700], [2, 900], [3, 1200], [4, 300], [5, 3600]];
 
@@ -209,8 +223,9 @@ export const navbar = () => ({
 });
 
 /** Kad digital contoh: pintu kad dibuka oleh pelawat, atau sendiri selepas kad berada di skrin seketika. */
-export const kad = (cards) => ({
-    cards, at: 0, design: cards[0].design, open: false, wishes: [], draft: '',
+/** looks: majlis dalam menu => kedudukan sampel yang sesuai, supaya pilihan di katalog dibawa ke sini. */
+export const kad = (cards, looks = {}) => ({
+    cards, at: looks[basket.event] ?? 0, design: cards[0].design, open: false, wishes: [], draft: '',
     left: { days: 0, hours: 0, minutes: 0, seconds: 0 },
     get card() {
         return this.cards[this.at];
@@ -335,15 +350,14 @@ export const buybar = () => ({
     },
 });
 
-/** Pilihan kamera diingati sepanjang lawatan, supaya harga sama di katalog, halaman kad dan tempahan. */
-const basket = {
-    get plan() {
-        try { return sessionStorage.getItem('kamera') || ''; } catch { return ''; }
+/** Butang bantuan terapung: dua pilihan, setiap satu ditunjuk oleh anak panah yang melukis dirinya. */
+export const help = () => ({
+    open: false,
+    shut(back) {
+        if (this.open && back) this.$refs.button.focus();
+        this.open = false;
     },
-    set plan(plan) {
-        try { sessionStorage.setItem('kamera', plan); } catch { /* Storan disekat: pilihan kekal di halaman ini sahaja. */ }
-    },
-};
+});
 
 /** Katalog kad: carian, tapisan dan susunan dalam pelayar. Tapisan disimpan di URL supaya boleh dikongsi. */
 export const shop = () => ({
@@ -355,25 +369,49 @@ export const shop = () => ({
         this.event = known('events', query.get('majlis') ?? '');
         this.find = query.get('cari') ?? '';
         this.tiles = [...this.$refs.grid.children];
+        this.faces = new Map(this.tiles.map((tile) => [tile, { '': this.read(tile), ...JSON.parse(tile.dataset.faces) }]));
         this.$watch('camera', (on) => { basket.plan = on ? 'basic' : ''; });
         this.$watch('sort', () => this.arrange());
+        this.$watch('event', (event) => { basket.event = event; this.arrange(); });
+        basket.event = this.event;
+        this.arrange();
         ['find', 'theme', 'event'].forEach((name) => this.$watch(name, () => this.filter()));
         this.filter();
     },
     filter() {
         const words = this.find.toLowerCase().split(/\s+/).filter(Boolean);
         this.count = this.tiles.filter((tile) => {
-            const { words: text, theme, events } = tile.dataset;
-            tile.hidden = ! (words.every((word) => text.includes(word)) && (! this.theme || theme === this.theme) && (! this.event || events.split(' ').includes(this.event)));
+            const { words: text, theme } = tile.dataset;
+            const face = this.faces.get(tile)[this.event];
+            tile.hidden = ! (face && words.every((word) => text.includes(word)) && (! this.theme || theme === this.theme));
+            if (face) this.write(tile, face);
             return ! tile.hidden;
         }).length;
         const query = new URLSearchParams(Object.entries({ cari: this.find.trim(), tema: this.theme, majlis: this.event }).filter(([, value]) => value)).toString();
         try { history.replaceState(null, '', location.pathname + (query ? `?${query}` : '')); } catch { /* Tidak dibenarkan dalam sesetengah bingkai. */ }
     },
+    /** Bahagian muka depan yang bertukar mengikut majlis yang ditapis, contohnya "Khatam Quran". */
+    parts(tile) {
+        return ['small', 'h3', 'p', '.kad-photo img'].map((part) => tile.querySelector(`.kad-cover ${part}`));
+    },
+    read(tile) {
+        const [kind, name, date, photo] = this.parts(tile);
+        return { kind: kind.textContent, name: name.textContent, date: date.textContent, ...(photo && { image: photo.src, focus: photo.style.objectPosition }) };
+    },
+    write(tile, face) {
+        const [kind, name, date, photo] = this.parts(tile);
+        kind.textContent = face.kind;
+        name.textContent = face.name;
+        date.textContent = face.date;
+        if (! photo) return;
+        if (photo.src !== face.image) photo.src = face.image;
+        photo.style.objectPosition = face.focus;
+    },
     arrange() {
         const way = { murah: 1, mahal: -1 }[this.sort];
         const price = (tile) => Number(tile.dataset.price);
-        this.$refs.grid.append(...(way ? [...this.tiles].sort((a, b) => way * (price(a) - price(b))) : this.tiles));
+        const main = (tile) => Number(Boolean(this.faces.get(tile)[this.event]?.main));
+        this.$refs.grid.append(...[...this.tiles].sort((a, b) => (way ? way * (price(a) - price(b)) : main(b) - main(a))));
     },
     reset() {
         this.find = this.theme = this.event = '';
@@ -398,8 +436,8 @@ export const offer = (price, plans) => ({
 });
 
 /** Ringkasan tempahan. Nama dan tarikh terus muncul di muka kad; tiada data dihantar. */
-export const order = (cards) => ({
-    cards, at: 0, names: '', day: '',
+export const order = (cards, first) => ({
+    cards, at: basket.event in cards ? basket.event : first, names: '', day: '',
     get card() {
         const card = this.cards[this.at];
         const name = this.names.trim();

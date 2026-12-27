@@ -22,7 +22,7 @@ class CardShopTest extends TestCase
 
         $this->assertCount(count(File::directories(public_path('koleksi-kad'))), $cards);
         $this->assertCount($cards->count(), $cards->pluck('code')->unique());
-        $this->assertSame([], array_diff([...config('site.card_designs'), ...config('site.card_showcase')], $cards->keys()->all()));
+        $this->assertSame([], array_diff([...config('site.card_designs'), ...config('site.card_showcase'), ...config('site.card_picks')], $cards->keys()->all()));
     }
 
     public function test_catalogue_lists_every_card_in_each_language(): void
@@ -61,6 +61,34 @@ class CardShopTest extends TestCase
         }
     }
 
+    public function test_every_occasion_in_the_menu_has_cards_and_its_own_text(): void
+    {
+        $catalog = app(CardCatalog::class);
+        $home = $this->get('/')->assertOk();
+
+        foreach ($catalog->occasions() as $occasion => $event) {
+            $home->assertSee('/kad-digital?majlis='.$occasion, false);
+            $this->assertArrayHasKey($event, config('site.events'));
+
+            $cards = $catalog->all()->filter(fn (array $card) => isset($catalog->faces($card)[$occasion]));
+            $this->assertGreaterThanOrEqual(3, $cards->count(), "Terlalu sedikit kad untuk $occasion");
+        }
+
+        $songket = $catalog->find('songket');
+        $this->assertSame('Khatam Quran', $catalog->faces($songket)['khatam-quran']['kind']);
+        $this->assertArrayNotHasKey('hari-jadi', $catalog->faces($songket));
+        $this->assertSame("Wei Jian\n&\nXin Yi", $catalog->faces($catalog->find('merah-bahagia'))['resepsi']['name']);
+    }
+
+    public function test_help_button_offers_whatsapp_and_a_ticket(): void
+    {
+        $this->get('/kad-digital')->assertSee(['WhatsApp', 'Hantar tiket'])->assertSee(url('/tiket'), false)->assertDontSee('wa.me');
+        $this->get('/tiket')->assertOk();
+
+        config(['site.whatsapp' => '60123456789']);
+        $this->get('/kad-digital')->assertSee('https://wa.me/60123456789', false);
+    }
+
     public function test_unknown_card_is_not_found(): void
     {
         $this->get('/kad-digital/tiada')->assertNotFound();
@@ -73,7 +101,7 @@ class CardShopTest extends TestCase
 
         foreach (File::glob(public_path('koleksi-kad/*/gerak/gerak.json')) as $file) {
             $motion = File::json($file);
-            $images = [$motion['latar'], ...($motion['jatuh']['fail'] ?? []), ...collect($motion['bahan'])->pluck('fail')->flatten()];
+            $images = [...array_filter([$motion['latar'] ?? null]), ...($motion['jatuh']['fail'] ?? []), ...collect($motion['bahan'])->pluck('fail')->flatten()];
 
             foreach ($images as $image) {
                 $this->assertFileExists(dirname($file)."/$image");

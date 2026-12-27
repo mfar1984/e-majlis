@@ -1,7 +1,7 @@
 @props(['card'])
 @inject('catalog', 'App\Support\CardCatalog')
 @php($url = lroute('kad-digital.kad', ['card' => $card['slug']]))
-<article class="kad-tile" data-words="{{ $catalog->keywords($card) }}" data-theme="{{ $card['theme'] }}" data-events="{{ implode(' ', $card['events']) }}" data-price="{{ $card['price'] }}">
+<article class="kad-tile" data-words="{{ $catalog->keywords($card) }}" data-theme="{{ $card['theme'] }}" data-faces="{{ json_encode($catalog->faces($card), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}" data-price="{{ $card['price'] }}">
     <div class="kad-panel" data-design="{{ $card['slug'] }}">
         <div class="kad-motif" aria-hidden="true"></div>
         <x-marketing.kad-thumb :card="$card" :samples="collect([$catalog->sample($card['events'][0], $card)])" aria-hidden="true" />

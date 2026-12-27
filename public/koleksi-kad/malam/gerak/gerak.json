@@ -1,0 +1,67 @@
+{
+    "tulisan": "naik",
+    "bahan": {
+        "candelier": {
+            "fail": [
+                "candelier.webp"
+            ],
+            "paksi": [50.0, 0.0]
+        },
+        "bintang": {
+            "fail": [
+                "bintang.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        },
+        "bokeh": {
+            "fail": [
+                "bokeh.webp"
+            ],
+            "paksi": [50.0, 50.0]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [50.0, 50.0],
+            "buai": 0,
+            "lapisan": [
+                { "bahan": "bokeh", "x": 14.4, "y": 16.22, "lebar": 10.87, "putar": 0, "mula": 0.3, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.3 },
+                { "bahan": "bokeh", "x": 7.86, "y": 22.97, "lebar": 5.27, "putar": 0, "mula": 0.36, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 5.4 },
+                { "bahan": "bokeh", "x": 7.82, "y": 29.73, "lebar": 4.5, "putar": 0, "mula": 0.42, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 4.7 },
+                { "bahan": "bokeh", "x": 95.04, "y": 36.49, "lebar": 5.63, "putar": 0, "mula": 0.48, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.4 },
+                { "bahan": "bokeh", "x": 5.93, "y": 43.24, "lebar": 5.42, "putar": 0, "mula": 0.54, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.9 },
+                { "bahan": "bokeh", "x": 3.59, "y": 50.0, "lebar": 11.12, "putar": 0, "mula": 0.6, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 4.9 },
+                { "bahan": "bokeh", "x": 20.33, "y": 56.76, "lebar": 5.8, "putar": 0, "mula": 0.66, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.9 },
+                { "bahan": "bokeh", "x": 95.89, "y": 63.51, "lebar": 6.7, "putar": 0, "mula": 0.72, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 5.1 },
+                { "bahan": "bokeh", "x": 6.4, "y": 70.27, "lebar": 6.96, "putar": 0, "mula": 0.78, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.5 },
+                { "bahan": "bokeh", "x": 89.43, "y": 77.03, "lebar": 4.91, "putar": 0, "mula": 0.84, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 5.1 },
+                { "bahan": "bokeh", "x": 8.86, "y": 83.78, "lebar": 8.11, "putar": 0, "mula": 0.9, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 6.1 },
+                { "bahan": "bokeh", "x": 4.5, "y": 90.54, "lebar": 11.71, "putar": 0, "mula": 0.96, "buai": 12, "masuk": "pudar", "gerak": "apung", "masa": 5.1 },
+                { "bahan": "bintang", "x": 41.58, "y": 87.42, "lebar": 4.11, "putar": 0, "mula": 0.5, "buai": 0, "gerak": "kelip", "masa": 1.6 },
+                { "bahan": "bintang", "x": 10.11, "y": 6.77, "lebar": 2.59, "putar": 0, "mula": 0.55, "buai": 0, "gerak": "kelip", "masa": 2.0 },
+                { "bahan": "bintang", "x": 78.12, "y": 88.84, "lebar": 4.76, "putar": 0, "mula": 0.6, "buai": 0, "gerak": "kelip", "masa": 1.8 },
+                { "bahan": "bintang", "x": 71.86, "y": 16.93, "lebar": 3.63, "putar": 0, "mula": 0.65, "buai": 0, "gerak": "kelip", "masa": 3.4 },
+                { "bahan": "bintang", "x": 24.35, "y": 12.24, "lebar": 3.32, "putar": 0, "mula": 0.7, "buai": 0, "gerak": "kelip", "masa": 3.3 },
+                { "bahan": "bintang", "x": 53.97, "y": 8.93, "lebar": 4.84, "putar": 0, "mula": 0.75, "buai": 0, "gerak": "kelip", "masa": 2.7 },
+                { "bahan": "bintang", "x": 69.46, "y": 8.88, "lebar": 2.47, "putar": 0, "mula": 0.8, "buai": 0, "gerak": "kelip", "masa": 2.7 },
+                { "bahan": "bintang", "x": 87.28, "y": 92.29, "lebar": 4.93, "putar": 0, "mula": 0.85, "buai": 0, "gerak": "kelip", "masa": 2.4 },
+                { "bahan": "bintang", "x": 43.11, "y": 4.7, "lebar": 4.85, "putar": 0, "mula": 0.9, "buai": 0, "gerak": "kelip", "masa": 2.2 },
+                { "bahan": "bintang", "x": 24.22, "y": 19.96, "lebar": 4.28, "putar": 0, "mula": 0.95, "buai": 0, "gerak": "kelip", "masa": 3.0 },
+                { "bahan": "bintang", "x": 15.38, "y": 83.34, "lebar": 3.17, "putar": 0, "mula": 1.0, "buai": 0, "gerak": "kelip", "masa": 2.4 },
+                { "bahan": "bintang", "x": 93.94, "y": 95.85, "lebar": 5.37, "putar": 0, "mula": 1.05, "buai": 0, "gerak": "kelip", "masa": 2.8 },
+                { "bahan": "bintang", "x": 33.96, "y": 8.3, "lebar": 2.57, "putar": 0, "mula": 1.1, "buai": 0, "gerak": "kelip", "masa": 3.1 },
+                { "bahan": "bintang", "x": 52.79, "y": 95.26, "lebar": 2.79, "putar": 0, "mula": 1.15, "buai": 0, "gerak": "kelip", "masa": 2.5 },
+                { "bahan": "bintang", "x": 51.34, "y": 12.82, "lebar": 4.79, "putar": 0, "mula": 1.2, "buai": 0, "gerak": "kelip", "masa": 3.0 },
+                { "bahan": "bintang", "x": 67.12, "y": 92.58, "lebar": 4.05, "putar": 0, "mula": 1.25, "buai": 0, "gerak": "kelip", "masa": 2.8 },
+                { "bahan": "candelier", "x": 50.0, "y": 0.0, "lebar": 45.08, "putar": 0, "mula": 0.4, "buai": 2.4, "masuk": "turun", "masa": 4.6 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "emas.webp"
+        ],
+        "bilangan": 12,
+        "arah": "naik"
+    }
+}

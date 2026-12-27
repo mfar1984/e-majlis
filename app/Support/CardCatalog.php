@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -17,6 +18,10 @@ class CardCatalog
     public const FONTS = ['klasik', 'skrip', 'anggun', 'moden'];
 
     public const OPENINGS = ['pintu', 'tirai', 'sampul'];
+
+    public const ENTRANCES = ['mekar', 'tumbuh', 'turun', 'naik', 'kiri', 'kanan', 'pudar', 'lukis', 'pusing', 'lambung', 'diam'];
+
+    public const MOTIONS = ['buai', 'apung', 'hanyut', 'kelip', 'nyala', 'pusing', 'diam'];
 
     private const COLOURS = [
         'dinding' => 'wall', 'teks' => 'text', 'kertas' => 'paper', 'tulisan' => 'ink', 'garis' => 'line',
@@ -96,13 +101,19 @@ class CardCatalog
     }
 
     /**
-     * Isi contoh untuk satu kad pada satu jenis majlis.
+     * Isi contoh untuk satu kad pada satu suasana (site.events), atau pada majlis yang lebih khusus
+     * di bawahnya (site.occasions). Pasangan contoh milik kad kekal untuk semua majlis perkahwinan.
      */
-    public function sample(string $event, ?array $card = null): array
+    public function sample(string $event, ?array $card = null, ?string $occasion = null): array
     {
         $preset = config("site.cards.$event");
-        $own = $event === 'wedding' ? ($card['sample'] ?? []) : [];
-        $name = $own['nama'] ?? __("events.$event.card");
+        $own = $event === ($card['sample']['majlis'] ?? 'wedding') ? ($card['sample'] ?? []) : [];
+
+        if ($occasion && $event !== 'wedding') {
+            $own = [];
+        }
+
+        $name = $own['nama'] ?? ($occasion && Lang::has("occasions.$occasion.card") ? __("occasions.$occasion.card") : __("events.$event.card"));
 
         return [
             'event' => $event,
@@ -114,11 +125,45 @@ class CardCatalog
             'name' => $name,
             'stacked' => str_replace(' & ', "\n&\n", $name),
             'date' => __("events.$event.date"),
-            'kind' => isset($own['jenis']) ? $this->localised($own['jenis']) : __("kad.$event.kind"),
+            'kind' => match (true) {
+                isset($own['jenis']) => $this->localised($own['jenis']),
+                $occasion !== null => __("occasions.$occasion"),
+                default => __("kad.$event.kind"),
+            },
             'by' => $own['oleh'] ?? __("kad.$event.by"),
             ...collect(['host', 'invite', 'venue', 'place'])->mapWithKeys(fn ($part) => [$part => __("kad.$event.$part")]),
             'programme' => collect($preset['times'])->map(fn ($time, $i) => ['time' => $time, 'what' => __("kad.$event.p".($i + 1))])->all(),
         ];
+    }
+
+    /**
+     * Semua majlis dalam menu, mengikut kunci => suasana.
+     *
+     * @return array<string, string>
+     */
+    public function occasions(?array $card = null): array
+    {
+        $all = array_merge(...array_column(config('site.occasions'), 'items'));
+
+        return $card ? array_filter($all, fn (string $event) => in_array($event, $card['events'], true)) : $all;
+    }
+
+    /**
+     * Teks muka depan kad bagi setiap majlis yang sesuai, supaya katalog boleh menukarnya apabila ditapis.
+     */
+    public function faces(array $card): array
+    {
+        return collect($this->occasions($card))->map(function (string $event, string $occasion) use ($card) {
+            $sample = $this->sample($event, $card, $occasion);
+
+            return [
+                'kind' => $sample['kind'],
+                'name' => $sample[$card['art'] ? 'stacked' : 'name'],
+                'date' => $sample['date'],
+                'main' => $event === $card['events'][0],
+                ...($card['art'] ? [] : ['image' => asset("images/kecil-{$sample['image']}.webp"), 'focus' => $sample['focus']]),
+            ];
+        })->all();
     }
 
     /**
@@ -209,8 +254,8 @@ class CardCatalog
         $image = ['regex:/^[a-z0-9-]+\.(webp|png)$/'];
 
         Validator::make($data, [
-            'latar' => ['required', ...$image],
-            'tulisan' => 'nullable|in:tulis',
+            'latar' => ['nullable', ...$image],
+            'tulisan' => 'nullable|in:tulis,naik',
             'bahan' => 'required|array',
             'bahan.*.fail' => 'required|array|min:1',
             'bahan.*.fail.*' => $image,
@@ -223,13 +268,17 @@ class CardCatalog
             'kumpulan.*.lapisan' => 'required|array',
             'kumpulan.*.lapisan.*.bahan' => 'required|in:'.implode(',', array_keys($data['bahan'] ?? [])),
             ...collect(['x', 'y', 'lebar', 'putar', 'mula', 'buai'])->mapWithKeys(fn ($field) => ["kumpulan.*.lapisan.*.$field" => 'required|numeric']),
+            'kumpulan.*.lapisan.*.masuk' => 'in:'.implode(',', self::ENTRANCES),
+            'kumpulan.*.lapisan.*.gerak' => 'in:'.implode(',', self::MOTIONS),
+            'kumpulan.*.lapisan.*.masa' => 'numeric|not_in:0',
+            'jatuh.arah' => 'in:turun,naik',
             'jatuh.fail' => 'required_with:jatuh|array|min:1',
             'jatuh.fail.*' => $image,
             'jatuh.bilangan' => 'required_with:jatuh|integer|between:1,40',
         ])->validate();
 
         $link = fn (string $file) => $this->asset("$folder/$file");
-        $data['latar'] = $link($data['latar']);
+        $data['latar'] = isset($data['latar']) ? $link($data['latar']) : null;
         $data['bahan'] = array_map(fn (array $part) => [...$part, 'fail' => array_map($link, $part['fail'])], $data['bahan']);
 
         if (isset($data['jatuh'])) {
@@ -261,7 +310,7 @@ class CardCatalog
     {
         return Str::lower(implode(' ', [
             $card['code'], ...array_values($card['names']), $this->themes()[$card['theme']],
-            ...array_map(fn ($event) => __("events.$event"), $card['events']),
+            ...array_map(fn ($occasion) => __("occasions.$occasion"), array_keys($this->occasions($card))),
         ]));
     }
 

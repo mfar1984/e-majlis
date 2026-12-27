@@ -1,0 +1,47 @@
+{
+    "kod": "PA004",
+    "nama": {
+        "ms": "Roket kecil",
+        "en": "Little rocket",
+        "zh": "小火箭"
+    },
+    "cerita": {
+        "ms": "Roket berlepas dari bulan melepasi planet dan bintang, untuk angkasawan kecil.",
+        "en": "A rocket lifts off from the moon past planets and stars, for a little astronaut.",
+        "zh": "火箭从月球升空，穿过行星与繁星，献给小小宇航员。"
+    },
+    "tema": "party",
+    "harga": 15,
+    "majlis": [
+        "party"
+    ],
+    "huruf": "klasik",
+    "bukaan": "tirai",
+    "ruang_tulisan": {
+        "atas": 41,
+        "bawah": 26
+    },
+    "warna": {
+        "dinding": "#1c2258",
+        "teks": "#eef0ff",
+        "kertas": "#f8f8ff",
+        "tulisan": "#2a2f73",
+        "garis": "#8d92c9",
+        "pintu": "#262c6b",
+        "hiasan": "#ffe28a",
+        "butang": "#d43f52",
+        "atas_butang": "#fff",
+        "muka": "#ffffff"
+    },
+    "contoh": {
+        "nama": "Iman Danish",
+        "singkatan": "ID",
+        "oleh": "Ayah & Ibu",
+        "jenis": {
+            "ms": "Hari jadi ke-6",
+            "en": "6th birthday",
+            "zh": "6岁生日"
+        },
+        "majlis": "party"
+    }
+}

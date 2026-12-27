@@ -1,8 +1,9 @@
 @inject('catalog', 'App\Support\CardCatalog')
 @php
     $name = $catalog->name($card);
-    $events = array_unique([...$card['events'], ...array_keys(config('site.events'))]);
-    $samples = collect($events)->map(fn ($event) => $catalog->sample($event, $card));
+    $samples = collect($catalog->occasions())->map(fn ($event, $occasion) => $catalog->sample($event, $card, $occasion));
+    $start = array_key_first($catalog->occasions($card));
+    $samples = $samples->only($start)->union($samples);
     $plans = collect(config('site.camera_plans'))->mapWithKeys(fn ($plan) => [$plan => config("site.plans.$plan.price")]);
     $url = lroute('kad-digital.kad', ['card' => $card['slug']]);
 @endphp
@@ -11,7 +12,7 @@
     <section class="wrap pt-4 pb-24" x-data="offer({{ $card['price'] }}, @js($plans))">
         <nav class="crumbs" aria-label="{{ __('shop.crumbs') }}"><a href="{{ lroute('kad-digital') }}">{{ __('nav.card') }}</a><span aria-hidden="true">/</span><a href="{{ $url }}">{{ $name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ __('order.title') }}</span></nav>
         <h1 class="t-2 mt-2 mb-8">{{ __('order.title') }}</h1>
-        <div class="order-grid" x-data="order(@js($samples->values()))">
+        <div class="order-grid" x-data="order(@js($samples), '{{ $start }}')">
             <div class="grid gap-6">
                 <fieldset class="order-box">
                     <legend class="t-3 float-left mb-5 w-full">{{ __('order.package', ['camera' => __('camera.name')]) }}</legend>
@@ -26,10 +27,10 @@
                 <div class="order-box grid gap-5">
                     <h2 class="t-3">{{ __('order.event') }}</h2>
                     <label class="field">{{ __('menu.events') }}
-                        <span class="shop-pick"><select x-model.number="at">@foreach ($events as $event)<option value="{{ $loop->index }}">{{ __("events.$event") }}</option>@endforeach</select><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span>
+                        <span class="shop-pick"><select x-model="at">@foreach (config('site.occasions') as $group => $of)<optgroup label="{{ __("occasions.$group") }}">@foreach (array_keys($of['items']) as $occasion)<option value="{{ $occasion }}" @selected($occasion === $start)>{{ __("occasions.$occasion") }}</option>@endforeach</optgroup>@endforeach</select><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span>
                     </label>
                     <label class="field">{{ __('order.names') }}
-                        <input type="text" x-model="names" maxlength="40" autocomplete="off" placeholder="{{ $samples->first()['name'] }}">
+                        <input type="text" x-model="names" maxlength="40" autocomplete="off" placeholder="{{ $samples->first()['name'] }}" x-bind:placeholder="cards[at].name">
                     </label>
                     <label class="field">{{ __('order.date') }}
                         <input type="date" x-model="day">

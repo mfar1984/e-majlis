@@ -1,16 +1,17 @@
-@props(['samples', 'card' => null, 'live' => false, 'moving' => false])
+@props(['samples', 'card' => null, 'live' => false, 'moving' => false, 'designs' => []])
 {{-- Muka depan kad. Kad dengan depan.webp memakai lukisan itu; yang lain memakai gambar tuan rumah dalam bingkai. --}}
 @php($first = $samples->first())
 @php($art = $card['art'] ?? null)
 @php($motion = $moving ? ($card['motion'] ?? null) : null)
-<header @class(['kad-cover', 'kad-lukisan' => $art]) data-huruf="{{ $card['font'] ?? 'klasik' }}">
+@php($reveal = $motion['tulisan'] ?? null)
+<header @class(['kad-cover', 'kad-lukisan' => $art]) data-huruf="{{ $card['font'] ?? 'klasik' }}" @if ($reveal && ! $art) data-tulis="{{ $reveal }}" @endif>
     @if ($art)
         @if ($motion)
             <x-marketing.kad-gerak :motion="$motion" />
         @else
         <img src="{{ $live ? $art : ($card['thumb'] ?? $art) }}" alt="" width="400" height="740" @unless ($live) loading="lazy" @endunless>
         @endif
-        <div class="kad-words" @if ($motion['tulisan'] ?? null) data-tulis @endif>
+        <div class="kad-words" @if ($reveal) data-tulis="{{ $reveal }}" @endif>
             <small @if ($live) x-text="card.kind" @endif>{{ $first['kind'] }}</small>
             @if ($motion)
                 @php($lines = explode("\n", $first['stacked']))
@@ -21,9 +22,11 @@
             <p @if ($live) x-text="card.date" @endif>{{ $first['date'] }}</p>
         </div>
     @else
+        @if ($motion)<x-marketing.kad-gerak :motion="$motion" />@endif
+        @foreach ($designs as $name => $design)@if ($design['motion'])<x-marketing.kad-gerak :motion="$design['motion']" x-show="design === '{{ $name }}'" :x-cloak="! $loop->first" />@endif @endforeach
         <small @if ($live) x-text="card.kind" @endif>{{ $first['kind'] }}</small>
         <div class="kad-photo">
-            @foreach ($live ? $samples : $samples->take(1) as $sample)<img src="{{ asset("images/kecil-{$sample['image']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $sample['focus'] }}" @if ($live) x-show="at === {{ $loop->index }}" @endif @if (! $loop->first) x-cloak @endif>@endforeach
+            @foreach (($live ? $samples : $samples->take(1))->unique('image')->values() as $sample)<img src="{{ asset("images/kecil-{$sample['image']}.webp") }}" alt="" loading="lazy" style="object-position:{{ $sample['focus'] }}" @if ($live) x-show="card.image === '{{ $sample['image'] }}'" @endif @if (! $loop->first) x-cloak @endif>@endforeach
         </div>
         <h3 @if ($live) x-text="card.name" @endif>{{ $first['name'] }}</h3>
         <p @if ($live) x-text="card.date" @endif>{{ $first['date'] }}</p>

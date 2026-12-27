@@ -1,0 +1,48 @@
+{
+    "kod": "PA003",
+    "nama": {
+        "ms": "Kek gula",
+        "en": "Sugar cake",
+        "zh": "糖霜蛋糕"
+    },
+    "cerita": {
+        "ms": "Kek tiga tingkat disusun di depan mata, kemudian lilinnya menyala satu demi satu.",
+        "en": "A three-tier cake stacks up before your eyes, then its candles light one by one.",
+        "zh": "三层蛋糕逐层叠起，蜡烛随后一根根点亮。"
+    },
+    "tema": "party",
+    "harga": 15,
+    "majlis": [
+        "party",
+        "aqiqah",
+        "engagement"
+    ],
+    "huruf": "skrip",
+    "bukaan": "pintu",
+    "ruang_tulisan": {
+        "atas": 17,
+        "bawah": 44
+    },
+    "warna": {
+        "dinding": "#f6c6d1",
+        "teks": "#4d1e2e",
+        "kertas": "#fffafb",
+        "tulisan": "#8d3553",
+        "garis": "#e9a3b6",
+        "pintu": "#e97f9b",
+        "hiasan": "#fff1d6",
+        "butang": "#b8456a",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Nurin",
+        "singkatan": "N",
+        "oleh": "Mak Long & Mak Su",
+        "jenis": {
+            "ms": "Baby shower",
+            "en": "Baby shower",
+            "zh": "迎婴派对"
+        },
+        "majlis": "party"
+    }
+}

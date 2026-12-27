@@ -42,7 +42,7 @@
                 <div class="shop-pick">
                     <select x-ref="events" x-model="event" aria-label="{{ __('menu.events') }}">
                         <option value="">{{ __('shop.events') }}</option>
-                        @foreach (array_keys(config('site.events')) as $event)<option value="{{ $event }}">{{ __("events.$event") }}</option>@endforeach
+                        @foreach (config('site.occasions') as $group => $of)<optgroup label="{{ __("occasions.$group") }}">@foreach (array_keys($of['items']) as $occasion)<option value="{{ $occasion }}">{{ __("occasions.$occasion") }}</option>@endforeach</optgroup>@endforeach
                     </select>{!! $chevron !!}
                 </div>
                 <div class="shop-pick">
