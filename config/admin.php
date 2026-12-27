@@ -37,7 +37,7 @@ return [
         'catalogue' => [
             'cards' => ['icon' => 'card', 'actions' => $all, 'ready' => true],
             'songs' => ['icon' => 'song', 'actions' => $all, 'ready' => true],
-            'packages' => ['icon' => 'cam', 'actions' => $all, 'ready' => false],
+            'packages' => ['icon' => 'cam', 'actions' => ['view', 'edit'], 'ready' => true],
             'halls' => ['icon' => 'plan', 'actions' => $all, 'ready' => false],
         ],
         'support' => [

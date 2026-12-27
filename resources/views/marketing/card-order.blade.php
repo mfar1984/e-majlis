@@ -19,7 +19,7 @@
                     <div class="clear-both grid gap-3">
                         <label class="option"><input type="radio" name="kamera" value="" x-model="plan" checked><span><b>{{ __('order.card.only') }}</b><span class="text-muted">{{ __('order.card.only.body') }}</span></span><span>RM{{ $card['price'] }}</span></label>
                         @foreach ($plans as $plan => $price)
-                            <label class="option"><input type="radio" name="kamera" value="{{ $plan }}" x-model="plan"><span><b>{{ __('camera.name') }}, {{ __("pricing.$plan.name") }}</b><span class="text-muted">{{ __("pricing.$plan.1") }}. {{ __("pricing.$plan.4") }}.</span><br><span class="gift">{{ __('offer.free', ['price' => $card['price']]) }}</span></span><span>RM{{ $price }}</span></label>
+                            <label class="option"><input type="radio" name="kamera" value="{{ $plan }}" x-model="plan"><span><b>{{ __('camera.name') }}, {{ __("pricing.$plan.name") }}</b><span class="text-muted">{{ __("pricing.$plan.1") }}. {{ __("pricing.$plan.4", plan_terms($plan)) }}.</span><br><span class="gift">{{ __('offer.free', ['price' => $card['price']]) }}</span></span><span>RM{{ $price }}</span></label>
                         @endforeach
                         <p class="mt-1 text-muted">{{ __('order.corporate', ['price' => config('site.plans.corporate.price')]) }} <a href="{{ lroute('korporat') }}" class="font-semibold text-terra-deep underline underline-offset-4">{{ __('pricing.corporate.cta') }}</a></p>
                     </div>

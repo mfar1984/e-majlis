@@ -22,6 +22,18 @@ class Settings
         'company' => ['company' => 'site.company', 'ssm' => 'site.ssm', 'address' => 'site.address', 'email' => 'site.email', 'hours' => 'site.hours'],
         'languages' => ['default_locale' => 'admin.default_locale', 'hidden_locales' => 'site.hidden_locales'],
         'email' => ['from_name' => 'mail.from.name', 'from_address' => 'mail.from.address', 'reply_to' => 'mail.reply_to.address'],
+        'packages' => [
+            'basic_price' => 'site.plans.basic.price', 'basic_was' => 'site.plans.basic.was', 'basic_days' => 'site.plans.basic.days',
+            'double_price' => 'site.plans.double.price', 'double_was' => 'site.plans.double.was', 'double_days' => 'site.plans.double.days',
+            'corporate_price' => 'site.plans.corporate.price', 'corporate_was' => 'site.plans.corporate.was', 'corporate_days' => 'site.plans.corporate.days', 'corporate_events' => 'site.plans.corporate.events',
+            'recommended' => 'site.recommended_plan',
+        ],
+        'addons' => [
+            'hall_price' => 'site.addons.hall.price', 'hall_on' => 'site.addons.hall.on',
+            'extend_price' => 'site.addons.extend.price', 'extend_on' => 'site.addons.extend.on',
+            'print_price' => 'site.addons.print.price', 'print_on' => 'site.addons.print.on',
+        ],
+        'filters' => ['tones' => 'site.tones'],
         'chip' => ['brand_id' => 'services.chip.brand_id', 'secret' => 'services.chip.secret'],
         'r2' => ['account_id' => 'filesystems.disks.r2.account_id', 'bucket' => 'filesystems.disks.r2.bucket', 'key' => 'filesystems.disks.r2.key', 'secret' => 'filesystems.disks.r2.secret'],
         'smtp' => ['host' => 'mail.mailers.smtp.host', 'port' => 'mail.mailers.smtp.port', 'username' => 'mail.mailers.smtp.username', 'password' => 'mail.mailers.smtp.password'],

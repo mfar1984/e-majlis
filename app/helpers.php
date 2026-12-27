@@ -10,6 +10,22 @@ if (! function_exists('site_locales')) {
     }
 }
 
+if (! function_exists('plan_terms')) {
+    /**
+     * Nombor sebuah pakej untuk teks laman hadapan, supaya teks sentiasa sama dengan tetapan.
+     *
+     * @return array<string, int>
+     */
+    function plan_terms(string $plan): array
+    {
+        return [
+            'days' => config("site.plans.$plan.days"),
+            'events' => config("site.plans.$plan.events"),
+            'more' => config("site.plans.$plan.price") - config('site.plans.basic.price'),
+        ];
+    }
+}
+
 if (! function_exists('lroute')) {
     /**
      * URL laluan pemasaran dalam bahasa semasa, atau dalam bahasa yang diberi.

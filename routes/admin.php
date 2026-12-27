@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\OverviewController;
+use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -82,6 +83,13 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
         Route::get('/{song}/audio', 'audio')->middleware('can.do:songs.view')->name('songs.audio');
         Route::post('/{song}', 'update')->middleware('can.do:songs.edit')->name('songs.update');
         Route::delete('/{song}', 'destroy')->middleware('can.do:songs.delete');
+    });
+
+    Route::controller(PackageController::class)->prefix('packages')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:packages.view')->name('packages');
+        Route::put('/filters', 'filters')->middleware('can.do:packages.edit')->name('packages.filters');
+        Route::put('/addons/{addon}', 'addon')->middleware('can.do:packages.edit')->name('packages.addon');
+        Route::put('/{plan}', 'update')->middleware('can.do:packages.edit')->name('packages.update');
     });
 
     Route::get('/logs', [LogController::class, 'index'])->middleware('can.do:logs.view')->name('logs');

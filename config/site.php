@@ -88,12 +88,24 @@ return [
         'log-masuk' => 'nav.login',
     ],
 
-    // Harga dalam RM. Isi 'was' hanya jika harga itu pernah benar-benar dikenakan.
+    // Harga dalam RM. Isi 'was' hanya jika harga itu pernah benar-benar dikenakan. 'days' ialah tempoh galeri
+    // dan 'events' bilangan majlis. Semuanya boleh diubah dalam panel admin, Camera packages.
     'plans' => [
-        'basic' => ['price' => 99, 'was' => null, 'route' => 'tempah', 'featured' => true, 'features' => 5],
-        'double' => ['price' => 149, 'was' => null, 'route' => 'tempah', 'featured' => false, 'features' => 5],
-        'corporate' => ['price' => 499, 'was' => null, 'route' => 'korporat', 'featured' => false, 'features' => 5],
+        'basic' => ['price' => 99, 'was' => null, 'days' => 90, 'events' => 1, 'route' => 'tempah', 'features' => 5],
+        'double' => ['price' => 149, 'was' => null, 'days' => 120, 'events' => 2, 'route' => 'tempah', 'features' => 5],
+        'corporate' => ['price' => 499, 'was' => null, 'days' => 180, 'events' => 5, 'route' => 'korporat', 'features' => 5],
     ],
+    'recommended_plan' => 'basic',
+
+    // Tambahan yang boleh dijual bersama pakej. Dimatikan sehingga harganya ditetapkan dalam panel admin.
+    'addons' => [
+        'hall' => ['price' => null, 'on' => false],
+        'extend' => ['price' => null, 'on' => false],
+        'print' => ['price' => null, 'on' => false],
+    ],
+
+    // Tona filem yang ditawarkan kepada tetamu. Rupanya ditetapkan oleh [data-tone] dalam app.css.
+    'tones' => ['warm', 'classic', 'mono'],
 
     'payments' => ['FPX', 'DuitNow QR', 'Visa', 'Mastercard', 'TNG eWallet', 'GrabPay', 'ShopeePay'],
 
