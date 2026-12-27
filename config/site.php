@@ -8,9 +8,6 @@
 return [
     'name' => env('SITE_NAME', 'e-majlis'),
 
-    // Menu atas dan kaki laman: 'ringkas' (sekarang) atau 'dropdown' (contoh, menunggu keputusan)
-    'menu' => env('SITE_MENU', 'ringkas'),
-
     'company' => env('SITE_COMPANY'),
     'ssm' => env('SITE_SSM'),
     'address' => env('SITE_ADDRESS'),

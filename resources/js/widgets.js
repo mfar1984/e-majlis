@@ -164,9 +164,9 @@ export const counter = () => ({
     },
 });
 
-/** Menu lutsinar di puncak laman. Latarnya muncul apabila laman diskrol, dan pautan seksyen semasa ditanda. */
+/** Menu atas: lutsinar di puncak laman, dengan dropdown yang dibuka melalui klik, papan kekunci atau tetikus yang singgah. */
 export const navbar = () => ({
-    open: false, solid: false, here: '',
+    open: false, solid: false, here: '', panel: '', timer: 0, since: 0,
     init() {
         const check = () => { this.solid = scrollY > 12; };
         addEventListener('scroll', check, { passive: true });
@@ -175,47 +175,38 @@ export const navbar = () => ({
             if (isIntersecting) this.here = target.id;
             else if (this.here === target.id) this.here = '';
         }), { rootMargin: '-45% 0px -54% 0px' });
-        document.querySelectorAll('#kad, #cara, #ciri, #harga').forEach((section) => watcher.observe(section));
+        document.querySelectorAll('#kad, #ciri, #harga').forEach((section) => watcher.observe(section));
+    },
+    toggle(name) {
+        clearTimeout(this.timer);
+        // Tetikus sudah membukanya sebentar tadi, jadi klik yang sama tidak menutupnya semula.
+        if (this.panel === name && Date.now() - this.since < 400) return;
+        this.panel = this.panel === name ? '' : name;
+    },
+    hover(event, name) {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => {
+            if (this.panel !== name) this.since = Date.now();
+            this.panel = name;
+        }, this.panel ? 0 : 90);
+    },
+    leave(event) {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => { this.panel = ''; }, 260);
+    },
+    escape() {
+        const button = [...this.$root.querySelectorAll('[aria-expanded="true"]')].reverse().find((b) => b.offsetWidth);
+        this.shut();
+        button?.focus();
+    },
+    shut() {
+        clearTimeout(this.timer);
+        this.panel = '';
+        this.open = false;
     },
 });
-
-/** Menu dengan dropdown: dibuka dengan klik, papan kekunci, atau tetikus yang singgah. */
-export const menubar = () => {
-    const base = navbar();
-
-    return {
-        ...base, panel: '', timer: 0,
-        toggle(name) {
-            clearTimeout(this.timer);
-            // Tetikus sudah membukanya sebentar tadi, jadi klik yang sama tidak menutupnya semula.
-            if (this.panel === name && Date.now() - this.since < 400) return;
-            this.panel = this.panel === name ? '' : name;
-        },
-        hover(event, name) {
-            if (event.pointerType !== 'mouse') return;
-            clearTimeout(this.timer);
-            this.timer = setTimeout(() => {
-                if (this.panel !== name) this.since = Date.now();
-                this.panel = name;
-            }, this.panel ? 0 : 90);
-        },
-        leave(event) {
-            if (event.pointerType !== 'mouse') return;
-            clearTimeout(this.timer);
-            this.timer = setTimeout(() => { this.panel = ''; }, 260);
-        },
-        escape() {
-            const button = [...this.$root.querySelectorAll('[aria-expanded="true"]')].reverse().find((b) => b.offsetWidth);
-            this.shut();
-            button?.focus();
-        },
-        shut() {
-            clearTimeout(this.timer);
-            this.panel = '';
-            this.open = false;
-        },
-    };
-};
 
 /** Kad digital contoh: pintu kad dibuka oleh pelawat, atau sendiri selepas kad berada di skrin seketika. */
 export const kad = (cards) => ({
