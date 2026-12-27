@@ -10,7 +10,7 @@
             </div>
             <nav class="foot" aria-label="{{ __('footer.links') }}">
                 <h2>{{ __('footer.links') }}</h2>
-                @foreach (['nav.how' => 'cara', 'nav.demo' => 'demo', 'nav.pricing' => 'harga'] as $label => $anchor)<a href="{{ lroute('home') }}#{{ $anchor }}">{{ __($label) }}</a>@endforeach
+                @foreach (['nav.card' => 'kad', 'nav.how' => 'cara', 'nav.features' => 'ciri', 'nav.demo' => 'demo', 'nav.pricing' => 'harga'] as $label => $anchor)<a href="{{ lroute('home') }}#{{ $anchor }}">{{ __($label) }}</a>@endforeach
                 <a href="{{ lroute('korporat') }}">{{ __('nav.corporate') }}</a><a href="{{ lroute('rakan-niaga') }}">{{ __('footer.partner') }}</a><a href="{{ lroute('semak-tempahan') }}">{{ __('footer.lookup') }}</a>
             </nav>
             <nav class="foot" aria-label="{{ __('footer.legal') }}">

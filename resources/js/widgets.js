@@ -164,6 +164,21 @@ export const counter = () => ({
     },
 });
 
+/** Menu lutsinar di puncak laman. Latarnya muncul apabila laman diskrol, dan pautan seksyen semasa ditanda. */
+export const navbar = () => ({
+    open: false, solid: false, here: '',
+    init() {
+        const check = () => { this.solid = scrollY > 12; };
+        addEventListener('scroll', check, { passive: true });
+        check();
+        const watcher = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+            if (isIntersecting) this.here = target.id;
+            else if (this.here === target.id) this.here = '';
+        }), { rootMargin: '-45% 0px -54% 0px' });
+        document.querySelectorAll('#kad, #cara, #ciri, #harga').forEach((section) => watcher.observe(section));
+    },
+});
+
 /** Kad digital contoh: pintu kad dibuka oleh pelawat, atau sendiri selepas kad berada di skrin seketika. */
 export const kad = (cards) => ({
     cards, at: 0, design: cards[0].design, open: false, wishes: [], draft: '',
