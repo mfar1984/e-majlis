@@ -21,10 +21,16 @@
                 </div>
             </article>
 
-            <x-marketing.rsvp />
             <x-marketing.wall />
 
-            <article data-rise class="tile lift bg-white md:col-span-3 lg:col-span-4" x-data="queue">
+            <article data-rise class="tile lift bg-blush md:col-span-3 lg:col-span-5">
+                <x-marketing.tile-text name="voice" class="text-muted" />
+                <div class="wave mt-auto h-44 px-7 pb-7" data-play aria-hidden="true">
+                    @for ($i = 0; $i < 26; $i++)<i style="--h:{{ round(18 + abs(sin($i * 1.5) * cos($i * .47)) * 82) }}%;--d:{{ $i * -.13 }}s"></i>@endfor
+                </div>
+            </article>
+
+            <article data-rise class="tile lift bg-white md:col-span-3 lg:col-span-6" x-data="queue">
                 <x-marketing.tile-text name="offline" class="text-muted" />
                 <div class="mt-auto grid gap-2 p-7">
                     @foreach (['akad', 'tangan', 'lampu'] as $i => $image)
@@ -38,14 +44,7 @@
                 </div>
             </article>
 
-            <article data-rise class="tile lift bg-blush md:col-span-3 lg:col-span-4">
-                <x-marketing.tile-text name="voice" class="text-muted" />
-                <div class="wave mt-auto h-44 px-7 pb-7" data-play aria-hidden="true">
-                    @for ($i = 0; $i < 26; $i++)<i style="--h:{{ round(18 + abs(sin($i * 1.5) * cos($i * .47)) * 82) }}%;--d:{{ $i * -.13 }}s"></i>@endfor
-                </div>
-            </article>
-
-            <article data-rise class="tile lift bg-white md:col-span-6 lg:col-span-4" x-data="copy('000012345678')">
+            <article data-rise class="tile lift bg-white md:col-span-6 lg:col-span-6" x-data="copy('000012345678')">
                 <x-marketing.tile-text name="kaut" class="text-muted" />
                 <div class="mt-auto flex flex-wrap items-end gap-5 p-7">
                     <div class="w-28 shrink-0 rounded-xl bg-white p-3 shadow-2"><x-marketing.qr :qr="$qr" /></div>

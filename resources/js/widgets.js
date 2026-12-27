@@ -164,6 +164,63 @@ export const counter = () => ({
     },
 });
 
+/** Kad digital contoh: pintu kad dibuka oleh pelawat, atau sendiri selepas kad berada di skrin seketika. */
+export const kad = (cards) => ({
+    cards, at: 0, design: cards[0].design, open: false, wishes: [], draft: '',
+    left: { days: 0, hours: 0, minutes: 0, seconds: 0 },
+    get card() {
+        return this.cards[this.at];
+    },
+    init() {
+        this.count();
+        if (calm()) return void (this.open = true);
+        let wait = 0, clock = 0;
+        new IntersectionObserver(([entry]) => {
+            clearTimeout(wait);
+            clearInterval(clock);
+            if (! entry.isIntersecting) return;
+            clock = setInterval(() => this.count(), 1000);
+            wait = setTimeout(() => { if (! this.touched) this.unseal(); }, 2600);
+        }, { threshold: 0.55 }).observe(this.$refs.phone);
+    },
+    count() {
+        const s = Math.max(0, Math.floor((new Date(this.card.at) - Date.now()) / 1000));
+        this.left = { days: Math.floor(s / 86400), hours: Math.floor(s / 3600) % 24, minutes: Math.floor(s / 60) % 60, seconds: s % 60 };
+    },
+    unseal() {
+        this.touched = true;
+        this.open = true;
+    },
+    /** Tutup kad, tukar isinya, kemudian buka semula. */
+    change(swap) {
+        this.touched = true;
+        clearTimeout(this.timer);
+        const wait = calm() || ! this.open ? 0 : 750;
+        this.open = false;
+        this.timer = setTimeout(() => {
+            swap();
+            this.count();
+            this.$refs.paper.scrollTop = 0;
+            this.timer = setTimeout(() => { this.open = true; }, calm() ? 0 : 650);
+        }, wait);
+    },
+    show(at) {
+        this.change(() => { this.at = at; this.design = this.card.design; });
+    },
+    dress(design) {
+        this.change(() => { this.design = design; });
+    },
+    jump(part) {
+        const { paper } = this.$refs;
+        paper.scrollTo({ top: paper.querySelector(`[data-part=${part}]`).offsetTop, behavior: calm() ? 'auto' : 'smooth' });
+    },
+    wish() {
+        const text = this.draft.trim();
+        if (text) this.wishes = [text, ...this.wishes].slice(0, 3);
+        this.draft = '';
+    },
+});
+
 export const rsvp = () => ({
     coming: true, guests: 2, sent: false,
     answer(coming) {

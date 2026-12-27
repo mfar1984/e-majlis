@@ -4,6 +4,7 @@
     <x-marketing.hero :qr="$qr" />
     <x-marketing.drape />
     <x-marketing.problem />
+    <x-marketing.kad :qr="$qr" />
     <x-marketing.steps :qr="$qr" />
     <x-marketing.features :qr="$qr" />
     <x-marketing.demo :qr="$qr" />

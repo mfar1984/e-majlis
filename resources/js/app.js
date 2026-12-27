@@ -2,11 +2,11 @@ import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 import camera from './camera';
 import { drape } from './drape';
-import { buybar, copy, counter, gather, queue, rsvp, stage, thread, voice } from './widgets';
+import { buybar, copy, counter, gather, kad, queue, rsvp, stage, thread, voice } from './widgets';
 import { liveOnView, playOnView, riseOnView } from './motion';
 
 Alpine.plugin(collapse);
-Object.entries({ buybar, camera, copy, counter, drape, gather, queue, rsvp, stage, thread, voice }).forEach(([name, data]) => Alpine.data(name, data));
+Object.entries({ buybar, camera, copy, counter, drape, gather, kad, queue, rsvp, stage, thread, voice }).forEach(([name, data]) => Alpine.data(name, data));
 
 riseOnView();
 playOnView();
