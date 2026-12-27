@@ -1,0 +1,42 @@
+{
+    "kod": "MI002",
+    "nama": {
+        "ms": "Satu garis",
+        "en": "One line",
+        "zh": "一笔画"
+    },
+    "cerita": {
+        "ms": "Bunga dilukis dengan satu garis halus di atas kertas kosong.",
+        "en": "Flowers drawn in one fine line on plain paper.",
+        "zh": "一笔勾勒的花朵，落在素净的纸上。"
+    },
+    "tema": "minimalis",
+    "harga": 10,
+    "majlis": [
+        "wedding",
+        "engagement",
+        "graduation"
+    ],
+    "huruf": "moden",
+    "bukaan": "tirai",
+    "ruang_tulisan": {
+        "atas": 33,
+        "bawah": 33
+    },
+    "warna": {
+        "dinding": "#ddd0c3",
+        "teks": "#2c2823",
+        "kertas": "#fdfcf9",
+        "tulisan": "#33302c",
+        "garis": "#a89a8b",
+        "pintu": "#8f7a6a",
+        "hiasan": "#f7efe6",
+        "butang": "#33302c",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Luqman & Hani",
+        "singkatan": "L & H",
+        "oleh": "Azman & Ruhaya"
+    }
+}

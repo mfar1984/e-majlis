@@ -1,0 +1,35 @@
+{
+    "kod": "MI003",
+    "nama": {
+        "ms": "Awan bulan",
+        "en": "Moon and clouds",
+        "zh": "云月"
+    },
+    "cerita": {
+        "ms": "Bulan yang tidur, belon udara dan awan lembut untuk si kecil.",
+        "en": "A sleeping moon, hot-air balloons and soft clouds for the little one.",
+        "zh": "熟睡的月亮、热气球与柔软云朵，献给小宝贝。"
+    },
+    "tema": "minimalis",
+    "harga": 10,
+    "majlis": [
+        "aqiqah"
+    ],
+    "huruf": "klasik",
+    "bukaan": "tirai",
+    "ruang_tulisan": {
+        "atas": 38,
+        "bawah": 28
+    },
+    "warna": {
+        "dinding": "#bcd0ec",
+        "teks": "#23334f",
+        "kertas": "#fbfcff",
+        "tulisan": "#34507d",
+        "garis": "#9fb6dc",
+        "pintu": "#7f9fcf",
+        "hiasan": "#fff3cf",
+        "butang": "#4a6ca3",
+        "atas_butang": "#fff"
+    }
+}

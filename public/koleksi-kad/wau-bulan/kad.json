@@ -1,0 +1,37 @@
+{
+    "kod": "TR004",
+    "nama": {
+        "ms": "Wau bulan",
+        "en": "Moon kite",
+        "zh": "月亮风筝"
+    },
+    "cerita": {
+        "ms": "Wau bulan melayang di langit petang di atas pohon kelapa.",
+        "en": "A Malay moon kite in the evening sky above the coconut palms.",
+        "zh": "月亮风筝飞翔在椰林上方的傍晚天空。"
+    },
+    "tema": "tradisional",
+    "harga": 20,
+    "majlis": [
+        "aqiqah",
+        "wedding",
+        "corporate"
+    ],
+    "huruf": "klasik",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 43,
+        "bawah": 22
+    },
+    "warna": {
+        "dinding": "#a9d3d6",
+        "teks": "#123f3e",
+        "kertas": "#fffbf2",
+        "tulisan": "#123f3e",
+        "garis": "#c58f3d",
+        "pintu": "#1f6b62",
+        "hiasan": "#f6d9a0",
+        "butang": "#a51f2b",
+        "atas_butang": "#fff"
+    }
+}

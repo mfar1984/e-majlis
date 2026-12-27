@@ -1,0 +1,47 @@
+{
+    "kod": "TR005",
+    "nama": {
+        "ms": "Jubin Nyonya",
+        "en": "Nyonya tiles",
+        "zh": "娘惹花砖"
+    },
+    "cerita": {
+        "ms": "Jubin Peranakan dan peoni merah jambu, seperti rumah lama di Melaka.",
+        "en": "Peranakan tiles and pink peonies, like an old Malacca townhouse.",
+        "zh": "娘惹花砖与粉色牡丹，宛如马六甲老宅。"
+    },
+    "tema": "tradisional",
+    "harga": 30,
+    "majlis": [
+        "wedding",
+        "engagement",
+        "graduation"
+    ],
+    "huruf": "klasik",
+    "bukaan": "pintu",
+    "ruang_tulisan": {
+        "atas": 26,
+        "bawah": 25
+    },
+    "warna": {
+        "dinding": "#f3bccb",
+        "teks": "#4a1230",
+        "kertas": "#fff8ef",
+        "tulisan": "#8c2148",
+        "garis": "#2f9c95",
+        "pintu": "#217f79",
+        "hiasan": "#fdd9a0",
+        "butang": "#b32a57",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Jun Hao & Li Ting",
+        "singkatan": "J & L",
+        "oleh": "Keluarga Lim",
+        "jenis": {
+            "ms": "Majlis perkahwinan",
+            "en": "Wedding reception",
+            "zh": "结婚喜宴"
+        }
+    }
+}

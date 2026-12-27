@@ -9,7 +9,7 @@
                 <address class="mt-7 grid gap-1 t-small text-white/75 not-italic"><span>{{ $detail('company') }}</span><span>{{ $detail('ssm') }}</span><span class="whitespace-pre-line">{{ $detail('address') }}</span><span class="mt-3">{{ $detail('email') }}</span><span>{{ $detail('whatsapp') }}</span><span>{{ $detail('hours') }}</span>@foreach (['tiktok' => 'TikTok', 'instagram' => 'Instagram'] as $key => $label)@if ($site[$key])<a href="{{ $site[$key] }}" class="underline">{{ $label }}</a>@endif @endforeach</address>
             </div>
             @foreach ([
-                'product' => ['nav.card' => '#kad', 'menu.features' => '#ciri', 'nav.pricing' => '#harga', 'nav.demo' => '#demo'],
+                'product' => ['nav.card' => 'kad-digital', 'menu.features' => '#ciri', 'nav.pricing' => '#harga', 'nav.demo' => '#demo'],
                 'help' => ['nav.how' => '#cara', 'faq.title' => '#soalan', 'footer.lookup' => 'semak-tempahan'],
                 'company' => ['nav.corporate' => 'korporat', 'footer.partner' => 'rakan-niaga', 'footer.contact' => 'hubungi'],
                 'legal' => ['footer.terms' => 'terma-syarat', 'footer.privacy' => 'polisi-privasi', 'footer.refund' => 'polisi-bayaran-balik'],
@@ -27,8 +27,10 @@
         <details class="mt-4 t-small text-white/75"><summary class="min-h-11 cursor-pointer py-3">{{ __('footer.credits') }}</summary><p class="pb-4">{{ __('footer.credits.body') }} @foreach ($site['credits'] as $credit)<a href="{{ $credit['url'] }}" class="underline">{{ $credit['name'] }}</a>@if (! $loop->last), @endif @endforeach. <a href="https://creativecommons.org/licenses/by/2.0/" class="underline">CC BY 2.0</a></p></details>
     </div>
 </footer>
+@if (request()->routeIs('*.home'))
 <div x-data="buybar" x-bind:data-on="on" class="buybar lg:hidden" x-bind:inert="! on">
     <p class="mr-auto leading-tight"><b class="text-lg font-semibold">RM{{ config('site.plans.basic.price') }}</b><br><span class="t-small text-muted">{{ __('bar.once') }}</span></p>
     <a href="{{ lroute('tempah') }}" class="btn btn-primary btn-md">{{ __('nav.create') }}</a>
 </div>
+@endif
 <x-marketing.whatsapp icon class="icon-btn ask" />

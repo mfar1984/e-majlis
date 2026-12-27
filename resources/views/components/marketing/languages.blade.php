@@ -1,4 +1,3 @@
-@props(['page' => 'home'])
 @php($current = config('site.locales.'.app()->getLocale()))
 <details {{ $attributes->merge(['class' => 'lang']) }} x-data x-on:click.outside="$el.open = false" x-on:focusout="if ($event.relatedTarget && ! $el.contains($event.relatedTarget)) $el.open = false" x-on:keydown.escape="if ($el.open) { $el.open = false; $el.firstElementChild.focus() }">
     <summary aria-label="{{ __('nav.language') }}: {{ $current['name'] }}">
@@ -8,7 +7,7 @@
     </summary>
     <div>
         @foreach (config('site.locales') as $code => $locale)
-            <a href="{{ lroute($page, [], $code) }}" hreflang="{{ $locale['html'] }}" lang="{{ $locale['html'] }}" data-locale="{{ $code }}" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $locale['name'] }}@if ($code === app()->getLocale())<x-marketing.tick />@endif</a>
+            <a href="{{ lcurrent($code) }}" hreflang="{{ $locale['html'] }}" lang="{{ $locale['html'] }}" data-locale="{{ $code }}" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $locale['name'] }}@if ($code === app()->getLocale())<x-marketing.tick />@endif</a>
         @endforeach
     </div>
 </details>

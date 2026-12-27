@@ -334,3 +334,81 @@ export const buybar = () => ({
         if (hero) new IntersectionObserver(([entry]) => { this.on = ! entry.isIntersecting; }).observe(hero);
     },
 });
+
+/** Pilihan kamera diingati sepanjang lawatan, supaya harga sama di katalog, halaman kad dan tempahan. */
+const basket = {
+    get plan() {
+        try { return sessionStorage.getItem('kamera') || ''; } catch { return ''; }
+    },
+    set plan(plan) {
+        try { sessionStorage.setItem('kamera', plan); } catch { /* Storan disekat: pilihan kekal di halaman ini sahaja. */ }
+    },
+};
+
+/** Katalog kad: carian, tapisan dan susunan dalam pelayar. Tapisan disimpan di URL supaya boleh dikongsi. */
+export const shop = () => ({
+    find: '', theme: '', event: '', sort: '', camera: Boolean(basket.plan), count: 0,
+    init() {
+        const query = new URLSearchParams(location.search);
+        const known = (ref, value) => [...this.$refs[ref].querySelectorAll('[value]')].some((option) => option.value === value) ? value : '';
+        this.theme = known('themes', query.get('tema') ?? '');
+        this.event = known('events', query.get('majlis') ?? '');
+        this.find = query.get('cari') ?? '';
+        this.tiles = [...this.$refs.grid.children];
+        this.$watch('camera', (on) => { basket.plan = on ? 'basic' : ''; });
+        this.$watch('sort', () => this.arrange());
+        ['find', 'theme', 'event'].forEach((name) => this.$watch(name, () => this.filter()));
+        this.filter();
+    },
+    filter() {
+        const words = this.find.toLowerCase().split(/\s+/).filter(Boolean);
+        this.count = this.tiles.filter((tile) => {
+            const { words: text, theme, events } = tile.dataset;
+            tile.hidden = ! (words.every((word) => text.includes(word)) && (! this.theme || theme === this.theme) && (! this.event || events.split(' ').includes(this.event)));
+            return ! tile.hidden;
+        }).length;
+        const query = new URLSearchParams(Object.entries({ cari: this.find.trim(), tema: this.theme, majlis: this.event }).filter(([, value]) => value)).toString();
+        try { history.replaceState(null, '', location.pathname + (query ? `?${query}` : '')); } catch { /* Tidak dibenarkan dalam sesetengah bingkai. */ }
+    },
+    arrange() {
+        const way = { murah: 1, mahal: -1 }[this.sort];
+        const price = (tile) => Number(tile.dataset.price);
+        this.$refs.grid.append(...(way ? [...this.tiles].sort((a, b) => way * (price(a) - price(b))) : this.tiles));
+    },
+    reset() {
+        this.find = this.theme = this.event = '';
+    },
+});
+
+/** Harga kad dan kamera. Kad percuma apabila kamera diambil. */
+export const offer = (price, plans) => ({
+    price, plans, plan: basket.plan in plans ? basket.plan : '',
+    get camera() {
+        return Boolean(this.plan);
+    },
+    get cost() {
+        return this.plan ? 0 : this.price;
+    },
+    get total() {
+        return this.cost + (this.plans[this.plan] ?? 0);
+    },
+    init() {
+        this.$watch('plan', (plan) => { basket.plan = plan; });
+    },
+});
+
+/** Ringkasan tempahan. Nama dan tarikh terus muncul di muka kad; tiada data dihantar. */
+export const order = (cards) => ({
+    cards, at: 0, names: '', day: '',
+    get card() {
+        const card = this.cards[this.at];
+        const name = this.names.trim();
+        const date = this.day && new Date(`${this.day}T00:00`);
+
+        return {
+            ...card,
+            ...(name && { name, stacked: name.replace(/\s+(&|dan|and|与)\s+/i, '\n$1\n') }),
+            ...(date && ! Number.isNaN(date.getTime()) && { date: date.toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' }) }),
+        };
+    },
+});

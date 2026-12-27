@@ -9,3 +9,20 @@ if (! function_exists('lroute')) {
         return route(($locale ?? app()->getLocale()).'.'.$name, $parameters);
     }
 }
+
+if (! function_exists('lcurrent')) {
+    /**
+     * Halaman semasa dalam bahasa lain. Halaman ralat tiada laluan, jadi ia kembali ke laman utama.
+     */
+    function lcurrent(string $locale): string
+    {
+        $route = request()->route();
+        $prefix = app()->getLocale().'.';
+
+        if (! $route || ! str_starts_with((string) $route->getName(), $prefix)) {
+            return lroute('home', [], $locale);
+        }
+
+        return lroute(substr($route->getName(), strlen($prefix)), array_intersect_key($route->parameters(), array_flip($route->parameterNames())), $locale);
+    }
+}

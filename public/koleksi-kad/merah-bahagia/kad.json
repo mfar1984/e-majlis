@@ -1,0 +1,47 @@
+{
+    "kod": "TR006",
+    "nama": {
+        "ms": "Merah bahagia",
+        "en": "Double happiness",
+        "zh": "红双喜"
+    },
+    "cerita": {
+        "ms": "Aksara 囍 emas di atas merah, dengan awan dan peoni untuk majlis Cina.",
+        "en": "A gold 囍 on red, with clouds and peonies for a Chinese wedding.",
+        "zh": "正红底上的金色囍字，配以祥云牡丹。"
+    },
+    "tema": "tradisional",
+    "harga": 30,
+    "majlis": [
+        "wedding",
+        "engagement"
+    ],
+    "huruf": "klasik",
+    "bukaan": "pintu",
+    "ruang_tulisan": {
+        "atas": 42,
+        "bawah": 24
+    },
+    "warna": {
+        "dinding": "#7d0d19",
+        "teks": "#fde9c0",
+        "kertas": "#fff6e9",
+        "tulisan": "#8e0f1c",
+        "garis": "#d9a441",
+        "pintu": "#a31522",
+        "hiasan": "#f2c66d",
+        "butang": "#a91624",
+        "atas_butang": "#fff1d0",
+        "muka": "#fde3a8"
+    },
+    "contoh": {
+        "nama": "Wei Jian & Xin Yi",
+        "singkatan": "W & X",
+        "oleh": "Keluarga Wong",
+        "jenis": {
+            "ms": "Majlis perkahwinan",
+            "en": "Wedding reception",
+            "zh": "结婚喜宴"
+        }
+    }
+}

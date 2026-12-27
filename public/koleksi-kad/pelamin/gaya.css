@@ -1,0 +1,7 @@
+/* Kain berlipat menggantikan corak.svg */
+[data-design='pelamin'] > .kad-motif { background: repeating-linear-gradient(90deg, transparent 0 2.2rem, rgb(140 70 50 / .5) 3.6rem, rgb(255 255 255 / .9) 4.6rem, transparent 6.5rem); opacity: .34; -webkit-mask: none; mask: none; }
+[data-design='pelamin'] .kad-paper::before { display: none; }
+[data-design='pelamin'] .kad-day { color: #3b1c14; }
+[data-design='pelamin'] .kad-day .kad-button { color: #7d3519; }
+[data-design='pelamin'] .kad-door i { background: repeating-linear-gradient(90deg, rgb(130 58 40 / .55) 0, transparent .5rem, rgb(255 255 255 / .75) 1.1rem, transparent 1.7rem, rgb(130 58 40 / .55) 2.2rem); -webkit-mask: none; mask: none; }
+button[data-design='pelamin'] .kad-mini i { background: repeating-linear-gradient(90deg, rgb(130 58 40 / .5) 0, rgb(255 255 255 / .7) .8rem, rgb(130 58 40 / .5) 1.6rem); -webkit-mask: none; mask: none; }

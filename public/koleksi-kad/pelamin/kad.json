@@ -1,0 +1,33 @@
+{
+    "kod": "MO001",
+    "nama": {
+        "ms": "Pelamin",
+        "en": "Pelamin",
+        "zh": "礼台"
+    },
+    "cerita": {
+        "ms": "Tirai merah jambu yang diselak perlahan, seperti menunggu pengantin di pelamin.",
+        "en": "Blush drapes drawn slowly aside, like waiting for the couple on the dais.",
+        "zh": "粉色帷幔徐徐拉开，如同在礼台前等候新人。"
+    },
+    "tema": "moden",
+    "harga": 20,
+    "majlis": [
+        "engagement",
+        "wedding"
+    ],
+    "huruf": "klasik",
+    "bukaan": "tirai",
+    "bentuk_gambar": "50%",
+    "warna": {
+        "dinding": "#efcfc5",
+        "teks": "#3b211b",
+        "kertas": "#fff9f5",
+        "tulisan": "#6b2f22",
+        "garis": "#bb8a55",
+        "pintu": "#dfa595",
+        "hiasan": "#fff1e6",
+        "butang": "#9c4a2b",
+        "atas_butang": "#fff"
+    }
+}

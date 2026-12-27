@@ -1,0 +1,47 @@
+{
+    "kod": "TR007",
+    "nama": {
+        "ms": "Kolam",
+        "en": "Kolam",
+        "zh": "彩绘花坛"
+    },
+    "cerita": {
+        "ms": "Corak kolam dan kalungan bunga marigold untuk majlis perkahwinan India.",
+        "en": "A kolam pattern and marigold garlands for an Indian wedding.",
+        "zh": "彩绘图案与万寿菊花环，献给印度婚礼。"
+    },
+    "tema": "tradisional",
+    "harga": 35,
+    "majlis": [
+        "wedding",
+        "engagement"
+    ],
+    "huruf": "klasik",
+    "bukaan": "pintu",
+    "ruang_tulisan": {
+        "atas": 37,
+        "bawah": 30
+    },
+    "warna": {
+        "dinding": "#6d0f41",
+        "teks": "#ffe9bd",
+        "kertas": "#fff8ea",
+        "tulisan": "#7a1048",
+        "garis": "#dd9a2e",
+        "pintu": "#8a144f",
+        "hiasan": "#f8bf52",
+        "butang": "#a81a5c",
+        "atas_butang": "#fff",
+        "muka": "#ffe6b0"
+    },
+    "contoh": {
+        "nama": "Arjun & Priya",
+        "singkatan": "A & P",
+        "oleh": "Ravi & Lakshmi",
+        "jenis": {
+            "ms": "Majlis perkahwinan",
+            "en": "Wedding reception",
+            "zh": "结婚喜宴"
+        }
+    }
+}

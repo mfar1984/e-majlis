@@ -1,0 +1,34 @@
+{
+    "kod": "BU001",
+    "nama": {
+        "ms": "Melur",
+        "en": "Jasmine",
+        "zh": "茉莉"
+    },
+    "cerita": {
+        "ms": "Hijau lembut dengan ranting melur, tenang untuk majlis kecil bersama keluarga.",
+        "en": "Soft green with jasmine sprigs, calm and right for a small family gathering.",
+        "zh": "柔和绿意点缀茉莉枝，适合温馨的家庭聚会。"
+    },
+    "tema": "bunga",
+    "harga": 15,
+    "majlis": [
+        "aqiqah",
+        "graduation",
+        "engagement"
+    ],
+    "huruf": "klasik",
+    "bukaan": "pintu",
+    "bentuk_gambar": "8rem .5rem 8rem .5rem",
+    "warna": {
+        "dinding": "#d9e3ce",
+        "teks": "#26331f",
+        "kertas": "#fcfdf8",
+        "tulisan": "#2f4127",
+        "garis": "#8a9d6c",
+        "pintu": "#4a6741",
+        "hiasan": "#e3ecd6",
+        "butang": "#4a6741",
+        "atas_butang": "#fff"
+    }
+}

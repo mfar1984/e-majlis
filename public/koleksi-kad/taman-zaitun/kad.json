@@ -1,0 +1,42 @@
+{
+    "kod": "MI001",
+    "nama": {
+        "ms": "Taman zaitun",
+        "en": "Olive garden",
+        "zh": "橄榄园"
+    },
+    "cerita": {
+        "ms": "Lingkaran daun zaitun mengelilingi nama, segar untuk majlis di taman.",
+        "en": "A wreath of olive leaves around the names, fresh for a garden event.",
+        "zh": "橄榄叶环绕姓名，清新宜人，适合花园婚礼。"
+    },
+    "tema": "minimalis",
+    "harga": 15,
+    "majlis": [
+        "wedding",
+        "engagement",
+        "aqiqah"
+    ],
+    "huruf": "skrip",
+    "bukaan": "pintu",
+    "ruang_tulisan": {
+        "atas": 24,
+        "bawah": 24
+    },
+    "warna": {
+        "dinding": "#cfd7bf",
+        "teks": "#28331f",
+        "kertas": "#fdfdf7",
+        "tulisan": "#3a4a30",
+        "garis": "#94a27c",
+        "pintu": "#5c6e4d",
+        "hiasan": "#eef1e2",
+        "butang": "#4f6350",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Adam & Nadia",
+        "singkatan": "A & N",
+        "oleh": "Ismail & Faridah"
+    }
+}

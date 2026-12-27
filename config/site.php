@@ -48,7 +48,12 @@ return [
         'graduation' => ['design' => 'melur', 'image' => 'graduan', 'focus' => '50% 30%', 'initials' => 'ML', 'at' => '2027-05-08T15:00:00+08:00', 'times' => ['15.00', '15.30', '16.00', '17.00']],
         'corporate' => ['design' => 'malam', 'image' => 'dewan-malam', 'focus' => '50% 50%', 'initials' => 'MG', 'at' => '2027-12-10T19:00:00+08:00', 'times' => ['19.00', '20.00', '21.00', '22.30']],
     ],
+    // Reka bentuk di laman utama dan di kepala katalog. Semua kad lain datang terus daripada public/koleksi-kad.
     'card_designs' => ['songket', 'pelamin', 'melur', 'malam'],
+    'card_showcase' => ['wau-bulan', 'mawar-senja', 'merah-bahagia', 'gerbang-nur', 'malam-firdaus'],
+
+    // Pakej kamera yang boleh ditambah pada kad. Kad jadi percuma apabila salah satu diambil.
+    'camera_plans' => ['basic', 'double'],
 
     // Laluan blueprint yang belum dibina. Buang daripada senarai apabila halamannya siap.
     'upcoming' => [

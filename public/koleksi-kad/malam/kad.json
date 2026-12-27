@@ -1,0 +1,33 @@
+{
+    "kod": "MO002",
+    "nama": {
+        "ms": "Malam gala",
+        "en": "Gala night",
+        "zh": "晚宴之夜"
+    },
+    "cerita": {
+        "ms": "Biru malam dan garis emas untuk majlis makan malam, anugerah dan resepsi hotel.",
+        "en": "Midnight blue and gold lines for dinners, awards and hotel receptions.",
+        "zh": "午夜蓝配金线，适合晚宴、颁奖礼与酒店婚宴。"
+    },
+    "tema": "moden",
+    "harga": 25,
+    "majlis": [
+        "corporate",
+        "wedding"
+    ],
+    "huruf": "klasik",
+    "bukaan": "pintu",
+    "bentuk_gambar": ".4rem",
+    "warna": {
+        "dinding": "#16233a",
+        "teks": "#f1ead9",
+        "kertas": "#182642",
+        "tulisan": "#f3e7c8",
+        "garis": "#cda85c",
+        "pintu": "#101b30",
+        "hiasan": "#cda85c",
+        "butang": "#d8b569",
+        "atas_butang": "#14203a"
+    }
+}

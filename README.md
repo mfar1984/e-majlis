@@ -22,7 +22,9 @@ Ujian: `php artisan test`
 | Perkara | Fail |
 | :--- | :--- |
 | Teks tiga bahasa | `lang/ms.json`, `lang/en.json`, `lang/zh.json` |
-| Harga, kaedah bayaran, testimoni | `config/site.php` |
+| Kad digital: reka bentuk, harga dan warna | `public/koleksi-kad/`, lihat [README](public/koleksi-kad/README.md) |
+| Nama sistem kamera | `camera.name` dalam `lang/*.json` |
+| Harga pakej kamera, kaedah bayaran, testimoni | `config/site.php` |
 | Nama syarikat, SSM, alamat, WhatsApp | `SITE_*` dalam `.env` |
 | Seksyen laman utama | `resources/views/components/marketing/` |
 | Warna, fon dan animasi | `resources/css/app.css` |
@@ -33,6 +35,7 @@ Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SS
 
 ## Belum siap
 
+- Ringkasan tempahan kad belum menghantar apa-apa. Akaun, bayaran CHIP dan tetapan harga di backend belum dibina.
 - Halaman tempahan, korporat, rakan niaga, semakan tempahan, hubungi dan polisi masih halaman "sedang disediakan" (`site.upcoming`).
 - Nota suara hanya paparan contoh. Rakaman sebenar belum ada.
 - Babak hero ialah animasi, menunggu video sebenar.

@@ -1,0 +1,41 @@
+{
+    "kod": "BU002",
+    "nama": {
+        "ms": "Mawar senja",
+        "en": "Dusk roses",
+        "zh": "暮色玫瑰"
+    },
+    "cerita": {
+        "ms": "Jambangan mawar merah jambu di dua penjuru, dengan nama ditulis tangan di tengah.",
+        "en": "Rose bouquets in two corners, with the names handwritten between them.",
+        "zh": "两角玫瑰花束，中间是手写体的新人姓名。"
+    },
+    "tema": "bunga",
+    "harga": 25,
+    "majlis": [
+        "wedding",
+        "engagement"
+    ],
+    "huruf": "skrip",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 26,
+        "bawah": 32
+    },
+    "warna": {
+        "dinding": "#f1c9bf",
+        "teks": "#44201f",
+        "kertas": "#fffaf6",
+        "tulisan": "#6d2c3a",
+        "garis": "#c98f7f",
+        "pintu": "#b7616d",
+        "hiasan": "#fbe3da",
+        "butang": "#8d3448",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Danial & Sofea",
+        "singkatan": "D & S",
+        "oleh": "Hashim & Rohana"
+    }
+}

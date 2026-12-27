@@ -1,0 +1,42 @@
+{
+    "kod": "MO003",
+    "nama": {
+        "ms": "Senja",
+        "en": "Sundown",
+        "zh": "落日"
+    },
+    "cerita": {
+        "ms": "Matahari jingga tenggelam di balik bukit, ringkas dan hangat.",
+        "en": "An orange sun sinking behind the hills, simple and warm.",
+        "zh": "橙色夕阳沉入山后，简洁而温暖。"
+    },
+    "tema": "moden",
+    "harga": 15,
+    "majlis": [
+        "wedding",
+        "corporate",
+        "graduation"
+    ],
+    "huruf": "moden",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 43,
+        "bawah": 24
+    },
+    "warna": {
+        "dinding": "#e9a27c",
+        "teks": "#3b1c22",
+        "kertas": "#fff6ee",
+        "tulisan": "#5b2733",
+        "garis": "#d08058",
+        "pintu": "#8c3f46",
+        "hiasan": "#fbdcc0",
+        "butang": "#b04b33",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Amir & Tasya",
+        "singkatan": "A & T",
+        "oleh": "Khalid & Suhaila"
+    }
+}

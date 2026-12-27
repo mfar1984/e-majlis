@@ -1,0 +1,27 @@
+{
+    "tradisional": {
+        "ms": "Tradisional",
+        "en": "Traditional",
+        "zh": "传统"
+    },
+    "bunga": {
+        "ms": "Bunga",
+        "en": "Floral",
+        "zh": "花卉"
+    },
+    "islamik": {
+        "ms": "Islamik",
+        "en": "Islamic",
+        "zh": "伊斯兰"
+    },
+    "minimalis": {
+        "ms": "Minimalis",
+        "en": "Minimalist",
+        "zh": "简约"
+    },
+    "moden": {
+        "ms": "Moden",
+        "en": "Modern",
+        "zh": "现代"
+    }
+}

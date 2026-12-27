@@ -1,0 +1,42 @@
+{
+    "kod": "TR002",
+    "nama": {
+        "ms": "Bunga raya",
+        "en": "Hibiscus",
+        "zh": "大红花"
+    },
+    "cerita": {
+        "ms": "Bunga kebangsaan yang mekar besar di dua penjuru, berani dan ceria.",
+        "en": "The national flower in full bloom at two corners, bold and cheerful.",
+        "zh": "国花在两角盛放，热情而大方。"
+    },
+    "tema": "tradisional",
+    "harga": 20,
+    "majlis": [
+        "wedding",
+        "engagement",
+        "corporate"
+    ],
+    "huruf": "klasik",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 27,
+        "bawah": 31
+    },
+    "warna": {
+        "dinding": "#0f4b45",
+        "teks": "#fdf0d9",
+        "kertas": "#fffaf0",
+        "tulisan": "#7c1220",
+        "garis": "#c98a4b",
+        "pintu": "#125a50",
+        "hiasan": "#f2c98d",
+        "butang": "#b3202f",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Syafiq & Alia",
+        "singkatan": "S & A",
+        "oleh": "Yusof & Zaleha"
+    }
+}

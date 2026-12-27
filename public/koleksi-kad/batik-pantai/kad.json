@@ -1,0 +1,42 @@
+{
+    "kod": "TR003",
+    "nama": {
+        "ms": "Batik pantai",
+        "en": "Coastal batik",
+        "zh": "海岸峇迪"
+    },
+    "cerita": {
+        "ms": "Alun biru dan bunga jingga batik Pantai Timur, sesuai untuk majlis tepi laut.",
+        "en": "Blue waves and orange blooms of East Coast batik, right for a seaside event.",
+        "zh": "东海岸峇迪的蓝浪与橙花，适合海边盛会。"
+    },
+    "tema": "tradisional",
+    "harga": 20,
+    "majlis": [
+        "wedding",
+        "corporate",
+        "engagement"
+    ],
+    "huruf": "klasik",
+    "bukaan": "tirai",
+    "ruang_tulisan": {
+        "atas": 20,
+        "bawah": 24
+    },
+    "warna": {
+        "dinding": "#123d5f",
+        "teks": "#fdf2dd",
+        "kertas": "#fffaf0",
+        "tulisan": "#123d5f",
+        "garis": "#c98a4b",
+        "pintu": "#174a70",
+        "hiasan": "#f0c68f",
+        "butang": "#b8531f",
+        "atas_butang": "#fff"
+    },
+    "contoh": {
+        "nama": "Farhan & Balqis",
+        "singkatan": "F & B",
+        "oleh": "Mokhtar & Halimah"
+    }
+}

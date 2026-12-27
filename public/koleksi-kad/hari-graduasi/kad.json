@@ -1,0 +1,37 @@
+{
+    "kod": "MO004",
+    "nama": {
+        "ms": "Hari graduasi",
+        "en": "Graduation day",
+        "zh": "毕业典礼"
+    },
+    "cerita": {
+        "ms": "Topi konvokesyen, sinar emas dan serpihan kertas warna.",
+        "en": "Mortarboards, golden rays and confetti.",
+        "zh": "学士帽、金色光芒与彩纸。"
+    },
+    "tema": "moden",
+    "harga": 15,
+    "majlis": [
+        "graduation",
+        "corporate"
+    ],
+    "huruf": "klasik",
+    "bukaan": "sampul",
+    "ruang_tulisan": {
+        "atas": 42,
+        "bawah": 26
+    },
+    "warna": {
+        "dinding": "#14264a",
+        "teks": "#fbeecb",
+        "kertas": "#fffaf0",
+        "tulisan": "#1b335f",
+        "garis": "#c99b3e",
+        "pintu": "#1b3360",
+        "hiasan": "#e8c36c",
+        "butang": "#1f3a69",
+        "atas_butang": "#fff",
+        "muka": "#fdf0cf"
+    }
+}

@@ -1,0 +1,35 @@
+# Koleksi kad digital
+
+Setiap folder ialah satu kad. Tambah folder, dan kad itu terus muncul di katalog, carian, tapisan dan halamannya sendiri. Tiada kod perlu diubah.
+
+## Tambah kad
+
+1. Salin satu folder sedia ada dan beri nama baharu, contohnya `melati-putih`. Huruf kecil, nombor dan sengkang sahaja. Nama ini menjadi alamat halaman: `/kad-digital/melati-putih`.
+2. Ubah `kad.json`.
+3. Gantikan gambarnya.
+
+| Fail | Wajib | Kegunaan |
+| :--- | :--- | :--- |
+| `kad.json` | Ya | Nama, kod, harga, tema, jenis majlis dan warna |
+| `depan.webp` | Tidak | Lukisan muka depan, 800 x 1480. Tanpanya, kad memakai gambar tuan rumah dalam bingkai |
+| `kecil.webp` | Tidak | Lukisan yang sama pada 480 x 888, untuk katalog |
+| `corak.svg` | Tidak | Corak berulang pada latar dan pintu kad. Hanya bentuknya digunakan, warnanya daripada `hiasan` |
+| `gaya.css` | Tidak | Gaya khas untuk kad ini sahaja, bermula dengan `[data-design='nama-folder']` |
+
+## kad.json
+
+| Medan | Isi |
+| :--- | :--- |
+| `kod` | Kod carian, contohnya `BU004` |
+| `harga` | Harga dalam RM. Kad jadi percuma apabila pakej kamera diambil |
+| `nama`, `cerita` | Teks dalam `ms`, `en` dan `zh` |
+| `tema` | Satu kunci daripada `tema.json`. Tema baharu ditambah di fail itu |
+| `majlis` | `wedding`, `engagement`, `aqiqah`, `graduation`, `corporate`. Yang pertama dipaparkan di katalog |
+| `huruf` | `klasik`, `skrip`, `anggun` atau `moden` |
+| `bukaan` | `pintu` (berayun), `tirai` (diselak ke tepi) atau `sampul` (atas dan bawah) |
+| `ruang_tulisan` | Peratus dari atas dan bawah yang dibiarkan untuk lukisan |
+| `bentuk_gambar` | Bentuk bingkai gambar bagi kad tanpa `depan.webp` |
+| `warna` | Sembilan warna hex, dan `muka` (pilihan) untuk tulisan di atas lukisan |
+| `contoh` | Pilihan: nama contoh untuk majlis kahwin |
+
+Folder yang silap diisi dilangkau dan sebabnya direkodkan dalam `storage/logs`. `php artisan test` menyemak semua folder.
