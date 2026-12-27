@@ -30,6 +30,7 @@
     .wrap { width: min(1320px, 100% - 2 * max(5vw, 20px)); margin-inline: auto; }
     .display { font-family: var(--font-serif); font-weight: 400; line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
     :lang(zh) .display { line-height: 1.16; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+    :lang(zh) [data-hero] h1 { font-size: clamp(2.7rem, 5vw, 5.25rem) !important; }
     .link { text-underline-offset: 6px; }
     .link:hover { text-decoration: underline; text-decoration-color: var(--color-terra); text-decoration-thickness: 2px; }
     .btn { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border-radius: 99px; padding: 0 26px; font-weight: 600; white-space: nowrap; transition: background-color .2s, translate .3s, scale .15s; }
