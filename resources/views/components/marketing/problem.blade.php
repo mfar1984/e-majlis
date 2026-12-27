@@ -1,6 +1,6 @@
 @php($photos = [['lampu', -38, -30, -14], ['akad', 34, -44, 11], ['topi', 4, 30, -7], ['tangan', -52, 34, 9], ['merenjis', 6, -8, 16], ['ramai', 48, 20, -12], ['tapak', -20, 52, -18], ['cincin', 28, 58, 8], ['angpau', -4, -52, 6]])
 <section x-data="gather" class="overflow-x-clip">
-<div class="wrap grid gap-x-[7vw] py-24 lg:grid-cols-2 lg:py-0">
+<div class="wrap grid gap-x-[7vw] pt-22 pb-24 lg:grid-cols-2 lg:pt-32 lg:pb-0">
     <div class="gather-stage" x-ref="stage" aria-hidden="true">
         <div class="gather">
             @foreach ($photos as [$image, $x, $y, $r])

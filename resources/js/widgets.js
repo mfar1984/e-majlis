@@ -19,11 +19,13 @@ export const stage = (total) => ({
     },
     /** Pakaikan warna, bentuk taburan dan gambar untuk majlis ini, dan muatkan gambar majlis berikutnya. */
     dress(index) {
-        const { accent, soft, shape } = this.$root.querySelectorAll('.tabs button')[index].dataset;
+        const tab = this.$root.querySelectorAll('.tabs button')[index];
+        const { accent, soft, shape } = tab.dataset;
+        tab.parentElement.scrollTo({ left: tab.offsetLeft - 20, behavior: calm() ? 'auto' : 'smooth' });
         this.at = index;
         this.shape = shape;
-        this.$root.style.setProperty('--accent', accent);
-        this.$root.style.setProperty('--soft', soft);
+        document.documentElement.style.setProperty('--accent', accent);
+        document.documentElement.style.setProperty('--soft', soft);
         [index, (index + 1) % total].forEach((n) => this.$root.querySelectorAll('.stage-arch, .stage-side, .stage-shot, .stage-cam').forEach((layer) => {
             const image = layer.querySelectorAll('img')[n];
             if (image.dataset.src) image.src = image.dataset.src;

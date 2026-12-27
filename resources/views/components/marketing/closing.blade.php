@@ -1,4 +1,4 @@
-<section class="scallop relative overflow-hidden bg-blush pt-24 lg:pt-32">
+<section class="mood relative overflow-hidden pt-52 lg:pt-72">
     <div class="petals" aria-hidden="true">@for ($i = 0; $i < 12; $i++)<i style="--n:{{ $i }};left:{{ ($i * 41 + 7) % 100 }}%"></i>@endfor</div>
     <div class="wrap relative text-center">
         <h2 data-rise class="t-1 mx-auto max-w-[13em]">{{ __('cta.title') }}</h2>

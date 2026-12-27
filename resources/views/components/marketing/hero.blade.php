@@ -1,7 +1,7 @@
 @props(['qr'])
 @php($events = config('site.events'))
 @php($first = array_key_first($events))
-<section data-hero x-data="stage({{ count($events) }})" x-bind:data-step="step" data-step="5" class="hero" style="--accent:{{ $events[$first]['accent'] }};--soft:{{ $events[$first]['soft'] }}">
+<section data-hero x-data="stage({{ count($events) }})" x-bind:data-step="step" data-step="5" class="hero mood">
     <div class="petals" x-bind:data-shape="shape" data-shape="{{ $events[$first]['shape'] }}" aria-hidden="true">@for ($i = 0; $i < 16; $i++)<i style="--n:{{ $i }};left:{{ ($i * 37 + 4) % 100 }}%"></i>@endfor</div>
 
     <div class="wrap relative grid items-center gap-x-[4vw] gap-y-7 pt-7 pb-6 lg:min-h-[min(700px,calc(100svh-240px))] lg:content-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:pt-10 lg:pb-8">
@@ -48,7 +48,7 @@
         </ul>
     </div>
 
-    <div class="wrap relative flex items-center gap-3 pb-14 lg:pb-16">
+    <div class="wrap relative flex items-start gap-3 pb-14 lg:pb-16">
         <div class="tabs" role="group" aria-label="{{ __('events.label') }}">
             @foreach ($events as $key => $event)
                 <button type="button" x-on:click="choose({{ $loop->index }})" x-bind:aria-pressed="at === {{ $loop->index }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" data-accent="{{ $event['accent'] }}" data-soft="{{ $event['soft'] }}" data-shape="{{ $event['shape'] }}">
@@ -56,7 +56,7 @@
                 </button>
             @endforeach
         </div>
-        <button type="button" x-show="ready" x-cloak x-on:click="toggle" x-bind:aria-label="playing ? $el.dataset.pause : $el.dataset.play" data-pause="{{ __('hero.pause') }}" data-play="{{ __('hero.play') }}" class="icon-btn shrink-0">
+        <button type="button" x-show="ready" x-cloak x-on:click="toggle" x-bind:aria-label="playing ? $el.dataset.pause : $el.dataset.play" data-pause="{{ __('hero.pause') }}" data-play="{{ __('hero.play') }}" class="icon-btn mt-[29px] shrink-0 max-xl:mt-[39px]">
             <svg width="16" height="16" fill="currentColor" aria-hidden="true"><path x-show="playing" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path x-show="! playing" d="M4 2l10 6-10 6z"/></svg>
         </button>
     </div>

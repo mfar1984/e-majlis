@@ -32,6 +32,8 @@
 }
 
 @layer base {
+    /* Suasana majlis lalai (walimatulurus). Hero menukarnya mengikut config site.events. */
+    :root { --accent: #b85d3b; --soft: #efcdbd; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { overflow-x: clip; }
     button, summary { cursor: pointer; }
@@ -110,8 +112,8 @@
 
 /* ---- Taburan: kelopak, titik atau kertas ikut jenis majlis ---- */
 .petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.petals i { position: absolute; top: calc(var(--n) * 61% - floor(calc(var(--n) * .61)) * 100%); width: calc(11px + mod(var(--n), 4) * 4px); aspect-ratio: 1; background: var(--soft, #efcdbd); rotate: calc(var(--n) * 47deg); transition: background-color .8s, border-radius .8s; }
-.petals i:nth-child(3n) { background: var(--accent, var(--color-terra)); opacity: .35; }
+.petals i { position: absolute; top: calc(var(--n) * 61% - floor(calc(var(--n) * .61)) * 100%); width: calc(11px + mod(var(--n), 4) * 4px); aspect-ratio: 1; background: var(--soft); rotate: calc(var(--n) * 47deg); transition: background-color .8s, border-radius .8s; }
+.petals i:nth-child(3n) { background: var(--accent); opacity: .35; }
 .petals:not([data-shape]) i, .petals[data-shape='petal'] i { border-radius: 80% 10% 80% 10%; }
 .petals[data-shape='dot'] i { border-radius: 50%; }
 .petals[data-shape='paper'] i { border-radius: 2px; aspect-ratio: 1 / 1.9; }
@@ -119,10 +121,10 @@
 @keyframes gugur { 25% { transform: translate(34px, 25vh) rotate(110deg); } 50% { transform: translate(-14px, 50vh) rotate(200deg); } 75% { transform: translate(30px, 75vh) rotate(320deg); } to { transform: translate(0, 108vh) rotate(430deg); } }
 
 /* ---- Hero ---- */
-.hero { position: relative; overflow: hidden; background: color-mix(in oklab, var(--soft) 52%, var(--color-cream)); padding-bottom: 14px; transition: background-color .9s; }
-.hero::after, .scallop::before { content: ''; position: absolute; left: 0; right: 0; height: 18px; background: radial-gradient(circle at 18px 18px, var(--color-cream) 17.5px, transparent 18px) 0 0 / 36px 18px repeat-x; }
-.hero::after { bottom: 0; }
-.scallop::before { top: 0; rotate: 180deg; }
+.mood { background: color-mix(in oklab, var(--soft) 52%, var(--color-cream)); transition: background-color .9s; }
+.hero { position: relative; overflow: hidden; }
+.drape { position: relative; z-index: 10; height: 0; pointer-events: none; }
+.drape canvas { position: absolute; top: -4px; left: 0; width: 100%; height: clamp(150px, 17vw, 250px); }
 .stage { --e: cubic-bezier(.16, 1, .3, 1); position: relative; width: min(100%, 570px); aspect-ratio: 1 / 1.02; margin-inline: auto; container-type: inline-size; font-size: clamp(8px, 1.05vw, 15px); }
 .stage > * { position: absolute; }
 .stage img { transition: opacity .8s, scale 6s linear; }
@@ -161,7 +163,7 @@
 .hero:not([data-step='5']) .stage-shot { opacity: 0; transform: translateY(75%) rotate(-10deg) scale(.7); transition-duration: .01s, .35s; }
 @keyframes kilat { from { opacity: 1; } }
 
-.tabs { display: flex; min-width: 0; flex: 1; gap: 10px; }
+.tabs { position: relative; display: flex; min-width: 0; flex: 1; gap: 10px; }
 .tabs button { box-shadow: var(--shadow-1); position: relative; display: flex; min-height: 104px; min-width: 0; flex: 1 1 0; align-items: center; gap: 14px; overflow: hidden; border-radius: 20px; background: rgb(255 255 255 / .86); padding: 10px 14px 10px 10px; text-align: left; line-height: 1.25; transition: background-color .3s, box-shadow .3s, translate .3s; }
 .tabs button:hover { background: #fff; box-shadow: var(--shadow-2); translate: 0 -4px; }
 .tabs button[aria-pressed='true'] { background: #fff; box-shadow: var(--shadow-3); }
@@ -172,8 +174,8 @@
 .tabs :is(b, small) { display: block; }
 .tabs b { font-size: 1rem; font-weight: 600; }
 .tabs small { margin-top: 4px; font-size: .8125rem; line-height: 1.4; color: var(--color-muted); }
-@media (max-width: 1279px) { .tabs { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * max(5vw, 20px)) 0; padding: 6px 0 14px max(5vw, 20px); } .tabs button { width: 236px; flex: none; } }
-@media (max-width: 1023px) { .stage { width: min(100%, 520px); } .hero { padding-bottom: 0; } }
+@media (max-width: 1279px) { .tabs { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * max(5vw, 20px)) 0; padding: 10px 0 60px max(5vw, 20px); margin-bottom: -46px; } .tabs button { width: 236px; flex: none; } }
+@media (max-width: 1023px) { .stage { width: min(100%, 520px); } }
 
 /* ---- Masalah ke penyelesaian: gambar bersepah menjadi galeri ---- */
 .gather-stage { position: sticky; top: 72px; z-index: 1; display: grid; height: calc(100svh - 72px); place-items: center; }
