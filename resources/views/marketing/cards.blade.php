@@ -9,7 +9,7 @@
             <div class="wrap">
                 <div>
                     <h1 class="t-2">{{ __('shop.title') }}</h1>
-                    <p class="t-lead mt-4 mb-7 max-w-[32em]">{{ __('shop.body', ['min' => $cards->min('price'), 'max' => $cards->max('price')]) }}</p>
+                    <p class="t-lead mt-4 mb-7 max-w-[29em]">{{ __('shop.body', ['min' => $cards->min('price'), 'max' => $cards->max('price')]) }}</p>
                     <label class="shop-search">
                         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5L20 20"/></svg>
                         <input type="search" x-model.debounce.150ms="find" aria-label="{{ __('shop.search') }}" placeholder="{{ __('shop.placeholder') }}">
@@ -17,7 +17,7 @@
                 </div>
                 <div class="shop-fan" aria-hidden="true">
                     @foreach ($catalog->only(config('site.card_showcase')) as $card)
-                        <x-marketing.kad-thumb :card="$card" :samples="collect([$catalog->sample($card['events'][0], $card)])" style="--condong:{{ ($loop->index - 2) * 9 }}deg;--geser:{{ ($loop->index - 2) * 6.4 }}rem;--turun:{{ -abs($loop->index - 2) * 1.1 }}rem;z-index:{{ 5 - abs($loop->index - 2) }};animation-delay:{{ abs($loop->index - 2) * 90 }}ms" />
+                        <x-marketing.kad-thumb :card="$card" :samples="collect([$catalog->sample($card['events'][0], $card)])" style="--condong:{{ ($loop->index - 2) * 9 }}deg;--geser:{{ $loop->index - 2 }};--turun:{{ -abs($loop->index - 2) * 1.1 }}rem;z-index:{{ 5 - abs($loop->index - 2) }};animation-delay:{{ abs($loop->index - 2) * 90 }}ms" />
                     @endforeach
                 </div>
             </div>
