@@ -57,8 +57,8 @@ return [
         'engagement' => ['design' => 'pelamin', 'image' => 'cincin', 'focus' => '50% 50%', 'initials' => 'H & I', 'at' => '2027-02-06T10:00:00+08:00', 'times' => ['10.00', '10.30', '11.30', '12.30']],
         'aqiqah' => ['design' => 'melur', 'image' => 'tapak', 'focus' => '50% 50%', 'initials' => 'Z', 'at' => '2027-04-03T10:30:00+08:00', 'times' => ['10.30', '11.00', '11.30', '12.00']],
         'graduation' => ['design' => 'melur', 'image' => 'graduan', 'focus' => '50% 30%', 'initials' => 'ML', 'at' => '2027-05-08T15:00:00+08:00', 'times' => ['15.00', '15.30', '16.00', '17.00']],
-        'corporate' => ['design' => 'malam', 'image' => 'dewan-malam', 'focus' => '50% 50%', 'initials' => 'MG', 'at' => '2027-12-10T19:00:00+08:00', 'times' => ['19.00', '20.00', '21.00', '22.30']],
         'party' => ['design' => 'malam', 'image' => 'belon', 'focus' => '50% 60%', 'initials' => 'AR', 'at' => '2027-07-17T15:00:00+08:00', 'times' => ['15.00', '15.30', '16.30', '18.00']],
+        'corporate' => ['design' => 'malam', 'image' => 'dewan-malam', 'focus' => '50% 50%', 'initials' => 'MG', 'at' => '2027-12-10T19:00:00+08:00', 'times' => ['19.00', '20.00', '21.00', '22.30']],
         'gathering' => ['design' => 'songket', 'image' => 'nasi', 'focus' => '50% 50%', 'initials' => 'RT', 'at' => '2027-03-20T12:00:00+08:00', 'times' => ['12.00', '12.30', '13.30', '16.00']],
     ],
     // Reka bentuk di laman utama dan di kepala katalog. Semua kad lain datang terus daripada public/koleksi-kad.
