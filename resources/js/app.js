@@ -1,1 +1,12 @@
-//
+import Alpine from 'alpinejs';
+import collapse from '@alpinejs/collapse';
+import camera from './camera';
+import { buybar, copy, counter, gather, queue, scene, voice } from './widgets';
+import { playOnView, riseOnView } from './motion';
+
+Alpine.plugin(collapse);
+Object.entries({ buybar, camera, copy, counter, gather, queue, scene, voice }).forEach(([name, data]) => Alpine.data(name, data));
+
+riseOnView();
+playOnView();
+Alpine.start();

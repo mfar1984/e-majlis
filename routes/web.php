@@ -1,7 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+ | Laluan bersesi (tempahan, papan pemuka) diletakkan di sini.
+ | Laman hadapan berada dalam routes/marketing.php.
+ */
