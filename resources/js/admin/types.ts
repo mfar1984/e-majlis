@@ -2,7 +2,9 @@ import type { IconName } from './icons';
 
 export type Text = { [key: string]: string | string[] | Text };
 
-export type Change = { field: string; old: string | string[] | null; new: string | string[] | null };
+type ChangeValue = string | number | boolean | string[] | null;
+
+export type Change = { field: string; old: ChangeValue; new: ChangeValue };
 
 export type LogRow = {
     id: number;

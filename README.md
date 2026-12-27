@@ -31,6 +31,9 @@ Arahan yang sama dengan e-mel yang sama memulihkan akses jika Administrator terl
 - Bahasa lalai ialah English. Setiap staf boleh memilih BM.
 - Akaun staf (`staff`) berasingan daripada akaun pelanggan (`users`).
 - Menu, tab dan matrix kebenaran datang daripada `config/admin.php`. Tukar `ready` kepada `true` apabila sesuatu modul siap.
+- Settings dan Integrations disimpan dalam jadual `settings` dan mengatasi nilai `.env` melalui `app/Support/Settings.php`. Kod lain hanya membaca `config()`.
+- Kunci CHIP, R2, SMTP dan WhatsApp disulitkan dengan `APP_KEY`. Jika `APP_KEY` ditukar, kunci itu perlu dimasukkan semula.
+- `storage/app/private/settings.json` ialah salinan jadual `settings` supaya laman utama tidak memerlukan pangkalan data. Padam fail itu selepas memulihkan pangkalan data daripada sandaran, dan ia dibina semula.
 - Setiap laluan dalam `routes/admin.php` menyemak kebenaran di pelayan melalui `can.do:modul.tindakan`.
 - Setiap perubahan data mesti direkodkan dengan `App\Support\Audit`.
 
@@ -53,7 +56,7 @@ Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SS
 
 ## Belum siap
 
-- Panel admin: log masuk, Users, Roles dan Logs sudah berfungsi. Menu lain masih menunjukkan apa yang akan dibina.
+- Panel admin: log masuk, Settings, Integrations, Users, Roles dan Logs sudah berfungsi. Menu lain masih menunjukkan apa yang akan dibina.
 - E-mel belum disambungkan, jadi pautan jemputan staf perlu disalin dan dihantar sendiri.
 - Ringkasan tempahan kad belum menghantar apa-apa. Akaun, bayaran CHIP dan tetapan harga di backend belum dibina.
 - Halaman tempahan, korporat, rakan niaga, semakan tempahan, hubungi dan polisi masih halaman "sedang disediakan" (`site.upcoming`).

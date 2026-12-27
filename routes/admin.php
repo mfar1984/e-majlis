@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\OverviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SessionController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +57,18 @@ Route::middleware(['auth:staff', 'auth.session', 'staff.active'])->group(functio
 
     Route::get('/logs', [LogController::class, 'index'])->middleware('can.do:logs.view')->name('logs');
     Route::get('/logs/export', [LogController::class, 'export'])->middleware('can.do:logs.view,special.export')->name('logs.export');
+
+    Route::controller(SettingsController::class)->prefix('settings')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:settings.view')->name('settings');
+        Route::put('/{tab}', 'update')->middleware('can.do:settings.edit')->name('settings.update');
+    });
+
+    Route::controller(IntegrationController::class)->prefix('integrations')->group(function () {
+        Route::get('/', 'index')->middleware('can.do:integrations.view')->name('integrations');
+        Route::put('/{service}', 'update')->middleware('can.do:integrations.edit')->name('integrations.update');
+        Route::post('/{service}/test', 'test')->middleware(['can.do:integrations.edit', 'throttle:10,1'])->name('integrations.test');
+        Route::delete('/{service}', 'destroy')->middleware('can.do:integrations.edit');
+    });
 
     Route::get('/{module}', ModuleController::class)->name('module');
 });

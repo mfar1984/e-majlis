@@ -29,7 +29,7 @@ function Detail({ log }: { log: LogRow }) {
         <span className="diff">
             {log.changes.map((change) => (
                 <span key={change.field}>
-                    {label(change.field)}: {value(change, 'old')}
+                    {label(change.field, log.event)}: {value(change, 'old')}
                     {value(change, 'old') && value(change, 'new') && <span className="arrow">→</span>}
                     <b>{value(change, 'new')}</b>
                 </span>

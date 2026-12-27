@@ -16,7 +16,7 @@ class AdminRequest
         $locale = $request->user('staff')?->locale ?? $request->session()->get('admin_locale');
         $locales = config('admin.locales');
 
-        app()->setLocale(isset($locales[$locale]) ? $locale : array_key_first($locales));
+        app()->setLocale(isset($locales[$locale]) ? $locale : config('admin.default_locale'));
 
         $response = $next($request);
 

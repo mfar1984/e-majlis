@@ -13,6 +13,11 @@ return [
 
     'locales' => ['en' => 'English', 'ms' => 'Bahasa Melayu'],
 
+    'default_locale' => 'en',
+
+    // Salinan tetapan daripada pangkalan data, supaya laman hadapan tidak perlu membuat pertanyaan.
+    'settings_file' => env('SETTINGS_FILE', storage_path('app/private/settings.json')),
+
     'timezone' => 'Asia/Kuala_Lumpur',
 
     'invitation_days' => 7,
@@ -39,8 +44,8 @@ return [
             'tickets' => ['icon' => 'tick', 'actions' => $all, 'ready' => false],
         ],
         'system' => [
-            'settings' => ['icon' => 'cog', 'actions' => ['view', 'edit'], 'ready' => false],
-            'integrations' => ['icon' => 'plug', 'actions' => ['view', 'edit'], 'ready' => false],
+            'settings' => ['icon' => 'cog', 'actions' => ['view', 'edit'], 'ready' => true],
+            'integrations' => ['icon' => 'plug', 'actions' => ['view', 'edit'], 'ready' => true],
             'users' => ['icon' => 'user', 'actions' => $all, 'ready' => true],
             'roles' => ['icon' => 'grid', 'actions' => $all, 'ready' => true],
             'logs' => ['icon' => 'log', 'actions' => ['view'], 'ready' => true],

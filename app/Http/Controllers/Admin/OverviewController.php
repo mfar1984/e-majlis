@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Staff;
 use App\Support\CardCatalog;
+use App\Support\Settings;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -89,19 +90,21 @@ class OverviewController extends Controller
     /**
      * Perkara yang mesti siap sebelum sistem dibuka kepada pelanggan.
      *
-     * @return array<int, array{key: string, done: bool, module: string}>
+     * @return array<int, array{key: string, done: bool, link: string}>
      */
     private function setup(bool $hasCards): array
     {
         $company = collect(['company', 'ssm', 'address', 'email', 'whatsapp'])->every(fn (string $key) => filled(config("site.$key")));
 
+        $ok = fn (string $service) => app(Settings::class)->status($service)['state'] === 'connected';
+
         return [
-            ['key' => 'cards', 'done' => $hasCards, 'module' => 'cards'],
-            ['key' => 'company', 'done' => $company, 'module' => 'settings'],
-            ['key' => 'https', 'done' => str_starts_with((string) config('app.url'), 'https://'), 'module' => 'settings'],
-            ['key' => 'email', 'done' => ! in_array(config('mail.default'), ['log', 'array'], true), 'module' => 'integrations'],
-            ['key' => 'chip', 'done' => filled(config('services.chip.secret')), 'module' => 'integrations'],
-            ['key' => 'storage', 'done' => filled(config('filesystems.disks.r2.key')), 'module' => 'integrations'],
+            ['key' => 'cards', 'done' => $hasCards, 'link' => 'cards'],
+            ['key' => 'company', 'done' => $company, 'link' => 'settings?tab=company'],
+            ['key' => 'https', 'done' => str_starts_with((string) config('app.url'), 'https://'), 'link' => 'settings'],
+            ['key' => 'email', 'done' => $ok('smtp'), 'link' => 'integrations?tab=smtp'],
+            ['key' => 'chip', 'done' => $ok('chip'), 'link' => 'integrations'],
+            ['key' => 'storage', 'done' => $ok('r2'), 'link' => 'integrations?tab=r2'],
         ];
     }
 }

@@ -4,6 +4,7 @@ use App\Http\Middleware\AdminPanel;
 use App\Http\Middleware\AdminRequest;
 use App\Http\Middleware\EnsurePermission;
 use App\Http\Middleware\EnsureStaffIsActive;
+use App\Http\Middleware\MarketingGate;
 use App\Http\Middleware\SetLocaleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -30,7 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'staff.active' => EnsureStaffIsActive::class,
             'can.do' => EnsurePermission::class,
         ]);
-        $middleware->group('marketing', [SubstituteBindings::class]);
+        $middleware->group('marketing', [MarketingGate::class, SubstituteBindings::class]);
         $middleware->group('admin', ['web', AdminRequest::class, 'inertia.encrypt', AdminPanel::class]);
 
         // Akaun pelanggan belum wujud, jadi hanya panel admin yang memerlukan log masuk.
@@ -60,7 +61,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             // Laluan yang tidak wujud tidak melalui middleware panel, jadi bahasa lalainya ditetapkan di sini.
             if (! $request->route()) {
-                app()->setLocale(array_key_first(config('admin.locales')));
+                app()->setLocale(config('admin.default_locale'));
             }
 
             Inertia::setRootView('admin');

@@ -152,7 +152,7 @@ class AdminPanelTest extends TestCase
         $this->get('/admin/orders')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Soon'));
         $this->get('/admin/users')->assertOk();
 
-        foreach (['/admin/roles', '/admin/logs', '/admin/logs/export', '/admin/settings', '/admin/roles/create'] as $url) {
+        foreach (['/admin/roles', '/admin/logs', '/admin/logs/export', '/admin/settings', '/admin/integrations', '/admin/roles/create'] as $url) {
             $this->get($url)->assertForbidden();
         }
 

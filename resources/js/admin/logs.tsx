@@ -8,6 +8,7 @@ const EVENT_ICONS: Record<string, IconName> = {
     password_changed: 'lock', password_reset: 'lock', link_created: 'link', invitation_accepted: 'check',
     role_created: 'grid', role_updated: 'grid', role_deleted: 'trash', role_changed: 'grid',
     staff_deleted: 'trash', staff_suspended: 'cross', logs_exported: 'down',
+    settings_updated: 'cog', integration_saved: 'plug', integration_tested: 'plug', integration_removed: 'plug',
 };
 
 export const iconOf = (log: LogRow): IconName => EVENT_ICONS[log.event] ?? 'user';
@@ -18,9 +19,19 @@ export function useLogText() {
     const { t } = useText();
 
     const actor = (log: LogRow) => log.actor ?? t(log.event.startsWith('login') ? 'logs.unknown' : 'logs.system');
-    const sentence = (log: LogRow) => t(`logs.events.${log.event}`, { subject: log.subject ?? '' });
+    // Bagi tetapan dan integrasi, subjek ialah kunci tab. Bagi yang lain, ia nama staf atau kumpulan.
+    const subject = (log: LogRow) => {
+        if (log.event.startsWith('settings_')) return t(`settings.tabs.${log.subject}`);
+        if (log.event.startsWith('integration_')) return t(`integrations.tabs.${log.subject}`);
 
-    const label = (field: string) => {
+        return log.subject ?? '';
+    };
+
+    const sentence = (log: LogRow) => t(`logs.events.${log.event}`, { subject: subject(log) });
+
+    const label = (field: string, event: string) => {
+        if (event.startsWith('settings_')) return t(field === 'hidden_locales' ? 'settings.site_locales' : `settings.${field}`);
+        if (event.startsWith('integration_')) return t(`integrations.${field}`);
         if (!field.startsWith('permissions.')) return t(`logs.fields.${field}`);
 
         const module = field.slice('permissions.'.length);
@@ -31,13 +42,16 @@ export function useLogText() {
     const value = (change: Change, side: 'old' | 'new') => {
         const content = change[side];
 
+        if (change.field === 'hidden_locales') return (content as string[] | null)?.length ? `${t('logs.fields.no')}: ${(content as string[]).join(', ')}` : t('logs.fields.yes');
+        if (typeof content === 'boolean') return t(content ? 'logs.fields.yes' : 'logs.fields.no');
+
         if (Array.isArray(content)) {
             const names = content.map((item) => (change.field === 'permissions.special' ? t(`special.${item}.name`) : t(`actions.${item}`)));
 
             return names.join(', ') || t('logs.empty');
         }
 
-        return content ?? '';
+        return content === null ? '' : String(content);
     };
 
     return { actor, sentence, label, value };

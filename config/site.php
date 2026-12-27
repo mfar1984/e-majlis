@@ -17,6 +17,10 @@ return [
     'tiktok' => env('SITE_TIKTOK'),
     'instagram' => env('SITE_INSTAGRAM'),
 
+    // Ditukar dalam panel admin, Settings.
+    'maintenance' => false,
+    'hidden_locales' => [],
+
     // Kod => [awalan URL, atribut lang, label suis bahasa]
     'locales' => [
         'ms' => ['prefix' => '', 'html' => 'ms', 'label' => 'BM', 'name' => 'Bahasa Melayu', 'og' => 'ms_MY'],

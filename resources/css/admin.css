@@ -132,6 +132,10 @@ h2 { font-size: 15px; font-weight: 600; }
 .fields { display: grid; gap: 14px; }
 .field { display: block; font-weight: 500; }
 .field input, .field select, .text { display: block; width: 100%; height: 38px; margin-top: 5px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; font-weight: 400; }
+.field textarea { display: block; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; font: inherit; font-weight: 400; color: inherit; resize: vertical; }
+.field :is(select, textarea):disabled { background: var(--soft); color: var(--mute); opacity: 1; }
+.columns-2 { grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.columns-2 > .whole { grid-column: 1 / -1; }
 .field small { display: block; margin-top: 5px; font-weight: 400; }
 .field .error, .error { margin-top: 5px; color: var(--bad); font-size: 13px; font-weight: 400; }
 .field input[aria-invalid=true], .field select[aria-invalid=true] { border-color: var(--bad); }
@@ -272,6 +276,26 @@ article + .day { border-top: 1px solid var(--line); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
 .access { display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* Tetapan dan integrasi */
+.duo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.duo > form { display: grid; gap: 16px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c9ce; }
+.dot.connected { background: #4f9a6d; }
+.dot.untested { background: #d9a21f; }
+.dot.failed { background: #c4504c; }
+.warning { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 8px; background: #fbf1d9; color: #6f4803; font-weight: 500; }
+.footer-preview { margin-top: 14px; padding: 20px; border-radius: 8px; background: #3a231b; color: rgb(255 255 255 / .8); line-height: 1.6; }
+.footer-preview b { display: block; margin-bottom: 10px; font-size: 17px; color: #fff; }
+.footer-preview span { display: block; white-space: pre-line; overflow-wrap: anywhere; }
+.footer-preview .empty { color: rgb(255 255 255 / .55); }
+.mail-preview { display: flex; gap: 12px; margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.mail-preview .avatar { width: 38px; height: 38px; font-size: 16px; }
+.mail-preview b, .mail-preview small { display: block; overflow-wrap: anywhere; }
+.reply { margin: 14px 0; padding: 12px 14px; border-radius: 6px; background: var(--soft); overflow-wrap: anywhere; }
+.reply small { display: block; margin-bottom: 2px; }
+.box > .state { margin-bottom: 10px; font-weight: 500; }
+.box > .note { margin: 6px 0 14px; }
+
 /* Panel tepi dan makluman */
 dialog { width: min(440px, 100%); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 22px; border: 0; background: #fff; color: var(--ink); box-shadow: var(--shadow-pop); overflow-y: auto; }
 dialog[open] { animation: slide .18s ease-out; }
@@ -325,7 +349,7 @@ dialog .menu .icon { color: var(--mute); }
 }
 
 @media (max-width: 1120px) {
-    .dash, .split { grid-template-columns: minmax(0, 1fr); }
+    .dash, .split, .duo { grid-template-columns: minmax(0, 1fr); }
     .dash { grid-auto-rows: auto; }
     .preview { position: static; }
     .preview ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
@@ -353,6 +377,7 @@ dialog .menu .icon { color: var(--mute); }
     .tabs { padding: 0 16px; }
     .tabs a, .tabs > span { height: 44px; }
     .content { padding: 14px 16px 24px; gap: 14px; }
+    .columns-2 { grid-template-columns: minmax(0, 1fr); }
     .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
     .kpi { padding: 12px; }
     .kpi > span:first-child { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -360,6 +385,7 @@ dialog .menu .icon { color: var(--mute); }
     .card > header:has(.legend) { flex-wrap: wrap; gap: 4px 12px; }
     .plot .column:nth-child(even):not(:last-child) > span, .plot .column:nth-child(13) > span { visibility: hidden; }
     .field input, .field select, .tools select, .tools .text, .text { height: 44px; font-size: 16px; }
+    .field textarea { font-size: 16px; }
     .secret button { width: 44px; height: 42px; }
     .tools .text, .tools select { flex: 1; width: auto; }
     .list-head { display: none; }

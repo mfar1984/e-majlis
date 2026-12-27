@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\CardCatalog;
+use App\Support\Settings;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -13,6 +14,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(CardCatalog::class, fn () => new CardCatalog(public_path('koleksi-kad')));
+        $this->app->singleton(Settings::class, fn () => new Settings(config('admin.settings_file')));
     }
 
     /**
@@ -20,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Cache config mesti kekal dengan nilai .env sahaja. Jika tidak, kunci rahsia tertulis di dalamnya
+        // dan tetapan lama tetap hidup selepas ia ditukar dalam panel.
+        if (! $this->app->runningConsoleCommand('config:cache', 'optimize')) {
+            $this->app->make(Settings::class)->apply();
+        }
     }
 }

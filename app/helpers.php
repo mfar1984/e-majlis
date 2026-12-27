@@ -1,5 +1,15 @@
 <?php
 
+if (! function_exists('site_locales')) {
+    /**
+     * Bahasa laman hadapan yang dihidupkan dalam panel admin. BM sentiasa ada.
+     */
+    function site_locales(): array
+    {
+        return array_diff_key(config('site.locales'), array_flip(array_diff(config('site.hidden_locales'), ['ms'])));
+    }
+}
+
 if (! function_exists('lroute')) {
     /**
      * URL laluan pemasaran dalam bahasa semasa, atau dalam bahasa yang diberi.

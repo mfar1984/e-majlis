@@ -120,6 +120,30 @@ export function Select({ label, error, value, onChange, children, disabled }: {
     );
 }
 
+export function TextArea({ label, error, value, onChange, disabled }: { label: string; error?: string; value: string; onChange: (value: string) => void; disabled?: boolean }) {
+    const id = useId();
+
+    return (
+        <div className="field">
+            <label htmlFor={id}>{label}</label>
+            <textarea id={id} rows={3} value={value} disabled={disabled} aria-invalid={Boolean(error)} onChange={(event) => onChange(event.target.value)} />
+            {error && <p className="error">{error}</p>}
+        </div>
+    );
+}
+
+export function Switch({ label, about, checked, disabled, onChange }: { label: string; about?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+    return (
+        <label className="switch">
+            <span>
+                <b>{label}</b>
+                {about && <small>{about}</small>}
+            </span>
+            <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+        </label>
+    );
+}
+
 /** Panel tepi di komputer, helaian bawah di telefon. Esc dan klik di luar menutupnya. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
     const { t } = useText();
@@ -158,11 +182,12 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     );
 }
 
-export function Tabs({ items, current }: { items: { key: string; label: string; href: string; count?: number }[]; current: string }) {
+export function Tabs({ items, current }: { items: { key: string; label: string; href: string; count?: number; mark?: ReactNode }[]; current: string }) {
     return (
         <nav className="tabs">
             {items.map((item) => (
                 <Link key={item.key} href={item.href} preserveScroll aria-current={item.key === current ? 'page' : undefined}>
+                    {item.mark}
                     {item.label}
                     {item.count !== undefined && <i>{item.count}</i>}
                 </Link>

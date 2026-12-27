@@ -9,7 +9,7 @@ import { Avatar, Card, Chip, Icon, State } from '../ui';
 import type { Tone } from '../ui';
 
 type Day = { date: string; ok: number; bad: number };
-type Step = { key: string; done: boolean; module: string };
+type Step = { key: string; done: boolean; link: string };
 
 type Props = {
     cards: { total: number; min: number | null; max: number | null; themes: number[]; themeNames: string[] };
@@ -154,7 +154,7 @@ export default function Overview({ cards, staff, signins, activity, security, se
                         <Card title={t('overview.checklist')} icon="tick">
                             <div className="lines">
                                 {setup.map((step) => (
-                                    <Link key={step.key} href={`/admin/${step.module}`}>
+                                    <Link key={step.key} href={`/admin/${step.link}`}>
                                         <span className="words">
                                             <b>{t(`overview.steps.${step.key}.name`)}</b>
                                             {!step.done && <small>{t(`overview.steps.${step.key}.todo`)}</small>}
