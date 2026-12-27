@@ -500,6 +500,35 @@
 [data-bukaan='sampul'] .kad-screen[data-open='true'] .kad-door { transform: rotateX(112deg); }
 [data-bukaan='sampul'] .kad-screen[data-open='true'] .kad-door-right { transform: rotateX(-112deg); }
 
+/* ---- Muka depan yang bergerak: kesan dikongsi, tetapan datang daripada gerak/gerak.json setiap kad ---- */
+.gerak { position: absolute !important; inset: 0; overflow: hidden; container-type: size; }
+.gerak-pentas { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh * 400 / 740); aspect-ratio: 400 / 740; translate: -50% -50%; }
+.gerak-pentas img { display: block; width: 100%; max-width: none; }
+.gerak-latar { position: absolute; inset: 0; }
+.gerak-kumpulan { position: absolute; inset: 0; transform-origin: var(--px) var(--py); }
+.gerak-lapisan { position: absolute; transform: translate(calc(-1 * var(--px)), calc(-1 * var(--py))) rotate(var(--putar)); transform-origin: var(--px) var(--py); }
+.gerak-lapisan > i { display: grid; transform-origin: var(--px) var(--py); }
+.gerak-lapisan img { grid-area: 1 / 1; transform-origin: var(--px) var(--py); transform: scale(0) rotate(-70deg); transition: transform 0s .7s; }
+[data-open='true'] .gerak-lapisan img { transform: none; transition: transform calc(1.5s + var(--r) * .25s) cubic-bezier(.22, 1.25, .36, 1) calc(var(--mula) + .55s + var(--r) * .22s); }
+.gerak.hidup .gerak-kumpulan { animation: angin 7s ease-in-out infinite alternate; }
+.gerak.hidup .gerak-kumpulan:nth-of-type(odd) { animation-duration: 8.5s; animation-direction: alternate-reverse; }
+.gerak.hidup .gerak-lapisan > i { animation: buai calc(3.4s + mod(var(--n) * 7, 5) * .45s) ease-in-out calc(var(--n) * -.63s) infinite alternate; }
+@keyframes angin { 0% { transform: rotate(calc(-1 * var(--buai))); } 55% { transform: rotate(calc(.35 * var(--buai))); } 100% { transform: rotate(var(--buai)); } }
+@keyframes buai { from { transform: translate(-1.2%, .8%) rotate(calc(-1 * var(--buai))); } to { transform: translate(1.2%, -.8%) rotate(var(--buai)); } }
+.gerak-jatuh { position: absolute; top: 0; width: var(--saiz); opacity: 0; }
+.gerak.hidup .gerak-jatuh { animation: gugur var(--masa) linear calc(2.6s + var(--n) * 1.15s) infinite; }
+.gerak.hidup .gerak-jatuh img { animation: melayang calc(var(--masa) / 3.5) ease-in-out calc(var(--n) * -.8s) infinite alternate; }
+@keyframes gugur { from { transform: translateY(-8cqh); opacity: 0; } 8% { opacity: .95; } 88% { opacity: .9; } to { transform: translateY(106cqh); opacity: 0; } }
+@keyframes melayang { from { transform: translateX(-5cqw) rotate(-50deg) rotateY(15deg); } to { transform: translateX(7cqw) rotate(110deg) rotateY(68deg); } }
+.kad-lukisan h3:has(> span) { display: grid; }
+[data-tulis] h3 > span { margin: -.35em; padding: .35em; -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 250% 100% no-repeat; mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 250% 100% no-repeat; transition: mask-position 0s .7s, -webkit-mask-position 0s .7s; }
+[data-open='true'] [data-tulis] h3 > span { -webkit-mask-position: 0 0; mask-position: 0 0; transition: mask-position 1.3s ease-in-out calc(1.3s + var(--n) * .75s), -webkit-mask-position 1.3s ease-in-out calc(1.3s + var(--n) * .75s); }
+[data-tulis] :is(small, p) { opacity: 0; translate: 0 calc(.6 * var(--u)); transition: opacity 0s .7s, translate 0s .7s; }
+[data-open='true'] [data-tulis] :is(small, p) { opacity: 1; translate: 0 0; transition: opacity .9s 1.1s, translate .9s 1.1s; }
+[data-tulis] ~ .kad-cue { opacity: 0; transition: opacity 0s .7s; }
+[data-open='true'] [data-tulis] ~ .kad-cue { opacity: 1; transition: opacity .9s 4s; }
+[data-open='true'] [data-tulis] p { transition-delay: 3.4s; }
+
 /* ---- Kedai kad: katalog, halaman kad dan ringkasan tempahan ---- */
 .kad-all { min-height: 3rem; margin-top: 1.5rem; background: var(--k-text); color: var(--k-wall); box-shadow: var(--shadow-2); transition: background-color .9s, color .9s, translate .25s; }
 .shop-top { position: relative; isolation: isolate; overflow: hidden; margin-top: calc(-1 * var(--nav)); padding-top: var(--nav); background: linear-gradient(180deg, #f3d9cc, #f8e9df 70%, var(--color-cream)); }

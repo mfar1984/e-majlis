@@ -1,0 +1,135 @@
+{
+    "latar": "latar.webp",
+    "tulisan": "tulis",
+    "bahan": {
+        "mawar-1": {
+            "fail": [
+                "mawar-1-luar.webp",
+                "mawar-1-tengah.webp",
+                "mawar-1-dalam.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "mawar-2": {
+            "fail": [
+                "mawar-2-luar.webp",
+                "mawar-2-tengah.webp",
+                "mawar-2-dalam.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "mawar-3": {
+            "fail": [
+                "mawar-3-luar.webp",
+                "mawar-3-tengah.webp",
+                "mawar-3-dalam.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "mawar-1-kecil": {
+            "fail": [
+                "mawar-1-kecil.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "mawar-2-kecil": {
+            "fail": [
+                "mawar-2-kecil.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "mawar-3-kecil": {
+            "fail": [
+                "mawar-3-kecil.webp"
+            ],
+            "paksi": [50, 50]
+        },
+        "daun-1": {
+            "fail": [
+                "daun-1.webp"
+            ],
+            "paksi": [50, 96.2]
+        },
+        "daun-2": {
+            "fail": [
+                "daun-2.webp"
+            ],
+            "paksi": [50, 96.2]
+        },
+        "daun-3": {
+            "fail": [
+                "daun-3.webp"
+            ],
+            "paksi": [50, 96.2]
+        },
+        "ranting": {
+            "fail": [
+                "ranting.webp"
+            ],
+            "paksi": [50, 95.5]
+        }
+    },
+    "kumpulan": [
+        {
+            "paksi": [90.5, 6.49],
+            "buai": 2.8,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 90.5, "y": 6.49, "lebar": 32.1, "putar": 116.64, "mula": 0.56, "buai": 3.27 },
+                { "bahan": "daun-2", "x": 90.5, "y": 6.49, "lebar": 26.28, "putar": 146.67, "mula": 0.47, "buai": 3.59 },
+                { "bahan": "daun-3", "x": 90.5, "y": 6.49, "lebar": 29.92, "putar": 176.93, "mula": 0.38, "buai": 3.01 },
+                { "bahan": "daun-1", "x": 90.5, "y": 6.49, "lebar": 23.66, "putar": 192.78, "mula": 0.29, "buai": 2.74 },
+                { "bahan": "daun-2", "x": 90.5, "y": 6.49, "lebar": 24.48, "putar": 223.37, "mula": 0.2, "buai": 3.59 },
+                { "bahan": "daun-3", "x": 90.5, "y": 6.49, "lebar": 26.48, "putar": 242.72, "mula": 0.29, "buai": 2.08 },
+                { "bahan": "daun-1", "x": 90.5, "y": 6.49, "lebar": 32.7, "putar": 279.96, "mula": 0.38, "buai": 3.75 },
+                { "bahan": "daun-2", "x": 90.5, "y": 6.49, "lebar": 24.04, "putar": 298.85, "mula": 0.47, "buai": 2.66 },
+                { "bahan": "daun-3", "x": 90.5, "y": 6.49, "lebar": 25.05, "putar": 321.96, "mula": 0.56, "buai": 3.9 },
+                { "bahan": "ranting", "x": 90.5, "y": 6.49, "lebar": 40.43, "putar": 147, "mula": 0.55, "buai": 3.24 },
+                { "bahan": "ranting", "x": 90.5, "y": 6.49, "lebar": 40.43, "putar": 197, "mula": 0.65, "buai": 2.81 },
+                { "bahan": "ranting", "x": 90.5, "y": 6.49, "lebar": 40.43, "putar": 247, "mula": 0.75, "buai": 4.14 },
+                { "bahan": "ranting", "x": 90.5, "y": 6.49, "lebar": 40.43, "putar": 297, "mula": 0.85, "buai": 2.75 },
+                { "bahan": "mawar-2-kecil", "x": 55.76, "y": 9.8, "lebar": 12.01, "putar": 83.51, "mula": 1.6, "buai": 5.36 },
+                { "bahan": "mawar-1-kecil", "x": 81.12, "y": 24.16, "lebar": 11.09, "putar": 49.68, "mula": 1.5, "buai": 5.03 },
+                { "bahan": "mawar-3-kecil", "x": 77.9, "y": -5.31, "lebar": 18.48, "putar": 43.62, "mula": 1.3, "buai": 4.56 },
+                { "bahan": "mawar-2-kecil", "x": 113.52, "y": 12.03, "lebar": 18.48, "putar": 3.34, "mula": 1.2, "buai": 6.6 },
+                { "bahan": "mawar-1", "x": 72.48, "y": 14.66, "lebar": 21.25, "putar": 21.14, "mula": 1.05, "buai": 6.34 },
+                { "bahan": "mawar-3", "x": 71.14, "y": 3.88, "lebar": 25.87, "putar": 18.77, "mula": 0.9, "buai": 6.91 },
+                { "bahan": "mawar-2", "x": 97.32, "y": 16.62, "lebar": 25.87, "putar": 80.46, "mula": 0.75, "buai": 6.26 },
+                { "bahan": "mawar-1", "x": 90.5, "y": 6.49, "lebar": 36.04, "putar": 68.65, "mula": 0.5, "buai": 5.74 }
+            ]
+        },
+        {
+            "paksi": [8.5, 95.41],
+            "buai": 2.8,
+            "lapisan": [
+                { "bahan": "daun-1", "x": 8.5, "y": 95.41, "lebar": 28.72, "putar": -54.32, "mula": 0.86, "buai": 2.95 },
+                { "bahan": "daun-2", "x": 8.5, "y": 95.41, "lebar": 29.82, "putar": -27.77, "mula": 0.77, "buai": 3.85 },
+                { "bahan": "daun-3", "x": 8.5, "y": 95.41, "lebar": 32.75, "putar": -1.8, "mula": 0.68, "buai": 2.73 },
+                { "bahan": "daun-1", "x": 8.5, "y": 95.41, "lebar": 32.42, "putar": 16.22, "mula": 0.59, "buai": 3.99 },
+                { "bahan": "daun-2", "x": 8.5, "y": 95.41, "lebar": 27.38, "putar": 40.19, "mula": 0.5, "buai": 2.19 },
+                { "bahan": "daun-3", "x": 8.5, "y": 95.41, "lebar": 40.94, "putar": 70.49, "mula": 0.59, "buai": 2.99 },
+                { "bahan": "daun-1", "x": 8.5, "y": 95.41, "lebar": 34.73, "putar": 91.86, "mula": 0.68, "buai": 3.5 },
+                { "bahan": "daun-2", "x": 8.5, "y": 95.41, "lebar": 35.55, "putar": 112.55, "mula": 0.77, "buai": 3.11 },
+                { "bahan": "daun-3", "x": 8.5, "y": 95.41, "lebar": 29.54, "putar": 143.96, "mula": 0.86, "buai": 2.34 },
+                { "bahan": "ranting", "x": 8.5, "y": 95.41, "lebar": 46.2, "putar": -33, "mula": 0.85, "buai": 3.2 },
+                { "bahan": "ranting", "x": 8.5, "y": 95.41, "lebar": 46.2, "putar": 17, "mula": 0.95, "buai": 4.35 },
+                { "bahan": "ranting", "x": 8.5, "y": 95.41, "lebar": 46.2, "putar": 67, "mula": 1.05, "buai": 3.19 },
+                { "bahan": "ranting", "x": 8.5, "y": 95.41, "lebar": 46.2, "putar": 117, "mula": 1.15, "buai": 3.69 },
+                { "bahan": "mawar-2-kecil", "x": 48.21, "y": 91.62, "lebar": 13.73, "putar": 27.6, "mula": 1.9, "buai": 4.31 },
+                { "bahan": "mawar-1-kecil", "x": 19.22, "y": 75.2, "lebar": 12.67, "putar": 5.91, "mula": 1.8, "buai": 6.44 },
+                { "bahan": "mawar-3-kecil", "x": 22.9, "y": 108.89, "lebar": 21.12, "putar": 69.93, "mula": 1.6, "buai": 5.12 },
+                { "bahan": "mawar-2-kecil", "x": -17.81, "y": 89.07, "lebar": 21.12, "putar": 61.5, "mula": 1.5, "buai": 6.03 },
+                { "bahan": "mawar-1", "x": 29.09, "y": 86.07, "lebar": 24.29, "putar": 80.88, "mula": 1.35, "buai": 6.87 },
+                { "bahan": "mawar-3", "x": 30.62, "y": 98.39, "lebar": 29.57, "putar": 36.63, "mula": 1.2, "buai": 6.97 },
+                { "bahan": "mawar-2", "x": 0.7, "y": 83.82, "lebar": 29.57, "putar": 86.53, "mula": 1.05, "buai": 5.77 },
+                { "bahan": "mawar-1", "x": 8.5, "y": 95.41, "lebar": 41.18, "putar": 79.49, "mula": 0.8, "buai": 5.47 }
+            ]
+        }
+    ],
+    "jatuh": {
+        "fail": [
+            "kelopak-1.webp",
+            "kelopak-2.webp"
+        ],
+        "bilangan": 14
+    }
+}

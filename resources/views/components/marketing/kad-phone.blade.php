@@ -14,7 +14,7 @@
     <div class="handset">
         <div class="kad-screen" x-bind:data-open="open ? 'true' : 'false'" data-open="true">
             <div class="kad-paper" x-ref="paper" tabindex="0" role="region" aria-label="{{ __('kad.sample') }}" x-bind:inert="! open">
-                <x-marketing.kad-cover :samples="$samples" :card="$card" live />
+                <x-marketing.kad-cover :samples="$samples" :card="$card" live moving />
                 <section>
                     <p x-text="card.host">{{ $first['host'] }}</p>
                     <b class="kad-name" x-text="card.by">{{ $first['by'] }}</b>

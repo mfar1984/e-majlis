@@ -42,7 +42,7 @@ class CardCatalog
 
                     return [$card['slug'] => $card];
                 } catch (Throwable $error) {
-                    report(new RuntimeException('Kad digital "'.basename(dirname($file)).'" dilangkau: '.$error->getMessage(), previous: $error));
+                    report($this->problem(basename(dirname($file)), 'dilangkau', $error));
 
                     return [];
                 }
@@ -174,6 +174,7 @@ class CardCatalog
             'opening' => $data['bukaan'],
             'art' => is_file("$folder/depan.webp") ? $this->asset("$folder/depan.webp") : null,
             'thumb' => is_file("$folder/kecil.webp") ? $this->asset("$folder/kecil.webp") : null,
+            'motion' => $this->motion("$folder/gerak", $slug),
             'sample' => $data['contoh'] ?? [],
             'space' => [$data['ruang_tulisan']['atas'] ?? 30, $data['ruang_tulisan']['bawah'] ?? 30],
             'cut' => $data['bentuk_gambar'] ?? '.5rem',
@@ -181,6 +182,66 @@ class CardCatalog
             'motif' => is_file($motif) ? 'url("data:image/svg+xml;base64,'.base64_encode(file_get_contents($motif)).'")' : 'none',
             'css' => is_file($style) ? trim(file_get_contents($style)) : '',
         ];
+    }
+
+    /**
+     * Lapisan yang bergerak pada muka depan, daripada gerak/gerak.json. Folder menyatakan gambar, kedudukan
+     * dan masa sahaja; kesan gerakan itu sendiri dikongsi semua kad dalam app.css.
+     */
+    private function motion(string $folder, string $slug): ?array
+    {
+        if (! is_file("$folder/gerak.json")) {
+            return null;
+        }
+
+        try {
+            return $this->readMotion($folder);
+        } catch (Throwable $error) {
+            report($this->problem($slug, 'dipaparkan tanpa gerakan', $error));
+
+            return null;
+        }
+    }
+
+    private function readMotion(string $folder): array
+    {
+        $data = json_decode(file_get_contents("$folder/gerak.json"), true, flags: JSON_THROW_ON_ERROR);
+        $image = ['regex:/^[a-z0-9-]+\.(webp|png)$/'];
+
+        Validator::make($data, [
+            'latar' => ['required', ...$image],
+            'tulisan' => 'nullable|in:tulis',
+            'bahan' => 'required|array',
+            'bahan.*.fail' => 'required|array|min:1',
+            'bahan.*.fail.*' => $image,
+            'bahan.*.paksi' => 'required|array|size:2',
+            'bahan.*.paksi.*' => 'numeric',
+            'kumpulan' => 'required|array',
+            'kumpulan.*.paksi' => 'required|array|size:2',
+            'kumpulan.*.paksi.*' => 'numeric',
+            'kumpulan.*.buai' => 'required|numeric',
+            'kumpulan.*.lapisan' => 'required|array',
+            'kumpulan.*.lapisan.*.bahan' => 'required|in:'.implode(',', array_keys($data['bahan'] ?? [])),
+            ...collect(['x', 'y', 'lebar', 'putar', 'mula', 'buai'])->mapWithKeys(fn ($field) => ["kumpulan.*.lapisan.*.$field" => 'required|numeric']),
+            'jatuh.fail' => 'required_with:jatuh|array|min:1',
+            'jatuh.fail.*' => $image,
+            'jatuh.bilangan' => 'required_with:jatuh|integer|between:1,40',
+        ])->validate();
+
+        $link = fn (string $file) => $this->asset("$folder/$file");
+        $data['latar'] = $link($data['latar']);
+        $data['bahan'] = array_map(fn (array $part) => [...$part, 'fail' => array_map($link, $part['fail'])], $data['bahan']);
+
+        if (isset($data['jatuh'])) {
+            $data['jatuh']['fail'] = array_map($link, $data['jatuh']['fail']);
+        }
+
+        return $data;
+    }
+
+    private function problem(string $slug, string $outcome, Throwable $error): RuntimeException
+    {
+        return new RuntimeException("Kad digital \"$slug\" $outcome: {$error->getMessage()}", previous: $error);
     }
 
     public function name(array $card): string

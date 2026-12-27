@@ -1,13 +1,23 @@
-@props(['samples', 'card' => null, 'live' => false])
+@props(['samples', 'card' => null, 'live' => false, 'moving' => false])
 {{-- Muka depan kad. Kad dengan depan.webp memakai lukisan itu; yang lain memakai gambar tuan rumah dalam bingkai. --}}
 @php($first = $samples->first())
 @php($art = $card['art'] ?? null)
+@php($motion = $moving ? ($card['motion'] ?? null) : null)
 <header @class(['kad-cover', 'kad-lukisan' => $art]) data-huruf="{{ $card['font'] ?? 'klasik' }}">
     @if ($art)
+        @if ($motion)
+            <x-marketing.kad-gerak :motion="$motion" />
+        @else
         <img src="{{ $live ? $art : ($card['thumb'] ?? $art) }}" alt="" width="400" height="740" @unless ($live) loading="lazy" @endunless>
-        <div class="kad-words">
+        @endif
+        <div class="kad-words" @if ($motion['tulisan'] ?? null) data-tulis @endif>
             <small @if ($live) x-text="card.kind" @endif>{{ $first['kind'] }}</small>
-            <h3 @if ($live) x-text="card.stacked" @endif>{{ $first['stacked'] }}</h3>
+            @if ($motion)
+                @php($lines = explode("\n", $first['stacked']))
+                <h3>@for ($i = 0; $i < 3; $i++)<span style="--n:{{ $i }}" x-text="card.stacked.split('\n')[{{ $i }}] ?? ''">{{ $lines[$i] ?? '' }}</span>@endfor</h3>
+            @else
+                <h3 @if ($live) x-text="card.stacked" @endif>{{ $first['stacked'] }}</h3>
+            @endif
             <p @if ($live) x-text="card.date" @endif>{{ $first['date'] }}</p>
         </div>
     @else

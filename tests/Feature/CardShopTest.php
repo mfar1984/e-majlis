@@ -67,6 +67,34 @@ class CardShopTest extends TestCase
         $this->get('/kad-digital/tiada/tempah')->assertNotFound();
     }
 
+    public function test_animated_card_shows_its_layers_and_falls_back_to_the_still_artwork(): void
+    {
+        $this->get('/kad-digital/mawar-senja')->assertOk()->assertSee('gerak-lapisan', false)->assertSee('koleksi-kad/mawar-senja/gerak/latar.webp', false);
+
+        foreach (File::glob(public_path('koleksi-kad/*/gerak/gerak.json')) as $file) {
+            $motion = File::json($file);
+            $images = [$motion['latar'], ...($motion['jatuh']['fail'] ?? []), ...collect($motion['bahan'])->pluck('fail')->flatten()];
+
+            foreach ($images as $image) {
+                $this->assertFileExists(dirname($file)."/$image");
+            }
+
+            $this->assertNotNull(app(CardCatalog::class)->find(basename(dirname($file, 2)))['motion']);
+        }
+
+        Exceptions::fake();
+        $path = sys_get_temp_dir().'/koleksi-kad-'.uniqid();
+        File::copyDirectory(public_path('koleksi-kad/mawar-senja'), "$path/mawar-senja");
+        File::copy(public_path('koleksi-kad/tema.json'), "$path/tema.json");
+        File::put("$path/mawar-senja/gerak/gerak.json", '{}');
+        $this->app->instance(CardCatalog::class, new CardCatalog($path));
+
+        $this->assertNull(app(CardCatalog::class)->find('mawar-senja')['motion']);
+        Exceptions::assertReported(RuntimeException::class);
+
+        File::deleteDirectory($path);
+    }
+
     public function test_adding_a_folder_adds_a_card_and_a_broken_folder_is_skipped(): void
     {
         Exceptions::fake();

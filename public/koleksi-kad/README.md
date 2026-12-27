@@ -14,6 +14,7 @@ Setiap folder ialah satu kad. Tambah folder, dan kad itu terus muncul di katalog
 | `depan.webp` | Tidak | Lukisan muka depan, 800 x 1480. Tanpanya, kad memakai gambar tuan rumah dalam bingkai |
 | `kecil.webp` | Tidak | Lukisan yang sama pada 480 x 888, untuk katalog |
 | `corak.svg` | Tidak | Corak berulang pada latar dan pintu kad. Hanya bentuknya digunakan, warnanya daripada `hiasan` |
+| `gerak/` | Tidak | Muka depan yang bergerak: `gerak.json` dan gambar lapisannya |
 | `gaya.css` | Tidak | Gaya khas untuk kad ini sahaja, bermula dengan `[data-design='nama-folder']` |
 
 ## kad.json
@@ -31,5 +32,20 @@ Setiap folder ialah satu kad. Tambah folder, dan kad itu terus muncul di katalog
 | `bentuk_gambar` | Bentuk bingkai gambar bagi kad tanpa `depan.webp` |
 | `warna` | Sembilan warna hex, dan `muka` (pilihan) untuk tulisan di atas lukisan |
 | `contoh` | Pilihan: nama contoh untuk majlis kahwin |
+
+## gerak/gerak.json
+
+Kesan gerakan dikongsi semua kad. Folder kad hanya menetapkan gambar, kedudukan dan masa, jadi tiada kod di dalamnya. Contoh lengkap: `mawar-senja/gerak/`.
+
+| Medan | Isi |
+| :--- | :--- |
+| `latar` | Latar penuh tanpa hiasan, 800 x 1480 |
+| `tulisan` | `tulis` supaya nama muncul seperti sedang ditulis |
+| `bahan` | Gambar lutsinar yang diguna semula. `fail` boleh ada beberapa lapisan yang mekar satu demi satu dari luar ke dalam. `paksi` ialah titik tumbuh, dalam peratus gambar |
+| `kumpulan` | Bahan yang ditiup angin bersama pada satu `paksi`, dalam peratus kad |
+| `lapisan` | `x`, `y` dan `lebar` dalam peratus kad, `putar` dalam darjah, `mula` ialah saat selepas kad dibuka, `buai` ialah darjah goyangan |
+| `jatuh` | Kelopak yang gugur: `fail` dan `bilangan` (1 hingga 40) |
+
+Kekalkan `depan.webp`, kerana katalog dan ringkasan tempahan memakai lukisan itu. Jika `gerak.json` silap, kad masih dipaparkan tanpa gerakan dan sebabnya direkodkan.
 
 Folder yang silap diisi dilangkau dan sebabnya direkodkan dalam `storage/logs`. `php artisan test` menyemak semua folder.
