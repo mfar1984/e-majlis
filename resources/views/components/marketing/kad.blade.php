@@ -16,7 +16,7 @@
         'camera' => 'M3 6.5h3L7.5 4h5L14 6.5h3V16H3zM10 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
     ];
 @endphp
-<section id="kad" class="kad" x-data="kad(@js($cards->values()))" data-design="{{ $first['design'] }}" x-bind:data-design="design">
+<section id="kad" class="kad" x-data="kad(@js($cards->values()))" data-design="{{ $first['design'] }}" x-bind:data-design="design" x-on:pilih-majlis.window="show($event.detail)">
     <div class="kad-motif" aria-hidden="true"></div>
     <div class="petals" data-shape="petal" data-hidup aria-hidden="true">@for ($i = 0; $i < 12; $i++)<i style="--n:{{ $i }};left:{{ ($i * 37 + 5) % 100 }}%"></i>@endfor</div>
     <div class="wrap kad-grid">

@@ -33,7 +33,11 @@
 </head>
 <body class="bg-cream font-sans text-ink antialiased">
     <a href="#kandungan" class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">{{ __('nav.skip') }}</a>
-    <x-marketing.navbar :page="$page" />
+    @if (config('site.menu') === 'dropdown')
+        <x-marketing.navbar-dropdown :page="$page" />
+    @else
+        <x-marketing.navbar :page="$page" />
+    @endif
     <main id="kandungan">{{ $slot }}</main>
     <x-marketing.footer />
 </body>

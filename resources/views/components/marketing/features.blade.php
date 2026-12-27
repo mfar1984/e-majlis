@@ -44,7 +44,7 @@
                 </div>
             </article>
 
-            <article data-rise class="tile lift bg-white md:col-span-6 lg:col-span-6" x-data="copy('000012345678')">
+            <article id="salam-kaut" data-rise class="tile lift bg-white md:col-span-6 lg:col-span-6" x-data="copy('000012345678')">
                 <x-marketing.tile-text name="kaut" class="text-muted" />
                 <div class="mt-auto flex flex-wrap items-end gap-5 p-7">
                     <div class="w-28 shrink-0 rounded-xl bg-white p-3 shadow-2"><x-marketing.qr :qr="$qr" /></div>
@@ -52,7 +52,7 @@
                 </div>
             </article>
 
-            <article data-rise class="tile lift bg-sand md:col-span-6 lg:col-span-12 lg:min-h-[380px] lg:!flex-row lg:items-stretch" x-data="{ mode: 'live' }">
+            <article id="album" data-rise class="tile lift bg-sand md:col-span-6 lg:col-span-12 lg:min-h-[380px] lg:!flex-row lg:items-stretch" x-data="{ mode: 'live' }">
                 <div class="flex flex-col lg:w-5/12">
                     <x-marketing.tile-text name="privacy" class="text-muted" />
                     <div class="mt-auto flex flex-wrap gap-2 p-7">

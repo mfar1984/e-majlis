@@ -139,6 +139,39 @@
     .nav .btn.nav-create { display: inline-flex; }
 }
 
+/* Dropdown. Panel terapung di bawah menu, dan menjadi akordion di telefon. */
+.nav-links button { position: relative; display: flex; align-items: center; gap: .4rem; padding: .5rem 0; font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.nav-arrow { transition: rotate .25s; }
+[aria-expanded='true'] > .nav-arrow { rotate: 180deg; }
+.nav-panel { position: absolute; top: calc(100% + .5rem); z-index: 50; border-radius: 1.5rem; background: #fff; box-shadow: var(--shadow-3); }
+.nav-drop.relative .nav-panel { top: calc(100% + .95rem); left: -1.75rem; }
+.nav-panel::before { content: ''; position: absolute; inset: -1.25rem 0 auto; height: 1.25rem; } /* Laluan tetikus dari butang ke panel */
+.nav-panel a::after { display: none; }
+.nav-mega { left: 50%; width: min(52rem, 92vw); overflow: visible; translate: -50%; }
+.nav-stages { display: grid; gap: 1.5rem; }
+.nav-mega .nav-stages { grid-template-columns: repeat(3, 1fr); padding: 1.25rem 1.25rem 1rem; }
+.nav-stages img { width: 100%; height: 6.5rem; margin-bottom: 1rem; border-radius: 1rem; object-fit: cover; }
+.nav-stages h2 { padding: 0 .5rem .4rem; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; }
+.nav .nav-stages a { display: flex; min-height: 2.75rem; align-items: center; gap: .75rem; border-radius: .75rem; padding: .3rem .5rem; font-size: 1rem; font-weight: 500; transition: background-color .2s; }
+.nav-stages i { display: grid; width: 2.1rem; height: 2.1rem; flex: none; place-items: center; border-radius: 50%; background: var(--color-blush); color: var(--color-terra-deep); }
+.nav-mega > p { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; border-radius: 0 0 1.5rem 1.5rem; background: var(--color-sand); padding: .5rem 1.75rem; font-size: .9375rem; }
+.nav-mega > p a { display: inline-flex; min-height: 2.5rem; align-items: center; gap: .4rem; color: var(--color-terra-deep); }
+.nav-mega > p a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.nav-events { display: grid; gap: .15rem; }
+.nav-panel.nav-events { width: 21.5rem; padding: .75rem; }
+.nav .nav-events a { display: flex; align-items: center; gap: 1rem; border-radius: 1rem; padding: .5rem; white-space: normal; transition: background-color .2s; }
+.nav-events img { width: 3.1rem; height: 3.75rem; flex: none; border-radius: 99px 99px .5rem .5rem; object-fit: cover; }
+.nav-events b { display: block; font-size: 1rem; font-weight: 600; }
+.nav-events small { display: block; font-size: .875rem; font-weight: 400; line-height: 1.4; color: var(--color-muted); }
+.nav .nav-stages a:is(:hover, :focus-visible) { background: var(--color-sand); }
+.nav .nav-events a:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--tint) 55%, #fff); }
+.nav-phone { max-height: calc(100svh - var(--nav)); overflow-y: auto; overscroll-behavior: contain; }
+.nav-phone > nav { display: grid; padding-bottom: 1.5rem; }
+.nav-phone nav > :is(a:not(.btn), button) { display: flex; min-height: 3.5rem; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(28 25 23 / .1); font-size: 1.125rem; font-weight: 600; }
+.nav-phone nav > a.nav-login { border: 0; font-weight: 500; }
+.nav-phone .nav-arrow { scale: 1.4; margin-right: .5rem; }
+.nav-phone :is(.nav-stages, .nav-events) { padding-block: 1rem; }
+
 /* ---- Hero ---- */
 .mood { background: color-mix(in oklab, var(--soft) 52%, var(--color-cream)); transition: background-color .9s; }
 .hero { position: relative; overflow: hidden; margin-top: calc(-1 * var(--nav)); padding-top: var(--nav); }
@@ -416,6 +449,7 @@ button[data-design='pelamin'] .kad-mini i { background: repeating-linear-gradien
 .wall-crowd { z-index: 1; display: flex; justify-content: center; gap: .3rem; height: 3.75rem; margin-top: -.75rem; }
 .wall-crowd i { position: relative; width: 13%; flex-shrink: 0; margin-top: calc(1.4rem + mod(var(--n) * 3, 4) * .3rem); border-radius: 45% 45% 0 0; background: #1d100b; }
 .wall-crowd i::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - .5rem); width: 1.9rem; height: 2.1rem; border-radius: 50%; background: inherit; translate: -50%; }
+.tile[id] { scroll-margin-top: 1.5rem; }
 .privacy { position: relative; display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
 .privacy img { width: 100%; height: 100%; min-height: 130px; aspect-ratio: 3 / 2; border-radius: 10px; box-shadow: var(--shadow-1); object-fit: cover; transition: opacity .5s var(--d), transform .6s var(--d); }
 .privacy[data-mode='reveal'] img { opacity: .16; transform: scale(.94); }
