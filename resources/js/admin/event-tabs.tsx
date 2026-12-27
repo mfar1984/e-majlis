@@ -1,0 +1,471 @@
+import { Link, router, useForm, usePage } from '@inertiajs/react';
+import { useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { FloorEditor, FloorSketch } from './floor';
+import type { FloorDefaults, FloorItem, Table } from './floor';
+import type { IconName } from './icons';
+import { useMe, useText } from './lib';
+import { EventFields } from './people';
+import type { EventType, NewEvent } from './people';
+import { OrderList, phoneText, Tagged, useWhen } from './sales';
+import type { Contact, EventBrief, OrderRow } from './sales';
+import { Card, Chip, Field, Icon, Pager, Select, Sheet, State, Switch, TextArea } from './ui';
+import type { Paged, Tone } from './ui';
+
+export type EventHead = EventBrief & { card: string | null };
+
+type Reply = 'yes' | 'maybe' | 'no';
+export type Party = { id: number; name: string; phone: string | null; reply: Reply; pax: number; members: string[]; wish: string | null; table: string | null; tableName: string | null };
+
+const REPLY_KIND = { yes: 'ok', maybe: 'wait', no: 'off' } as const;
+
+/* Butiran */
+export type DetailsData = {
+    values: NewEvent & { guest_limit: number | null };
+    types: EventType[];
+    rights: { albumUntil: string | null; albumDays: number; hall: boolean; order: { id: number; number: string } | null };
+    deletable: boolean;
+};
+
+export function Details({ event, customer, data }: { event: EventHead; customer: Contact; data: DetailsData }) {
+    const { t, format } = useText();
+    const me = useMe();
+    const locked = !me.may('events.edit');
+    const { errors: pageErrors } = usePage().props;
+    const form = useForm(data.values);
+    const errors = form.errors as Record<string, string | undefined>;
+    const [deleting, setDeleting] = useState(false);
+    const { rights } = data;
+
+    const facts: [IconName, string, string][] = [
+        ['cam', t('orders.package'), event.plan ? t(`orders.plans.${event.plan}`) : t(event.active ? 'events.card_only' : 'events.unpaid')],
+        ['cal', t('events.album_until'), !event.plan ? t('events.no_album') : rights.albumUntil ? format(rights.albumUntil, { day: 'numeric', month: 'long', year: 'numeric' }) : t('events.album_days', { n: rights.albumDays })],
+        ['eye', t('packages.hall.name'), t(rights.hall ? 'events.included' : 'events.not_included')],
+    ];
+
+    return (
+        <div className="duo">
+            <Card title={t('events.tabs.details')} icon="pen">
+                <form
+                    className="box fields"
+                    onSubmit={(submit) => {
+                        submit.preventDefault();
+                        form.put(`/admin/events/${event.id}`, { preserveScroll: true, preserveState: 'errors' });
+                    }}
+                >
+                    <EventFields data={form.data} types={data.types} errors={errors} disabled={locked} onChange={(values) => form.setData((current) => ({ ...current, ...values }))} />
+                    <div className="columns-2 fields">
+                        <Field label={t('events.limit')} type="number" min={1} max={10000} hint={t('events.limit_hint')} disabled={locked} value={form.data.guest_limit ?? ''} error={errors.guest_limit} onChange={(change) => form.setData('guest_limit', change.target.value ? Number(change.target.value) : null)} />
+                    </div>
+                    {!locked && <div className="row"><button className="button primary" disabled={form.processing}>{t('common.save')}</button></div>}
+                </form>
+            </Card>
+            <div className="stack">
+                <Card title={t('events.rights')} icon="shield">
+                    <div className="lines">
+                        {facts.map(([icon, label, value]) => (
+                            <div key={label}><Chip icon={icon} /><span className="words"><small>{label}</small><b>{value}</b></span></div>
+                        ))}
+                    </div>
+                    {rights.order && <div className="box divided"><p className="note">{t('events.covered', { number: rights.order.number })}</p></div>}
+                </Card>
+                <Card title={t('orders.customer')} icon="user">
+                    <div className="box">
+                        <b>{customer.name}</b>
+                        <p className="note">{[phoneText(customer.phone), customer.email].filter(Boolean).join(', ')}</p>
+                        <div className="row after-field">
+                            {me.may('customers.view') && <Link className="button" href={`/admin/customers/${customer.id}`}>{t('events.open_customer')}</Link>}
+                            {customer.phone && <a className="button" href={`https://wa.me/${customer.phone}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" />WhatsApp</a>}
+                        </div>
+                    </div>
+                </Card>
+                {me.may('events.delete') && data.deletable && (
+                    <div className="row"><button type="button" className="button danger" onClick={() => setDeleting(true)}><Icon name="trash" />{t('events.delete')}</button></div>
+                )}
+            </div>
+            {deleting && (
+                <Sheet title={t('events.delete')} onClose={() => setDeleting(false)}>
+                    <p>{t('events.delete_confirm', { name: event.name })}</p>
+                    {pageErrors.event && <p className="error">{pageErrors.event}</p>}
+                    <div className="row after">
+                        <button type="button" className="button danger primary" onClick={() => router.delete(`/admin/events/${event.id}`)}>{t('common.delete')}</button>
+                        <button type="button" className="button" onClick={() => setDeleting(false)}>{t('common.cancel')}</button>
+                    </div>
+                </Sheet>
+            )}
+        </div>
+    );
+}
+
+/* Kad */
+export type CardData = {
+    values: { card: string | null; song_id: number | null; rsvp_on: boolean; gift_on: boolean; map_on: boolean };
+    cards: { slug: string; name: string; code: string; thumb: string | null }[];
+    current: { name: string; code: string; art: string | null } | null;
+    songs: { id: number; title: string }[];
+    views: number;
+};
+
+export function CardTab({ event, data }: { event: EventHead; data: CardData }) {
+    const { t } = useText();
+    const locked = !useMe().may('events.edit');
+    const form = useForm(data.values);
+    const errors = form.errors as Record<string, string | undefined>;
+    const chosen = data.cards.find((card) => card.slug === form.data.card);
+
+    return (
+        <form
+            className="card-tab"
+            onSubmit={(submit) => {
+                submit.preventDefault();
+                form.put(`/admin/events/${event.id}/card`, { preserveScroll: true, preserveState: 'errors' });
+            }}
+        >
+            <div>
+                {chosen?.thumb || data.current?.art ? <img src={chosen?.thumb && form.data.card !== data.values.card ? chosen.thumb : (data.current?.art ?? chosen?.thumb ?? '')} alt="" /> : <span className="blank"><Icon name="card" /></span>}
+            </div>
+            <Card title={chosen?.name ?? data.current?.name ?? t('events.no_card')} icon="card" aside={<Tagged icon="eye">{t('events.views', { n: data.views })}</Tagged>}>
+                <div className="box fields">
+                    <div className="columns-2 fields">
+                        <Select label={t('events.design')} value={form.data.card ?? ''} disabled={locked} error={errors.card} onChange={(value) => form.setData('card', value || null)}>
+                            <option value="">{t('events.no_card')}</option>
+                            {data.current && !data.cards.some((card) => card.slug === data.values.card) && <option value={data.values.card!}>{data.current.name}</option>}
+                            {data.cards.map((card) => <option key={card.slug} value={card.slug}>{card.name}, {card.code}</option>)}
+                        </Select>
+                        <Select label={t('events.song')} value={form.data.song_id ?? ''} disabled={locked} error={errors.song_id} onChange={(value) => form.setData('song_id', value ? Number(value) : null)}>
+                            <option value="">{t('events.no_song')}</option>
+                            {data.songs.map((song) => <option key={song.id} value={song.id}>{song.title}</option>)}
+                        </Select>
+                    </div>
+                    <div>
+                        <Switch label={t('events.rsvp_on')} about={t('events.rsvp_about')} disabled={locked} checked={form.data.rsvp_on} onChange={(on) => form.setData('rsvp_on', on)} />
+                        <Switch label={t('events.gift_on')} about={t('events.gift_about')} disabled={locked} checked={form.data.gift_on} onChange={(on) => form.setData('gift_on', on)} />
+                        <Switch label={t('events.map_on')} about={t('events.map_about')} disabled={locked} checked={form.data.map_on} onChange={(on) => form.setData('map_on', on)} />
+                    </div>
+                    {!locked && <div className="row"><button className="button primary" disabled={form.processing}>{t('common.save')}</button></div>}
+                </div>
+            </Card>
+        </form>
+    );
+}
+
+/* RSVP */
+export type RsvpData = { parties: Party[]; limit: number | null; totals: { yes: number; maybe: number; no: number; unseated: number } };
+
+function PartySheet({ eventId, party, onClose }: { eventId: number; party: Party | null; onClose: () => void }) {
+    const { t } = useText();
+    const { data, setData, transform, post, put, processing, errors: raw } = useForm({
+        name: party?.name ?? '', phone: party ? phoneText(party.phone) : '', reply: party?.reply ?? ('yes' as Reply), pax: party?.pax ?? 1, members: (party?.members ?? []).join('\n'), wish: party?.wish ?? '',
+    });
+    const errors = raw as Record<string, string | undefined>;
+    const names = data.members.split('\n').map((name) => name.trim()).filter(Boolean);
+
+    transform((values) => ({ ...values, members: names, pax: Math.max(values.pax, names.length + 1) }));
+
+    return (
+        <Sheet title={t(party ? 'events.edit_party' : 'events.add_party')} onClose={onClose}>
+            <form
+                className="fields"
+                onSubmit={(submit) => {
+                    submit.preventDefault();
+                    const options = { preserveScroll: true, onSuccess: onClose };
+
+                    if (party) put(`/admin/events/${eventId}/rsvps/${party.id}`, options);
+                    else post(`/admin/events/${eventId}/rsvps`, options);
+                }}
+            >
+                <Field label={t('events.party')} hint={t('events.party_hint')} required maxLength={80} value={data.name} error={errors.name} onChange={(event) => setData('name', event.target.value)} />
+                <Field label={t('customers.phone')} type="tel" value={data.phone} error={errors.phone} onChange={(event) => setData('phone', event.target.value)} />
+                <Select label={t('events.reply')} value={data.reply} error={errors.reply} onChange={(value) => setData('reply', value as Reply)}>
+                    {(['yes', 'maybe', 'no'] as const).map((reply) => <option key={reply} value={reply}>{t(`events.replies.${reply}`)}</option>)}
+                </Select>
+                <TextArea label={t('events.members')} value={data.members} error={errors.members ?? errors['members.0']} onChange={(value) => setData('members', value)} />
+                <Field label={t('events.pax')} type="number" min={names.length + 1} max={30} required value={Math.max(data.pax, names.length + 1)} error={errors.pax} onChange={(event) => setData('pax', Number(event.target.value))} />
+                <TextArea label={t('events.wish')} rows={2} value={data.wish} error={errors.wish} onChange={(value) => setData('wish', value)} />
+                <div className="row">
+                    <button className="button primary" disabled={processing}>{t('common.save')}</button>
+                    {party && <button type="button" className="button danger" onClick={() => router.delete(`/admin/events/${eventId}/rsvps/${party.id}`, { preserveScroll: true, onSuccess: onClose })}><Icon name="trash" />{t('common.delete')}</button>}
+                </div>
+            </form>
+        </Sheet>
+    );
+}
+
+export function RsvpTab({ event, data }: { event: EventHead; data: RsvpData }) {
+    const { t } = useText();
+    const mayEdit = useMe().may('events.edit');
+    const [open, setOpen] = useState<Party | 'new' | null>(null);
+    const [filter, setFilter] = useState('');
+    const { totals, limit } = data;
+    const shown = data.parties.filter((party) => `${party.name} ${party.members.join(' ')}`.toLowerCase().includes(filter.trim().toLowerCase()));
+
+    const figures: [IconName, Tone, string, number | string, string][] = [
+        ['check', 'green', t('events.replies.yes'), totals.yes, limit ? t('events.of_limit', { n: limit }) : t('events.people')],
+        ['log', 'warn', t('events.replies.maybe'), totals.maybe, t('events.people')],
+        ['cross', '', t('events.replies.no'), totals.no, t('events.families')],
+        ['plan', 'accent', t('events.unseated'), totals.unseated, t('events.people')],
+    ];
+
+    return (
+        <>
+            <div className="kpis">
+                {figures.map(([icon, tone, label, value, about]) => (
+                    <section key={label} className="card kpi">
+                        <span><Chip icon={icon} tone={tone} />{label}</span>
+                        <b>{value}</b>
+                        <small>{about}</small>
+                    </section>
+                ))}
+            </div>
+            <Card
+                className="fill"
+                title={t('events.by_family')}
+                icon="users"
+                aside={mayEdit && <button type="button" className="button" onClick={() => setOpen('new')}><Icon name="plus" />{t('events.add_party')}</button>}
+                footer={<span>{shown.length === 1 ? t('common.record') : t('common.records', { n: shown.length })}</span>}
+            >
+                <div className="tools">
+                    <input className="text" type="search" value={filter} placeholder={t('common.filter')} aria-label={t('common.filter')} onChange={(change) => setFilter(change.target.value)} />
+                </div>
+                <div className="list" style={{ '--columns': '1.1fr 2.2fr 70px 90px 124px' } as CSSProperties}>
+                    <div className="list-head">
+                        <span>{t('events.party')}</span>
+                        <span>{t('events.with')}</span>
+                        <span>{t('events.pax_short')}</span>
+                        <span>{t('events.table')}</span>
+                        <span>{t('events.reply')}</span>
+                    </div>
+                    {shown.map((party) => (
+                        <button key={party.id} type="button" className="list-row" style={{ opacity: 1 }} disabled={!mayEdit} onClick={() => setOpen(party)}>
+                            <span className="main"><span>{party.name}</span></span>
+                            <span className="quiet">{party.members.join(', ') || party.wish}</span>
+                            <span>{party.reply === 'no' ? '' : party.pax}</span>
+                            <span className="quiet">{party.tableName}</span>
+                            <State kind={REPLY_KIND[party.reply]}>{t(`events.replies.${party.reply}`)}</State>
+                        </button>
+                    ))}
+                    {shown.length === 0 && <p className="nil">{t(filter ? 'common.no_match' : 'events.no_replies')}</p>}
+                </div>
+            </Card>
+            {open && <PartySheet eventId={event.id} party={open === 'new' ? null : open} onClose={() => setOpen(null)} />}
+        </>
+    );
+}
+
+/* Album */
+type Shot = { id: number; kind: 'photo' | 'video' | 'voice'; guest: string | null; table: string | null; hidden: boolean; hasThumb: boolean; at: string };
+export type AlbumData = { kind: Shot['kind'] | null; counts: Partial<Record<Shot['kind'], number>>; size: number; media: Paged<Shot> };
+
+const KIND_ICON = { photo: 'cam', video: 'play', voice: 'mic' } as const;
+
+export function Album({ event, data }: { event: EventHead; data: AlbumData | null }) {
+    const { t } = useText();
+    const me = useMe();
+    const when = useWhen();
+    const [open, setOpen] = useState<Shot | null>(null);
+
+    if (!data) {
+        return (
+            <section className="card fill soon">
+                <Chip icon="lock" />
+                <h2>{t('events.album_locked')}</h2>
+                <p>{t('events.album_locked_about')}</p>
+            </section>
+        );
+    }
+
+    const url = (shot: Shot, thumb = false) => `/admin/events/${event.id}/media/${shot.id}${thumb ? '?thumb=1' : ''}`;
+    const total = Object.values(data.counts).reduce((sum, count) => sum + count, 0);
+
+    return (
+        <Card className="fill" footer={<Pager page={data.media} />}>
+            <div className="tools">
+                {[null, 'photo', 'video', 'voice'].map((kind) => (
+                    <Link key={kind} preserveScroll className={`button ${data.kind === kind ? 'on' : ''}`} href={`/admin/events/${event.id}?tab=album${kind ? `&kind=${kind}` : ''}`}>
+                        {t(`events.media.${kind ?? 'all'}`)} {kind ? (data.counts[kind as Shot['kind']] ?? 0) : total}
+                    </Link>
+                ))}
+                <span className="note push">{t('events.storage', { n: (data.size / 1_048_576).toFixed(data.size > 104_857_600 ? 0 : 1) })}</span>
+            </div>
+            <div className="shots">
+                {data.media.rows.map((shot) => (
+                    <button key={shot.id} type="button" className={shot.hidden ? 'hidden' : ''} aria-label={[t(`events.media.${shot.kind}`), shot.guest, shot.table].filter(Boolean).join(', ')} onClick={() => setOpen(shot)}>
+                        {shot.hasThumb ? <img src={url(shot, true)} alt="" loading="lazy" /> : <Icon name={KIND_ICON[shot.kind]} />}
+                        {shot.table && <i className="tag">{shot.table}</i>}
+                    </button>
+                ))}
+            </div>
+            {data.media.rows.length === 0 && <p className="nil">{t(event.plan ? 'events.no_media' : 'events.no_camera')}</p>}
+            {open && (
+                <Sheet title={open.guest ?? t(`events.media.${open.kind}`)} onClose={() => setOpen(null)}>
+                    <p>{[when(open.at), open.table && t('halls.table_title', { name: open.table })].filter(Boolean).join(', ')}</p>
+                    <div className="after viewer">
+                        {open.kind === 'photo' && <img src={url(open)} alt="" />}
+                        {open.kind === 'video' && <video src={url(open)} controls playsInline />}
+                        {open.kind === 'voice' && <audio src={url(open)} controls />}
+                    </div>
+                    <div className="row after">
+                        {me.may('events.edit') && (
+                            <button type="button" className="button" onClick={() => router.post(`${url(open)}/hide`, {}, { preserveScroll: true, onSuccess: () => setOpen(null) })}>
+                                <Icon name="eye" />
+                                {t(open.hidden ? 'events.show' : 'events.hide')}
+                            </button>
+                        )}
+                        {me.may('events.delete') && (
+                            <button type="button" className="button danger" onClick={() => router.delete(url(open), { preserveScroll: true, onSuccess: () => setOpen(null) })}>
+                                <Icon name="trash" />
+                                {t('events.delete_media')}
+                            </button>
+                        )}
+                    </div>
+                    <p className="after">{t('events.hide_about')}</p>
+                </Sheet>
+            )}
+        </Card>
+    );
+}
+
+/* Meja */
+export type SeatingData = { items: FloorItem[]; parties: Party[]; floor: FloorDefaults; layouts: { id: number; name: string; items: FloorItem[] }[] };
+
+export function Seating({ event, data }: { event: EventHead; data: SeatingData }) {
+    const { t } = useText();
+    const locked = !useMe().may('events.edit');
+    const [picked, setPicked] = useState<number | null>(null);
+    const [notice, setNotice] = useState('');
+    const [choosing, setChoosing] = useState(false);
+    const form = useForm<{ items: FloorItem[]; seats: Record<number, string | null> }>({ items: data.items, seats: Object.fromEntries(data.parties.map((party) => [party.id, party.table])) });
+    const errors = form.errors as Record<string, string | undefined>;
+    const { items, seats } = form.data;
+    const tables = useMemo(() => new Map(items.filter((item): item is Table => item.kind === 'table').map((table) => [table.id, table])), [items]);
+    const seatOf = (party: Party) => (seats[party.id] && tables.has(seats[party.id]!) ? seats[party.id] : null);
+    const taken: Record<string, number> = {};
+
+    for (const party of data.parties) {
+        const table = seatOf(party);
+        if (table) taken[table] = (taken[table] ?? 0) + party.pax;
+    }
+
+    const waiting = data.parties.filter((party) => !seatOf(party));
+    const chosen = data.parties.find((party) => party.id === picked) ?? null;
+
+    const onSeat = (table: Table) => {
+        if (!chosen) return;
+
+        const left = table.seats - (taken[table.id] ?? 0);
+
+        if (table.reserved) return setNotice(t('events.is_reserved', { name: table.label }));
+        if (left < chosen.pax) return setNotice(t('events.too_small', { party: chosen.name, need: chosen.pax, name: table.label, left }));
+
+        form.setData('seats', { ...seats, [chosen.id]: table.id });
+        setPicked(null);
+        setNotice(t('events.seated', { party: chosen.name, name: table.label }));
+    };
+
+    const panel = (table: Table) => {
+        const here = data.parties.filter((party) => seatOf(party) === table.id);
+
+        return (
+            <div className="sitters">
+                {here.map((party) => (
+                    <div key={party.id}>
+                        <span>{party.name}</span>
+                        <b>{party.pax}</b>
+                        <button type="button" className="link" onClick={() => form.setData('seats', { ...seats, [party.id]: null })}>{t('halls.remove')}</button>
+                    </div>
+                ))}
+                {here.length === 0 && <p className="note">{t('events.table_empty')}</p>}
+            </div>
+        );
+    };
+
+    const useLayout = (layout: FloorItem[]) => {
+        form.setData('items', layout);
+        setChoosing(false);
+    };
+
+    return (
+        <form
+            style={{ display: 'contents' }}
+            onSubmit={(submit) => {
+                submit.preventDefault();
+                form.put(`/admin/events/${event.id}/seating`, { preserveScroll: true });
+            }}
+        >
+            {errors.seats && <p className="alert" role="alert"><Icon name="alert" />{errors.seats}</p>}
+            <FloorEditor
+                items={items}
+                defaults={data.floor}
+                locked={locked}
+                error={Object.entries(errors).find(([field]) => field.startsWith('items'))?.[1]}
+                seating={{ taken, picked: chosen, onSeat, panel }}
+                aside={data.layouts.length > 0 && <button type="button" className="button" onClick={() => setChoosing(true)}><Icon name="plan" />{t('events.layout')}</button>}
+                onChange={(next) => form.setData('items', next)}
+            >
+                <Card title={t('events.unseated')} icon="users" aside={<small>{t('events.n_people', { n: waiting.reduce((sum, party) => sum + party.pax, 0) })}</small>}>
+                    <div className="box">
+                        <div className="waiting">
+                            {waiting.map((party) => (
+                                <button key={party.id} type="button" className="button" disabled={locked} aria-pressed={party.id === picked} onClick={() => {
+                                    setPicked(party.id === picked ? null : party.id);
+                                    setNotice('');
+                                }}>
+                                    {party.name}
+                                    <b>{party.pax}</b>
+                                </button>
+                            ))}
+                        </div>
+                        <p className="note" role="status" style={{ margin: waiting.length ? '12px 0 0' : 0 }}>
+                            {notice || (chosen ? t('events.tap_table', { party: chosen.name }) : t(waiting.length ? 'events.tap_name' : data.parties.length ? 'events.all_seated' : 'events.no_guests'))}
+                        </p>
+                    </div>
+                </Card>
+            </FloorEditor>
+            {!locked && (
+                <div className="savebar">
+                    {form.isDirty && <span className="note push">{t('events.unsaved')}</span>}
+                    <button className="button primary" disabled={form.processing}>{t('common.save')}</button>
+                </div>
+            )}
+            {choosing && (
+                <Sheet title={t('events.layout')} onClose={() => setChoosing(false)}>
+                    <p>{t(items.length ? 'events.layout_replace' : 'events.layout_about')}</p>
+                    <div className="layouts after">
+                        {data.layouts.map((layout) => (
+                            <button key={layout.id} type="button" onClick={() => useLayout(layout.items)}>
+                                <FloorSketch items={layout.items} />
+                                <b>{layout.name}</b>
+                            </button>
+                        ))}
+                    </div>
+                </Sheet>
+            )}
+        </form>
+    );
+}
+
+/* Bayaran */
+export function Payment({ event, data }: { event: EventHead; data: { orders: OrderRow[] } | null }) {
+    const { t } = useText();
+    const me = useMe();
+
+    if (!data) {
+        return (
+            <section className="card fill soon">
+                <Chip icon="lock" />
+                <h2>{t('events.payment_locked')}</h2>
+            </section>
+        );
+    }
+
+    return (
+        <Card
+            className="fill"
+            title={t('modules.orders.name')}
+            icon="cart"
+            aside={me.may('orders.add') && <Link className="button" href={`/admin/orders/create?event=${event.id}`}><Icon name="plus" />{t('orders.add')}</Link>}
+        >
+            <OrderList brief="own" orders={data.orders} empty={t('events.no_orders')} />
+        </Card>
+    );
+}

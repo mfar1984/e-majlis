@@ -1,0 +1,419 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Customer;
+use App\Models\Event;
+use App\Models\FloorPlan;
+use App\Models\Media;
+use App\Models\Order;
+use App\Models\Rsvp;
+use App\Models\Song;
+use App\Support\Audit;
+use App\Support\CardCatalog;
+use App\Support\FloorItems;
+use App\Support\People;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
+
+class EventController extends Controller
+{
+    private const LISTS = ['today', 'upcoming', 'past'];
+
+    private const TABS = ['details', 'card', 'rsvp', 'album', 'seating', 'payment'];
+
+    private const FIELDS = ['name', 'type', 'starts_at', 'venue', 'guest_limit'];
+
+    public function index(Request $request): Response
+    {
+        $counts = collect(self::LISTS)->mapWithKeys(fn (string $tab) => [$tab => Event::query()->during($tab)->count()]);
+        // Tanpa pilihan, buka tab pertama yang ada isinya.
+        $tab = in_array($request->query('tab'), self::LISTS, true) ? $request->query('tab') : ($counts['today'] ? 'today' : 'upcoming');
+        $text = trim((string) $request->string('q'));
+
+        $page = Event::query()->during($tab)->with('customer')->withSum(['rsvps as guests' => fn (Builder $rsvps) => $rsvps->where('reply', Rsvp::YES)], 'pax')
+            ->when($text, fn (Builder $query) => $query->where(fn (Builder $query) => $query->whereAny(['name', 'venue'], 'like', "%$text%")
+                ->orWhereHas('customer', fn (Builder $customer) => $customer->whereAny(['name', 'email', 'phone'], 'like', "%$text%"))))
+            ->orderByRaw('starts_at is null')->orderBy('starts_at', $tab === 'past' ? 'desc' : 'asc')->orderBy('id')
+            ->paginate(50)->withQueryString();
+
+        return Inertia::render('Events', [
+            'tab' => $tab,
+            'query' => $text,
+            'counts' => $counts,
+            'events' => Paging::of($page, fn (Event $event) => [...People::brief($event), 'customer' => $event->customer->name, 'guests' => (int) $event->guests, 'limit' => $event->guest_limit]),
+        ]);
+    }
+
+    public function create(Request $request): Response
+    {
+        $order = Order::query()->with(['customer.events', 'items'])->find($request->integer('order'));
+        $customer = $order?->customer ?? Customer::query()->with('events')->find($request->integer('customer'));
+
+        return Inertia::render('EventForm', [
+            'customer' => $customer ? People::person($customer) : null,
+            'order' => $order && $order->eventsLeft() ? ['id' => $order->id, 'number' => $order->number, 'left' => $order->eventsLeft()] : null,
+            'types' => People::types(),
+        ]);
+    }
+
+    public function customers(Request $request): array
+    {
+        return People::search((string) $request->string('q'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'customer_id' => ['required', 'integer', Rule::exists('customers', 'id')->whereNull('blocked_at')],
+            'order_id' => ['nullable', 'integer', Rule::exists('orders', 'id')->where('customer_id', $request->input('customer_id'))],
+        ]);
+        $values = People::event($request);
+
+        $event = DB::transaction(function () use ($data, $values) {
+            $event = Event::query()->create([...$values, 'customer_id' => $data['customer_id']]);
+
+            if ($data['order_id'] ?? null) {
+                // Kunci supaya dua majlis serentak tidak menggunakan baki yang sama.
+                $order = Order::query()->with('items')->lockForUpdate()->findOrFail($data['order_id']);
+
+                if (! $order->eventsLeft()) {
+                    throw ValidationException::withMessages(['order_id' => __('admin.events.none_left')]);
+                }
+
+                $event->forceFill(['covered_by' => $order->id])->save();
+                $event->refreshRights();
+            }
+
+            return $event;
+        });
+
+        Audit::activity('event_created', $event->name);
+        Inertia::flash('done', 'saved');
+
+        return to_route('admin.events.show', $event);
+    }
+
+    public function show(Request $request, Event $event): Response
+    {
+        $staff = $request->user('staff');
+        $tab = in_array($request->query('tab'), self::TABS, true) ? $request->query('tab') : 'details';
+
+        return Inertia::render('Event', [
+            'tab' => $tab,
+            'event' => [...People::brief($event->load('customer')), 'card' => $event->card],
+            'customer' => People::contact($event->customer),
+            'data' => match (true) {
+                $tab === 'album' && ! $staff->allows('special.photos'), $tab === 'payment' && ! $staff->allows('orders.view') => null,
+                default => $this->$tab($event, $request),
+            },
+        ]);
+    }
+
+    public function update(Request $request, Event $event): RedirectResponse
+    {
+        $limit = $request->validate(['guest_limit' => ['nullable', 'integer', 'between:1,10000']]);
+        $this->change($event, [...People::event($request), ...$limit], self::FIELDS);
+
+        return back();
+    }
+
+    public function updateCard(Request $request, Event $event): RedirectResponse
+    {
+        $data = $request->validate([
+            'card' => ['nullable', 'string', Rule::in([...array_column(People::cards(), 'slug'), $event->card])],
+            'song_id' => ['nullable', 'integer', function (string $field, mixed $value, callable $fail) use ($event) {
+                if ($value !== $event->song_id && ! Song::query()->available()->whereKey($value)->exists()) {
+                    $fail(__('validation.exists', ['attribute' => 'song']));
+                }
+            }],
+            'rsvp_on' => ['required', 'boolean:strict'],
+            'gift_on' => ['required', 'boolean:strict'],
+            'map_on' => ['required', 'boolean:strict'],
+        ]);
+        $this->change($event, $data, array_keys($data));
+
+        return back();
+    }
+
+    public function storeRsvp(Request $request, Event $event): RedirectResponse
+    {
+        $rsvp = $event->rsvps()->create([...$this->rsvpData($request), 'by_staff' => true]);
+        Audit::activity('event_rsvp_added', $event->name, [['field' => 'party', 'old' => null, 'new' => "$rsvp->name ($rsvp->pax)"]]);
+        Inertia::flash('done', 'saved');
+
+        return back();
+    }
+
+    public function updateRsvp(Request $request, Event $event, Rsvp $rsvp): RedirectResponse
+    {
+        $before = "$rsvp->name ($rsvp->pax, $rsvp->reply)";
+        $data = $this->rsvpData($request);
+
+        // Meja lama mungkin tidak lagi muat, atau tidak lagi diperlukan.
+        if ($data['pax'] > $rsvp->pax || $data['reply'] === 'no') {
+            $data['seat_table'] = null;
+        }
+
+        $rsvp->update($data);
+        $after = "$rsvp->name ($rsvp->pax, $rsvp->reply)";
+
+        if ($before !== $after) {
+            Audit::activity('event_rsvp_updated', $event->name, [['field' => 'party', 'old' => $before, 'new' => $after]]);
+        }
+
+        Inertia::flash('done', 'saved');
+
+        return back();
+    }
+
+    public function destroyRsvp(Event $event, Rsvp $rsvp): RedirectResponse
+    {
+        $rsvp->delete();
+        Audit::activity('event_rsvp_deleted', $event->name, [['field' => 'party', 'old' => "$rsvp->name ($rsvp->pax)", 'new' => null]]);
+        Inertia::flash('done', 'deleted');
+
+        return back();
+    }
+
+    public function updateSeating(Request $request, Event $event): RedirectResponse
+    {
+        $items = FloorItems::validate($request);
+        $seats = $request->validate(['seats' => ['present', 'array'], 'seats.*' => ['nullable', 'string']])['seats'];
+        $tables = collect($items)->where('kind', 'table')->keyBy('id');
+
+        DB::transaction(function () use ($event, $items, $seats, $tables) {
+            Event::query()->lockForUpdate()->find($event->id);
+            $parties = $event->rsvps()->get()->keyBy('id');
+            $taken = [];
+
+            foreach ($parties as $party) {
+                $table = $party->reply === 'no' ? null : $tables->get($seats[$party->id] ?? '');
+                $party->seat_table = $table['id'] ?? null;
+
+                if ($table) {
+                    $taken[$table['id']] = ($taken[$table['id']] ?? 0) + $party->pax;
+                }
+            }
+
+            foreach ($taken as $id => $count) {
+                if ($count > $tables[$id]['seats']) {
+                    throw ValidationException::withMessages(['seats' => __('admin.events.table_full', ['name' => $tables[$id]['label'], 'taken' => $count, 'seats' => $tables[$id]['seats']])]);
+                }
+            }
+
+            $parties->each->save();
+            $event->update(['floor' => $items]);
+        });
+
+        Audit::activity('event_seating_updated', $event->name);
+        Inertia::flash('done', 'saved');
+
+        return back();
+    }
+
+    public function media(Request $request, Event $event, Media $media): HttpResponse
+    {
+        $path = $request->boolean('thumb') && $media->thumb ? $media->thumb : $media->path;
+        $disk = Storage::disk($media->disk);
+
+        if ($media->disk !== 'local') {
+            return redirect()->away($disk->temporaryUrl($path, now()->addMinutes(60)))->header('Cache-Control', 'private, max-age=3000');
+        }
+
+        return $disk->response($path, headers: ['Cache-Control' => 'private, max-age=3000', 'X-Content-Type-Options' => 'nosniff', 'Content-Type' => $media->mime]);
+    }
+
+    public function hideMedia(Event $event, Media $media): RedirectResponse
+    {
+        $media->update(['hidden_at' => $media->hidden_at ? null : now()]);
+        Audit::activity($media->hidden_at ? 'event_media_hidden' : 'event_media_shown', $event->name);
+        Inertia::flash('done', 'saved');
+
+        return back();
+    }
+
+    public function destroyMedia(Event $event, Media $media): RedirectResponse
+    {
+        $media->delete();
+        Audit::activity('event_media_deleted', $event->name);
+        Inertia::flash('done', 'deleted');
+
+        return back();
+    }
+
+    public function destroy(Event $event): RedirectResponse
+    {
+        if ($event->orders()->exists() || $event->media()->exists()) {
+            throw ValidationException::withMessages(['event' => __('admin.events.keep')]);
+        }
+
+        $event->delete();
+        Audit::activity('event_deleted', $event->name);
+        Inertia::flash('done', 'deleted');
+
+        return to_route('admin.events');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function details(Event $event): array
+    {
+        $at = $event->starts_at?->setTimezone(config('admin.timezone'));
+
+        return [
+            'values' => ['name' => $event->name, 'type' => $event->type, 'date' => $at?->format('Y-m-d') ?? '', 'time' => $at?->format('H:i') ?? '', 'venue' => $event->venue ?? '', 'guest_limit' => $event->guest_limit],
+            'types' => People::types(),
+            'rights' => [
+                'albumUntil' => $event->plan ? $event->albumUntil()?->toIso8601String() : null,
+                'albumDays' => $event->album_days,
+                'hall' => $event->hall_display,
+                'order' => $event->covered_by ? $event->coveredBy->only(['id', 'number']) : null,
+            ],
+            'deletable' => ! $event->orders()->exists() && ! $event->media()->exists(),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function card(Event $event): array
+    {
+        $card = $event->card ? app(CardCatalog::class)->everything()->get($event->card) : null;
+
+        return [
+            'values' => $event->only(['card', 'song_id', 'rsvp_on', 'gift_on', 'map_on']),
+            'cards' => People::cards(),
+            'current' => $card ? ['name' => $card['names'][app()->getLocale()] ?? $card['names']['en'], 'code' => $card['code'], 'art' => $card['art']] : null,
+            'songs' => Song::query()->available()->orWhere('id', $event->song_id)->orderBy('title')->get(['id', 'title']),
+            'views' => $event->views,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function rsvp(Event $event): array
+    {
+        $rows = $event->rsvps()->orderBy('name')->get();
+        $yes = $rows->where('reply', Rsvp::YES);
+
+        return [
+            'parties' => $rows->map(fn (Rsvp $rsvp) => $this->party($rsvp, $event)),
+            'limit' => $event->guest_limit,
+            'totals' => [
+                'yes' => $yes->sum('pax'), 'maybe' => $rows->where('reply', 'maybe')->sum('pax'), 'no' => $rows->where('reply', 'no')->count(),
+                'unseated' => $yes->whereNull('seat_table')->sum('pax'),
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function album(Event $event, Request $request): array
+    {
+        $kind = in_array($request->query('kind'), Media::KINDS, true) ? $request->query('kind') : null;
+
+        return [
+            'kind' => $kind,
+            'counts' => $event->media()->toBase()->selectRaw('kind, count(*) as total')->groupBy('kind')->pluck('total', 'kind'),
+            'size' => (int) $event->media()->sum('size'),
+            'media' => Paging::of($event->media()->when($kind, fn (Builder $query) => $query->where('kind', $kind))->orderByDesc('id')->paginate(60)->withQueryString(), fn (Media $media) => [
+                'id' => $media->id, 'kind' => $media->kind, 'guest' => $media->guest, 'table' => $media->table_label,
+                'hidden' => $media->hidden_at !== null, 'hasThumb' => $media->thumb !== null || $media->kind === 'photo', 'at' => $media->created_at->toIso8601String(),
+            ]),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function seating(Event $event): array
+    {
+        return [
+            'items' => $event->floor ?? [],
+            'parties' => $event->rsvps()->where('reply', '!=', 'no')->orderByDesc('pax')->orderBy('name')->get()->map(fn (Rsvp $rsvp) => $this->party($rsvp, $event)),
+            'floor' => config('site.floor'),
+            'layouts' => FloorPlan::query()->where('published', true)->orderBy('name')->get(['id', 'name', 'items']),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function payment(Event $event): array
+    {
+        return [
+            'orders' => Order::query()->with(['customer', 'event', 'items'])
+                ->where(fn (Builder $query) => $query->where('event_id', $event->id)->orWhere('id', $event->covered_by))
+                ->orderByDesc('id')->get()->map(OrderController::row(...)),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function party(Rsvp $rsvp, Event $event): array
+    {
+        return [
+            ...$rsvp->only(['id', 'name', 'phone', 'reply', 'pax', 'wish']),
+            'members' => $rsvp->members ?? [],
+            'table' => $rsvp->seat_table,
+            'tableName' => collect($event->floor)->firstWhere('id', $rsvp->seat_table)['label'] ?? null,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function rsvpData(Request $request): array
+    {
+        $request->merge(['phone' => Customer::normalise($request->input('phone'))]);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'phone' => ['nullable', 'digits_between:9,15'],
+            'reply' => ['required', Rule::in(Rsvp::REPLIES)],
+            'pax' => ['required', 'integer:strict', 'between:1,30'],
+            'members' => ['present', 'array', 'max:29'],
+            'members.*' => ['string', 'max:80'],
+            'wish' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        // Setiap ahli yang dinamakan mesti dikira.
+        $data['pax'] = max($data['pax'], count($data['members']) + 1);
+
+        return $data;
+    }
+
+    /**
+     * @param  array<string, mixed>  $values
+     * @param  array<int, string>  $fields
+     */
+    private function change(Event $event, array $values, array $fields): void
+    {
+        $read = fn () => [
+            ...$event->only($fields),
+            ...in_array('starts_at', $fields, true) ? ['starts_at' => $event->starts_at?->setTimezone(config('admin.timezone'))->format('Y-m-d H:i')] : [],
+        ];
+        $before = $read();
+        $event->update($values);
+        $event->refresh();
+
+        if ($changes = Audit::diff($before, $read())) {
+            Audit::activity('event_updated', $event->name, $changes);
+        }
+
+        Inertia::flash('done', 'saved');
+    }
+}

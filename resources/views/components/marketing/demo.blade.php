@@ -1,5 +1,5 @@
 @props(['qr'])
-<section id="demo" x-data="camera" class="demo pb-20 text-white lg:pb-28">
+<section id="demo" x-data="camera('{{ config('site.tones')[0] }}')" class="demo pb-20 text-white lg:pb-28">
     <div class="hall" x-ref="hall">
         <div class="hall-photo" style="background-image:url({{ asset('images/dewan-malam.webp') }})" data-src="{{ asset('images/dewan-malam.webp') }}" x-ref="photo"></div>
         <div class="demo-text">
@@ -7,8 +7,8 @@
                 <h2 class="t-2">{{ __('demo.title') }}</h2>
                 <p class="t-lead mt-5 max-w-md">{{ __('demo.body') }}</p>
                 <div class="mt-7 flex flex-wrap gap-2">
-                    @foreach (['warm', 'classic', 'mono'] as $tone)
-                        <button type="button" class="pill pill-dark" x-on:click="tone = '{{ $tone }}'" x-bind:aria-pressed="tone === '{{ $tone }}'" aria-pressed="{{ $tone === 'warm' ? 'true' : 'false' }}">{{ __("tone.$tone") }}</button>
+                    @foreach (config('site.tones') as $tone)
+                        <button type="button" class="pill pill-dark" x-on:click="tone = '{{ $tone }}'" x-bind:aria-pressed="tone === '{{ $tone }}'" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ __("tone.$tone") }}</button>
                     @endforeach
                 </div>
                 <div class="mt-9 hidden max-w-sm items-center gap-5 rounded-[20px] bg-white p-4 text-ink shadow-3 lg:flex">

@@ -10,7 +10,7 @@
     <meta name="description" content="{{ $description }}">
     @if ($index)
         <link rel="canonical" href="{{ lcurrent(app()->getLocale()) }}">
-        @foreach ($locales as $code => $locale)
+        @foreach (site_locales() as $code => $locale)
             <link rel="alternate" hreflang="{{ $locale['html'] }}" href="{{ lcurrent($code) }}">
         @endforeach
         <link rel="alternate" hreflang="x-default" href="{{ lcurrent('ms') }}">

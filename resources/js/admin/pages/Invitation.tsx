@@ -1,0 +1,40 @@
+import { Link, useForm } from '@inertiajs/react';
+import { Gate } from '../layout';
+import { useText } from '../lib';
+import { Field } from '../ui';
+
+type Props = { token: string; staff: { name: string; email: string; isNew: boolean } | null };
+
+export default function Invitation({ token, staff }: Props) {
+    const { t } = useText();
+    const { data, setData, post, processing, errors } = useForm({ password: '', password_confirmation: '' });
+
+    if (!staff) {
+        return (
+            <Gate title={t('invitation.expired')} about={t('invitation.expired_about')}>
+                <Link className="button primary" href="/admin/login">
+                    {t('invitation.to_login')}
+                </Link>
+            </Gate>
+        );
+    }
+
+    return (
+        <Gate title={t(staff.isNew ? 'invitation.title_new' : 'invitation.title_reset', { name: staff.name })} about={t('invitation.intro', { email: staff.email })}>
+            <form
+                className="fields"
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    post(`/admin/invitation/${token}`);
+                }}
+            >
+                <input type="email" className="sr" autoComplete="username" tabIndex={-1} aria-hidden="true" readOnly value={staff.email} />
+                <Field label={t('invitation.password')} type="password" autoComplete="new-password" autoFocus required minLength={10} hint={t('invitation.rule')} value={data.password} error={errors.password} onChange={(event) => setData('password', event.target.value)} />
+                <Field label={t('invitation.confirm')} type="password" autoComplete="new-password" required value={data.password_confirmation} onChange={(event) => setData('password_confirmation', event.target.value)} />
+                <button className="button primary" disabled={processing}>
+                    {t('invitation.submit')}
+                </button>
+            </form>
+        </Gate>
+    );
+}

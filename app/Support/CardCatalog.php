@@ -12,6 +12,9 @@ use Throwable;
 /**
  * Koleksi kad digital. Setiap folder dalam public/koleksi-kad ialah satu kad,
  * jadi menambah kad bermaksud menambah folder. Lihat public/koleksi-kad/README.md.
+ *
+ * Kad baharu dan perubahan daripada panel admin disimpan dalam folder kedua, $own, dengan
+ * bentuk yang sama. Fail di situ mengatasi fail asal, jadi folder dalam git tidak pernah diubah.
  */
 class CardCatalog
 {
@@ -23,7 +26,7 @@ class CardCatalog
 
     public const MOTIONS = ['buai', 'apung', 'hanyut', 'kelip', 'nyala', 'pusing', 'diam'];
 
-    private const COLOURS = [
+    public const COLOURS = [
         'dinding' => 'wall', 'teks' => 'text', 'kertas' => 'paper', 'tulisan' => 'ink', 'garis' => 'line',
         'pintu' => 'door', 'hiasan' => 'foil', 'butang' => 'button', 'atas_butang' => 'on', 'muka' => 'cover',
     ];
@@ -32,22 +35,31 @@ class CardCatalog
 
     private ?array $themes = null;
 
-    public function __construct(private readonly string $path) {}
+    public function __construct(private readonly string $path, private readonly ?string $own = null) {}
 
     /**
-     * Semua kad mengikut slug, disusun mengikut kod. Folder yang rosak dilaporkan
-     * dalam log dan dilangkau, supaya satu kesilapan tidak menutup seluruh kedai.
+     * Semua kad yang dijual, mengikut slug dan disusun mengikut kod.
      */
     public function all(): Collection
     {
-        return $this->cards ??= collect(glob("{$this->path}/*/kad.json"))
-            ->mapWithKeys(function (string $file) {
-                try {
-                    $card = $this->read($file);
+        return $this->everything()->where('active', true);
+    }
 
-                    return [$card['slug'] => $card];
+    /**
+     * Termasuk draf. Folder yang rosak dilaporkan dalam log dan dilangkau,
+     * supaya satu kesilapan tidak menutup seluruh kedai.
+     */
+    public function everything(): Collection
+    {
+        return $this->cards ??= collect([$this->path, $this->own])->filter()
+            ->flatMap(fn (string $path) => glob("$path/*/kad.json"))
+            ->map(fn (string $file) => basename(dirname($file)))
+            ->unique()
+            ->mapWithKeys(function (string $slug) {
+                try {
+                    return [$slug => $this->read($slug)];
                 } catch (Throwable $error) {
-                    report($this->problem(basename(dirname($file)), 'dilangkau', $error));
+                    report($this->problem($slug, 'dilangkau', $error));
 
                     return [];
                 }
@@ -85,9 +97,70 @@ class CardCatalog
      */
     public function themes(): array
     {
-        $this->themes ??= json_decode(file_get_contents("{$this->path}/tema.json"), true, flags: JSON_THROW_ON_ERROR);
+        return array_map($this->localised(...), $this->themeNames());
+    }
 
-        return array_map($this->localised(...), $this->themes);
+    /**
+     * @return array<string, array<string, string>> Nama dalam setiap bahasa, mengikut kunci tema
+     */
+    public function themeNames(): array
+    {
+        return $this->themes ??= array_merge($this->shippedThemes(), $this->own && is_file("{$this->own}/tema.json") ? $this->json("{$this->own}/tema.json") : []);
+    }
+
+    /**
+     * @return array<string, array<string, string>> Tema dalam git sahaja
+     */
+    public function shippedThemes(): array
+    {
+        return $this->json("{$this->path}/tema.json");
+    }
+
+    /**
+     * Baca semula daripada fail selepas panel admin mengubahnya.
+     */
+    public function refresh(): void
+    {
+        $this->cards = $this->themes = null;
+    }
+
+    /**
+     * Isi kad.json: fail asal, dengan perubahan daripada panel admin di atasnya.
+     *
+     * @return array<string, mixed>
+     */
+    public function raw(string $slug): array
+    {
+        return array_replace($this->shipped($slug) ?? [], $this->own && is_file("{$this->own}/$slug/kad.json") ? $this->json("{$this->own}/$slug/kad.json") : []);
+    }
+
+    /**
+     * Isi kad.json dalam git, atau null bagi kad yang dicipta dalam panel admin.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function shipped(string $slug): ?array
+    {
+        return is_file("{$this->path}/$slug/kad.json") ? $this->json("{$this->path}/$slug/kad.json") : null;
+    }
+
+    /**
+     * Lokasi satu fail kad, mendahulukan yang dimuat naik dalam panel admin.
+     */
+    public function file(string $slug, string $name): ?string
+    {
+        foreach (array_filter([$this->own, $this->path]) as $path) {
+            if (file_exists("$path/$slug/$name")) {
+                return "$path/$slug/$name";
+            }
+        }
+
+        return null;
+    }
+
+    private function json(string $file): array
+    {
+        return json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
     }
 
     /**
@@ -180,11 +253,9 @@ class CardCatalog
         })->implode("\n");
     }
 
-    private function read(string $file): array
+    private function read(string $slug): array
     {
-        $folder = dirname($file);
-        $slug = basename($folder);
-        $data = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+        $data = $this->raw($slug);
         $locales = array_keys(config('site.locales'));
 
         Validator::make([...$data, 'folder' => $slug], [
@@ -193,6 +264,7 @@ class CardCatalog
             'harga' => 'required|integer|min:0',
             'tema' => 'required|in:'.implode(',', array_keys($this->themes())),
             'majlis' => 'required|array|min:1',
+            'aktif' => 'nullable|boolean:strict',
             'majlis.*' => 'in:'.implode(',', array_keys(config('site.events'))),
             'huruf' => 'required|in:'.implode(',', self::FONTS),
             'bukaan' => 'required|in:'.implode(',', self::OPENINGS),
@@ -204,28 +276,37 @@ class CardCatalog
             ...collect($locales)->flatMap(fn ($locale) => ["nama.$locale" => 'required|string', "cerita.$locale" => 'required|string']),
         ])->validate();
 
-        $motif = "$folder/corak.svg";
-        $style = "$folder/gaya.css";
+        $cover = $this->file($slug, 'depan.webp');
+        $thumb = $this->file($slug, 'kecil.webp');
+        $motif = $this->file($slug, 'corak.svg');
+        $style = $this->file($slug, 'gaya.css');
+        $motion = $this->file($slug, 'gerak');
+
+        // Lapisan gerakan dilukis untuk muka depan asal, jadi muka depan yang diganti dipaparkan tanpa gerakan.
+        if ($motion && $cover && dirname($motion) !== dirname($cover)) {
+            $motion = null;
+        }
 
         return [
             'slug' => $slug,
             'code' => $data['kod'],
             'price' => $data['harga'],
+            'active' => $data['aktif'] ?? true,
             'names' => $data['nama'],
             'stories' => $data['cerita'],
             'theme' => $data['tema'],
             'events' => $data['majlis'],
             'font' => $data['huruf'],
             'opening' => $data['bukaan'],
-            'art' => is_file("$folder/depan.webp") ? $this->asset("$folder/depan.webp") : null,
-            'thumb' => is_file("$folder/kecil.webp") ? $this->asset("$folder/kecil.webp") : null,
-            'motion' => $this->motion("$folder/gerak", $slug),
+            'art' => $cover ? $this->asset($cover) : null,
+            'thumb' => $thumb ? $this->asset($thumb) : null,
+            'motion' => $motion ? $this->motion($motion, $slug) : null,
             'sample' => $data['contoh'] ?? [],
             'space' => [$data['ruang_tulisan']['atas'] ?? 30, $data['ruang_tulisan']['bawah'] ?? 30],
             'cut' => $data['bentuk_gambar'] ?? '.5rem',
             'colours' => collect(self::COLOURS)->mapWithKeys(fn ($css, $name) => [$css => $data['warna'][$name] ?? $data['warna']['tulisan']])->all(),
-            'motif' => is_file($motif) ? 'url("data:image/svg+xml;base64,'.base64_encode(file_get_contents($motif)).'")' : 'none',
-            'css' => is_file($style) ? trim(file_get_contents($style)) : '',
+            'motif' => $motif ? 'url("data:image/svg+xml;base64,'.base64_encode(file_get_contents($motif)).'")' : 'none',
+            'css' => $style ? trim(file_get_contents($style)) : '',
         ];
     }
 

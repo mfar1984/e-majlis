@@ -1,0 +1,106 @@
+import { Link, router, useForm } from '@inertiajs/react';
+import { useState } from 'react';
+import { inShell, Page } from '../layout';
+import { useMe, useText } from '../lib';
+import { CustomerFields } from '../people';
+import { EventState, moodIcon, money, OrderList, phoneText } from '../sales';
+import type { Contact, EventBrief, OrderRow } from '../sales';
+import { TicketLines } from '../tickets';
+import type { TicketRow } from '../tickets';
+import { Card, Chip, Icon, Sheet, State, TextArea } from '../ui';
+
+type Props = {
+    customer: Contact & { note: string | null; blocked: string | null; joined: string; spent: number };
+    events: EventBrief[] | null;
+    orders: OrderRow[] | null;
+    tickets: TicketRow[] | null;
+    locales: Record<string, string>;
+    deletable: boolean;
+};
+
+export default function Customer({ customer, events, orders, tickets, locales, deletable }: Props) {
+    const { t, format } = useText();
+    const me = useMe();
+    const locked = !me.may('customers.edit');
+    const [asking, setAsking] = useState<'block' | 'delete' | null>(null);
+    const { data, setData, put, processing, errors } = useForm({ name: customer.name, email: customer.email ?? '', phone: phoneText(customer.phone), locale: customer.locale, note: customer.note ?? '' });
+    const block = () => router.post(`/admin/customers/${customer.id}/block`, {}, { preserveScroll: true, onSuccess: () => setAsking(null) });
+
+    return (
+        <Page
+            title={customer.name}
+            about={t('customers.since', { date: format(customer.joined, { day: 'numeric', month: 'long', year: 'numeric' }), spent: money(customer.spent) })}
+            back={{ href: '/admin/customers', label: t('modules.customers.name') }}
+            action={<State kind={customer.blocked ? 'bad' : 'ok'}>{t(customer.blocked ? 'customers.blocked' : 'customers.active')}</State>}
+        >
+            <div className="duo">
+                <div className="stack">
+                    {events && (
+                        <Card
+                            title={t('modules.events.name')}
+                            icon="ring"
+                            aside={me.may('events.add') && !customer.blocked && <Link className="button" href={`/admin/events/create?customer=${customer.id}`}><Icon name="plus" />{t('events.add')}</Link>}
+                        >
+                            <div className="lines">
+                                {events.map((event) => (
+                                    <Link key={event.id} href={`/admin/events/${event.id}`}>
+                                        {event.thumb ? <img className="thumb" src={event.thumb} alt="" /> : <Chip icon={moodIcon(event.mood)} />}
+                                        <span className="words"><b>{event.name}</b><small>{[event.type, event.at ? format(event.at, { day: 'numeric', month: 'long', year: 'numeric' }) : t('orders.no_date')].join(', ')}</small></span>
+                                        <EventState event={event} />
+                                    </Link>
+                                ))}
+                                {events.length === 0 && <p className="nil">{t('customers.no_events')}</p>}
+                            </div>
+                        </Card>
+                    )}
+                    {orders && (
+                        <Card
+                            title={t('modules.orders.name')}
+                            icon="cart"
+                            aside={me.may('orders.add') && !customer.blocked && <Link className="button" href={`/admin/orders/create?customer=${customer.id}`}><Icon name="plus" />{t('orders.add')}</Link>}
+                        >
+                            <OrderList brief="own" orders={orders} empty={t('orders.none')} />
+                        </Card>
+                    )}
+                    {tickets && tickets.length > 0 && <Card title={t('modules.tickets.name')} icon="tick"><TicketLines tickets={tickets} /></Card>}
+                </div>
+                <div className="stack">
+                    <Card title={t('customers.details')} icon="user">
+                        <form
+                            className="box fields narrow"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                put(`/admin/customers/${customer.id}`, { preserveScroll: true, preserveState: 'errors' });
+                            }}
+                        >
+                            <CustomerFields data={data} locales={locales} errors={errors} disabled={locked} onChange={(values) => setData((current) => ({ ...current, ...values }))} />
+                            <TextArea label={t('orders.note')} value={data.note} disabled={locked} error={errors.note} onChange={(value) => setData('note', value)} />
+                            {!locked && <div className="row"><button className="button primary" disabled={processing}>{t('common.save')}</button></div>}
+                        </form>
+                    </Card>
+                    <div className="row">
+                        {customer.phone && <a className="button" href={`https://wa.me/${customer.phone}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" />WhatsApp</a>}
+                        {!locked && (customer.blocked ? (
+                            <button type="button" className="button" onClick={block}><Icon name="check" />{t('customers.unblock')}</button>
+                        ) : (
+                            <button type="button" className="button danger" onClick={() => setAsking('block')}><Icon name="cross" />{t('customers.block')}</button>
+                        ))}
+                        {me.may('customers.delete') && deletable && <button type="button" className="button danger" onClick={() => setAsking('delete')}><Icon name="trash" />{t('common.delete')}</button>}
+                    </div>
+                </div>
+            </div>
+
+            {asking && (
+                <Sheet title={t(asking === 'block' ? 'customers.block' : 'common.delete')} onClose={() => setAsking(null)}>
+                    <p>{t(`customers.${asking}_confirm`, { name: customer.name })}</p>
+                    <div className="row after">
+                        <button type="button" className="button danger primary" onClick={() => (asking === 'block' ? block() : router.delete(`/admin/customers/${customer.id}`))}>{t(asking === 'block' ? 'customers.block' : 'common.delete')}</button>
+                        <button type="button" className="button" onClick={() => setAsking(null)}>{t('common.cancel')}</button>
+                    </div>
+                </Sheet>
+            )}
+        </Page>
+    );
+}
+
+Customer.layout = inShell;

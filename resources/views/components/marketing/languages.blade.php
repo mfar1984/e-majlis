@@ -6,7 +6,7 @@
         <svg class="lang-arrow" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
     </summary>
     <div>
-        @foreach (config('site.locales') as $code => $locale)
+        @foreach (site_locales() as $code => $locale)
             <a href="{{ lcurrent($code) }}" hreflang="{{ $locale['html'] }}" lang="{{ $locale['html'] }}" data-locale="{{ $code }}" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $locale['name'] }}@if ($code === app()->getLocale())<x-marketing.tick />@endif</a>
         @endforeach
     </div>

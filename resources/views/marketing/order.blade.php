@@ -1,0 +1,41 @@
+@php
+    use App\Models\Order;
+    use App\Models\OrderItem;
+    use App\Notifications\Receipt;
+
+    $locale = app()->getLocale();
+    $state = $order->status === Order::PENDING && $payment && request()->boolean('kembali') ? 'checking' : $order->status;
+    $date = $order->event->starts_at?->setTimezone(config('admin.timezone'))->locale($locale);
+@endphp
+<x-layouts.marketing :title="__('receipt.title', ['number' => $order->number])" :index="false">
+    <section class="wrap pt-10 pb-24">
+        <div class="order-box mx-auto max-w-xl">
+            <p class="text-muted">{{ __('receipt.title', ['number' => $order->number]) }}</p>
+            <h1 class="t-2 mt-1 mb-3">{{ $order->event->name }}</h1>
+            <p class="text-muted">{{ __("occasions.{$order->event->type}") }}@if ($date), {{ $date->isoFormat('LL') }}@endif</p>
+            <p class="mt-6 rounded-2xl bg-cream p-4 font-semibold" role="status">{{ __("receipt.state.$state") }}</p>
+            @if (request()->boolean('ralat'))
+                <p class="mt-3 text-terra-deep" role="alert">{{ __('receipt.error') }}</p>
+            @elseif ($order->status === Order::PENDING && $payment?->detail)
+                <p class="mt-3 text-terra-deep">{{ __('receipt.failed') }}</p>
+            @endif
+            <dl class="sum mt-6">
+                @foreach ($order->items as $item)
+                    <div><dt>{{ $item->label($locale) }}</dt><dd>@if ($item->price < $item->list_price)<s>{{ Receipt::money($item->list_price) }}</s> <em>{{ __('receipt.free') }}</em>@else{{ Receipt::money($item->price) }}@endif</dd></div>
+                @endforeach
+                @if ($order->discount)
+                    <div><dt>{{ __('receipt.discount') }}</dt><dd>-{{ Receipt::money($order->discount) }}</dd></div>
+                @endif
+                <div class="total"><dt>{{ __('receipt.total') }}</dt><dd>{{ Receipt::money($order->total) }}</dd></div>
+            </dl>
+            @if ($canPay)
+                <form method="post" action="{{ lroute('tempahan.bayar', ['token' => $order->token]) }}" class="mt-6">
+                    <button class="btn btn-primary w-full">{{ __('receipt.pay', ['total' => Receipt::money($order->total)]) }}</button>
+                </form>
+                <p class="mt-3 t-small text-muted">{{ __('receipt.methods', ['methods' => implode(', ', config('site.payments'))]) }}</p>
+            @elseif ($order->status === Order::PENDING)
+                <p class="mt-6 text-muted">{{ __('receipt.contact') }}</p>
+            @endif
+        </div>
+    </section>
+</x-layouts.marketing>

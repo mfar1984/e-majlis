@@ -1,8 +1,8 @@
 # e-majlis
 
-Kamera tetamu dan album majlis. Buat masa ini repositori ini mengandungi laman utama dalam BM, English dan 中文.
+Kamera tetamu dan album majlis. Repositori ini mengandungi laman utama dalam BM, English dan 中文, serta panel admin di `/admin`.
 
-Laravel 13 (PHP 8.3 ke atas), Blade, Tailwind CSS 4, Alpine.js dan Vite.
+Laravel 13 (PHP 8.3 ke atas) dan Vite. Laman utama: Blade, Tailwind CSS 4 dan Alpine.js. Panel admin: React, TypeScript dan Inertia.
 
 ## Jalankan di komputer
 
@@ -11,11 +11,35 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
+php artisan migrate
 npm run build
 php artisan serve
 ```
 
-Ujian: `php artisan test`
+Ujian: `php artisan test`. Semakan TypeScript: `npm run types`.
+
+## Panel admin
+
+Daftarkan Administrator pertama, kemudian buka pautan yang dipaparkan untuk memilih kata laluan:
+
+```sh
+php artisan admin:create
+```
+
+Arahan yang sama dengan e-mel yang sama memulihkan akses jika Administrator terlupa kata laluan.
+
+- Bahasa lalai ialah English. Setiap staf boleh memilih BM.
+- Akaun staf (`staff`) berasingan daripada akaun pelanggan (`users`).
+- Menu, tab dan matrix kebenaran datang daripada `config/admin.php`. Tukar `ready` kepada `true` apabila sesuatu modul siap.
+- Settings dan Integrations disimpan dalam jadual `settings` dan mengatasi nilai `.env` melalui `app/Support/Settings.php`. Kod lain hanya membaca `config()`.
+- Kunci CHIP, R2, SMTP dan WhatsApp disulitkan dengan `APP_KEY`. Jika `APP_KEY` ditukar, kunci itu perlu dimasukkan semula.
+- `storage/app/private/settings.json` ialah salinan jadual `settings` supaya laman utama tidak memerlukan pangkalan data. Padam fail itu selepas memulihkan pangkalan data daripada sandaran, dan ia dibina semula.
+- Kad dan tema yang diubah dalam panel disimpan dalam `public/koleksi-kad-panel/` (tidak masuk git) dan mengatasi `public/koleksi-kad/`. Folder ini perlu disandarkan bersama pangkalan data.
+- Wang disimpan dalam sen. Semua perubahan status tempahan dan bayaran melalui `app/Support/Sales.php`.
+- Hak sesuatu majlis (kamera, tempoh album, skrin dewan) dikira semula daripada tempahan berbayar oleh `Event::refreshRights()`.
+- Bayaran ujian CHIP ditanda `is_test` dan tidak dikira dalam angka jualan di Overview.
+- Setiap laluan dalam `routes/admin.php` menyemak kebenaran di pelayan melalui `can.do:modul.tindakan`.
+- Setiap perubahan data mesti direkodkan dengan `App\Support\Audit`.
 
 ## Di mana mengubah apa
 
@@ -30,12 +54,16 @@ Ujian: `php artisan test`
 | Warna, fon dan animasi | `resources/css/app.css` |
 | Kamera demo dan interaksi | `resources/js/` |
 | Laluan awam | `routes/marketing.php` |
+| Panel admin: skrin, rupa dan teks | `resources/js/admin/`, `resources/css/admin.css`, `lang/{en,ms}/admin.php` |
 
 Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SSM]`.
 
 ## Belum siap
 
-- Ringkasan tempahan kad belum menghantar apa-apa. Akaun, bayaran CHIP dan tetapan harga di backend belum dibina.
+- Panel admin: hanya Promotions belum dibina.
+- CHIP, R2, SMTP dan WhatsApp belum pernah diuji dengan akaun sebenar. Masukkan kuncinya dalam Integrations. Selagi SMTP belum disambungkan, pautan jemputan staf, resit dan balasan tiket perlu disalin dan dihantar sendiri.
+- Butang bayar pada halaman tempahan kad belum dibuka. Staf boleh membuat tempahan dalam panel dan menghantar pautan bayarannya kepada pelanggan.
+- Pelanggan belum boleh log masuk, dan halaman RSVP serta muat naik gambar tetamu belum ada. Staf boleh menambah RSVP dalam panel.
 - Halaman tempahan, korporat, rakan niaga, semakan tempahan, hubungi dan polisi masih halaman "sedang disediakan" (`site.upcoming`).
 - Nota suara hanya paparan contoh. Rakaman sebenar belum ada.
 - Babak hero ialah animasi, menunggu video sebenar.
@@ -46,3 +74,12 @@ Maklumat syarikat yang kosong dipaparkan dalam kurungan siku, contohnya `[No. SS
 
 Tetapkan document root domain kepada folder `public`. `public/build` tidak disimpan dalam Git, jadi jalankan `npm run build` di pelayan atau muat naik folder itu selepas membinanya.
 Selepas mengubah `.env`, jalankan `php artisan optimize`.
+Tambah satu cron job setiap minit supaya tempahan yang tidak dibayar dibatalkan dan rekod webhook lama dibuang:
+
+```sh
+* * * * * cd /home/AKAUN/e-majlis && php artisan schedule:run >/dev/null 2>&1
+```
+
+Selepas domain sudah HTTPS dan kunci CHIP disimpan, buka Transactions, tab CHIP webhook, dan tekan butang sambung. Satu tekan mendaftarkan webhook dengan CHIP.
+Jalankan `php artisan migrate --force` selepas setiap kemas kini, dan gunakan `SESSION_SECURE_COOKIE=true` apabila domain sudah HTTPS.
+Jika domain melalui proksi Cloudflare, tetapkan proksi dipercayai dahulu (`trustProxies` dalam `bootstrap/app.php`), supaya log dan had log masuk melihat IP sebenar.

@@ -1,0 +1,215 @@
+import { useForm, usePage } from '@inertiajs/react';
+import type { ReactNode } from 'react';
+import { inShell, Page } from '../layout';
+import { useMe, useText } from '../lib';
+import type { Shared } from '../types';
+import { Avatar, Card, Field, Icon, Select, Switch, Tabs, TextArea } from '../ui';
+
+const TABS = ['general', 'company', 'languages', 'email'] as const;
+
+type Tab = (typeof TABS)[number];
+type General = { name: string; whatsapp: string | null; tiktok: string | null; instagram: string | null; maintenance: boolean };
+type Company = Record<'company' | 'ssm' | 'address' | 'email' | 'hours', string | null>;
+type Languages = { default_locale: string; hidden_locales: string[] };
+type Email = { from_name: string | null; from_address: string | null; reply_to: string | null };
+type Values = General | Company | Languages | Email;
+
+/** Borang di kiri, kesan atau pratontonnya di kanan. */
+function Frame({ tab, processing, main, side, submit }: { tab: Tab; processing: boolean; main: ReactNode; side: ReactNode; submit: () => void }) {
+    const { t } = useText();
+    const mayEdit = useMe().may('settings.edit');
+
+    return (
+        <form
+            className="duo"
+            onSubmit={(event) => {
+                event.preventDefault();
+                submit();
+            }}
+        >
+            <Card title={t(`settings.tabs.${tab}`)} icon="cog" footer={mayEdit ? undefined : <span>{t('settings.read_only')}</span>}>
+                <div className="box">
+                    {main}
+                    {mayEdit && (
+                        <div className="row" style={{ marginTop: 18 }}>
+                            <button className="button primary" disabled={processing}>{t('common.save')}</button>
+                        </div>
+                    )}
+                </div>
+            </Card>
+            {side}
+        </form>
+    );
+}
+
+/** Kunci borang bagi staf yang hanya boleh melihat. */
+const useLocked = () => !useMe().may('settings.edit');
+
+function GeneralTab({ values }: { values: General }) {
+    const { t } = useText();
+    const locked = useLocked();
+    const { data, setData, put, processing, errors } = useForm(values);
+
+    return (
+        <Frame
+            tab="general"
+            processing={processing}
+            submit={() => put('/admin/settings/general', { preserveScroll: true, preserveState: 'errors' })}
+            main={
+                <div className="fields columns-2">
+                    <Field label={t('settings.name')} required maxLength={40} disabled={locked} value={data.name} error={errors.name} onChange={(event) => setData('name', event.target.value)} />
+                    <Field label={t('settings.whatsapp')} type="tel" disabled={locked} hint={t('settings.whatsapp_hint')} value={data.whatsapp ?? ''} error={errors.whatsapp} onChange={(event) => setData('whatsapp', event.target.value)} />
+                    <Field label={t('settings.tiktok')} type="url" disabled={locked} hint={t('settings.link_hint')} value={data.tiktok ?? ''} error={errors.tiktok} onChange={(event) => setData('tiktok', event.target.value)} />
+                    <Field label={t('settings.instagram')} type="url" disabled={locked} hint={t('settings.link_hint')} value={data.instagram ?? ''} error={errors.instagram} onChange={(event) => setData('instagram', event.target.value)} />
+                </div>
+            }
+            side={
+                <Card title={t('settings.public')} icon="globe">
+                    <div className="box">
+                        <Switch label={t('settings.maintenance')} about={t('settings.maintenance_about')} disabled={locked} checked={data.maintenance} onChange={(on) => setData('maintenance', on)} />
+                    </div>
+                </Card>
+            }
+        />
+    );
+}
+
+function CompanyTab({ values }: { values: Company }) {
+    const { t } = useText();
+    const { site } = usePage<Shared>().props;
+    const locked = useLocked();
+    const { data, setData, put, processing, errors } = useForm(values);
+
+    return (
+        <Frame
+            tab="company"
+            processing={processing}
+            submit={() => put('/admin/settings/company', { preserveScroll: true, preserveState: 'errors' })}
+            main={
+                <div className="fields columns-2">
+                    <Field label={t('settings.company')} maxLength={120} disabled={locked} value={data.company ?? ''} error={errors.company} onChange={(event) => setData('company', event.target.value)} />
+                    <Field label={t('settings.ssm')} maxLength={60} disabled={locked} value={data.ssm ?? ''} error={errors.ssm} onChange={(event) => setData('ssm', event.target.value)} />
+                    <div className="whole">
+                        <TextArea label={t('settings.address')} disabled={locked} value={data.address ?? ''} error={errors.address} onChange={(value) => setData('address', value)} />
+                    </div>
+                    <Field label={t('settings.email')} type="email" disabled={locked} value={data.email ?? ''} error={errors.email} onChange={(event) => setData('email', event.target.value)} />
+                    <Field label={t('settings.hours')} maxLength={120} disabled={locked} placeholder={t('settings.hours_example')} value={data.hours ?? ''} error={errors.hours} onChange={(event) => setData('hours', event.target.value)} />
+                </div>
+            }
+            side={
+                <Card title={t('settings.footer')} icon="eye">
+                    <div className="box">
+                        <p className="note" style={{ margin: 0 }}>{t('settings.footer_about')}</p>
+                        <div className="footer-preview">
+                            <b>{site.name}</b>
+                            {(['company', 'ssm', 'address', 'email', 'hours'] as const).map((key) => (
+                                <span key={key} className={data[key] ? '' : 'empty'}>{data[key] || `[${t(`settings.${key}`)}]`}</span>
+                            ))}
+                        </div>
+                    </div>
+                </Card>
+            }
+        />
+    );
+}
+
+function LanguagesTab({ values, siteLocales }: { values: Languages; siteLocales: Record<string, string> }) {
+    const { t } = useText();
+    const { locales } = usePage<Shared>().props;
+    const locked = useLocked();
+    const { data, setData, put, processing, errors } = useForm(values);
+
+    return (
+        <Frame
+            tab="languages"
+            processing={processing}
+            submit={() => put('/admin/settings/languages', { preserveScroll: true, preserveState: 'errors' })}
+            main={
+                <>
+                    <Select label={t('settings.default_locale')} disabled={locked} value={data.default_locale} error={errors.default_locale} onChange={(value) => setData('default_locale', value)}>
+                        {Object.entries(locales).map(([code, name]) => (
+                            <option key={code} value={code}>{name}</option>
+                        ))}
+                    </Select>
+                    <small>{t('settings.default_locale_hint')}</small>
+                </>
+            }
+            side={
+                <Card title={t('settings.site_locales')} icon="globe" footer={<span>{t('settings.site_locales_about')}</span>}>
+                    <div className="box">
+                        {Object.entries(siteLocales).map(([code, name]) => (
+                            <Switch
+                                key={code}
+                                label={name}
+                                about={code === 'ms' ? t('settings.always_on') : undefined}
+                                disabled={locked || code === 'ms'}
+                                checked={!data.hidden_locales.includes(code)}
+                                onChange={(on) => setData('hidden_locales', on ? data.hidden_locales.filter((other) => other !== code) : [...data.hidden_locales, code])}
+                            />
+                        ))}
+                    </div>
+                </Card>
+            }
+        />
+    );
+}
+
+function EmailTab({ values }: { values: Email }) {
+    const { t } = useText();
+    const locked = useLocked();
+    const { data, setData, put, processing, errors } = useForm(values);
+
+    return (
+        <Frame
+            tab="email"
+            processing={processing}
+            submit={() => put('/admin/settings/email', { preserveScroll: true, preserveState: 'errors' })}
+            main={
+                <div className="fields columns-2">
+                    <Field label={t('settings.from_name')} required maxLength={80} disabled={locked} value={data.from_name ?? ''} error={errors.from_name} onChange={(event) => setData('from_name', event.target.value)} />
+                    <Field label={t('settings.from_address')} type="email" required disabled={locked} hint={t('settings.from_address_hint')} value={data.from_address ?? ''} error={errors.from_address} onChange={(event) => setData('from_address', event.target.value)} />
+                    <Field label={t('settings.reply_to')} type="email" disabled={locked} hint={t('settings.reply_to_hint')} value={data.reply_to ?? ''} error={errors.reply_to} onChange={(event) => setData('reply_to', event.target.value)} />
+                </div>
+            }
+            side={
+                <Card title={t('settings.preview')} icon="mail" footer={<span>{t('settings.preview_about')}</span>}>
+                    <div className="box">
+                        <div className="mail-preview" style={{ marginTop: 0 }}>
+                            <Avatar name={data.from_name || '?'} />
+                            <span>
+                                <b>{data.from_name}</b>
+                                <small>{data.from_address}</small>
+                                {t('settings.preview_subject')}
+                            </span>
+                        </div>
+                    </div>
+                </Card>
+            }
+        />
+    );
+}
+
+export default function Settings({ tab, values, siteLocales }: { tab: Tab; values: Values; siteLocales: Record<string, string> }) {
+    const { t } = useText();
+
+    return (
+        <Page
+            title={t('modules.settings.name')}
+            about={t('modules.settings.about')}
+            tabs={<Tabs current={tab} items={TABS.map((key) => ({ key, label: t(`settings.tabs.${key}`), href: `/admin/settings?tab=${key}` }))} />}
+        >
+            {tab === 'general' && (values as General).maintenance && (
+                <p className="warning">
+                    <Icon name="alert" />
+                    {t('settings.maintenance_on')}
+                </p>
+            )}
+            {tab === 'general' && <GeneralTab key={tab} values={values as General} />}
+            {tab === 'company' && <CompanyTab key={tab} values={values as Company} />}
+            {tab === 'languages' && <LanguagesTab key={tab} values={values as Languages} siteLocales={siteLocales} />}
+            {tab === 'email' && <EmailTab key={tab} values={values as Email} />}
+        </Page>
+    );
+}
+
+Settings.layout = inShell;

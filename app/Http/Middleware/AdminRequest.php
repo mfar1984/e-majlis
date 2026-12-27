@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Bahasa panel (English secara lalai) dan pengepala keselamatan untuk semua halaman /admin.
+ */
+class AdminRequest
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $locale = $request->user('staff')?->locale ?? $request->session()->get('admin_locale');
+        $locales = config('admin.locales');
+
+        app()->setLocale(isset($locales[$locale]) ? $locale : config('admin.default_locale'));
+
+        $response = $next($request);
+
+        $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        $response->headers->set('X-Frame-Options', 'DENY');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        $response->headers->set('Referrer-Policy', 'same-origin');
+        $response->headers->set('Cache-Control', 'no-store, private');
+
+        return $response;
+    }
+}

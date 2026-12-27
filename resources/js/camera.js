@@ -4,13 +4,13 @@ const FILM = 15;
 const ZOOM = 1.18;
 
 /** Telefon yang boleh diseret di atas gambar dewan. Skrinnya menunjukkan apa yang berada di belakangnya. */
-export default () => {
+export default (tone) => {
     // Dikekalkan di luar data Alpine supaya tidak dibungkus sebagai proxy reaktif.
     const photo = new Image();
     let x = 0, y = 0, held = null, touched = false, box = null;
 
     return {
-        left: FILM, tone: 'warm',
+        left: FILM, tone,
         get count() {
             return `${Math.min(FILM, FILM + 1 - this.left)}/${FILM}`;
         },

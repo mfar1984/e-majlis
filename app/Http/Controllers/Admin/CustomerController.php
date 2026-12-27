@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Customer;
+use App\Models\Event;
+use App\Models\Payment;
+use App\Support\Audit;
+use App\Support\Csv;
+use App\Support\People;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class CustomerController extends Controller
+{
+    public function index(Request $request): Response
+    {
+        return Inertia::render('Customers', [
+            'tab' => $this->tab($request),
+            'query' => (string) $request->string('q'),
+            'counts' => ['all' => Customer::query()->count(), 'blocked' => Customer::query()->whereNotNull('blocked_at')->count()],
+            'customers' => Paging::of($this->query($request)->with(['events' => fn ($events) => $events->latest('id')])->paginate(50)->withQueryString(), fn (Customer $customer) => [
+                ...People::contact($customer),
+                'event' => $customer->events->first()?->name,
+                'events' => $customer->events->count(),
+                'spent' => $this->spent($customer),
+                'joined' => $customer->created_at->toIso8601String(),
+                'blocked' => $customer->blocked_at !== null,
+            ]),
+            'locales' => $this->locales(),
+        ]);
+    }
+
+    public function export(Request $request): StreamedResponse
+    {
+        Audit::security('customers_exported', $this->tab($request));
+
+        return Csv::download('customers', ['name', 'email', 'phone', 'language', 'events', 'spent_rm', 'joined', 'blocked'],
+            $this->query($request)->withCount('events')->lazy(500)->map(fn (Customer $customer) => [
+                $customer->name, $customer->email, $customer->phone, $customer->locale, $customer->events_count, $this->spent($customer) / 100,
+                Csv::time($customer->created_at), $customer->blocked_at ? 'yes' : '',
+            ]));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $customer = Customer::query()->create(People::customer($request));
+        Audit::activity('customer_created', $customer->name);
+        Inertia::flash('done', 'saved');
+
+        return to_route('admin.customers.show', $customer);
+    }
+
+    public function show(Request $request, Customer $customer): Response
+    {
+        $staff = $request->user('staff');
+        $this->sums($query = Customer::query()->whereKey($customer->id));
+
+        return Inertia::render('Customer', [
+            'customer' => [
+                ...People::contact($customer),
+                'note' => $customer->note,
+                'blocked' => $customer->blocked_at?->toIso8601String(),
+                'joined' => $customer->created_at->toIso8601String(),
+                'spent' => $this->spent($query->first()),
+            ],
+            'events' => $staff->allows('events.view') ? $customer->events()->orderByDesc('starts_at')->get()->map(fn (Event $event) => People::brief($event)) : null,
+            'orders' => $staff->allows('orders.view') ? $customer->orders()->with(['customer', 'event', 'items'])->orderByDesc('id')->get()->map(OrderController::row(...)) : null,
+            'tickets' => $staff->allows('tickets.view') ? $customer->tickets()->latest('last_at')->limit(10)->get()->map(TicketController::row(...)) : null,
+            'locales' => $this->locales(),
+            'deletable' => ! $customer->events()->exists() && ! $customer->orders()->exists(),
+        ]);
+    }
+
+    public function update(Request $request, Customer $customer): RedirectResponse
+    {
+        $fields = ['name', 'email', 'phone', 'locale', 'note'];
+        $before = $customer->only($fields);
+        $customer->update([...People::customer($request, $customer), ...$request->validate(['note' => ['nullable', 'string', 'max:2000']])]);
+
+        if ($changes = Audit::diff($before, $customer->only($fields))) {
+            Audit::activity('customer_updated', $customer->name, $changes);
+        }
+
+        Inertia::flash('done', 'saved');
+
+        return back();
+    }
+
+    /**
+     * Pelanggan yang disekat tidak boleh membuat tempahan baharu. Majlis yang sudah dibayar tidak terjejas.
+     */
+    public function block(Customer $customer): RedirectResponse
+    {
+        $customer->forceFill(['blocked_at' => $customer->blocked_at ? null : now()])->save();
+        Audit::activity($customer->blocked_at ? 'customer_blocked' : 'customer_unblocked', $customer->name);
+        Inertia::flash('done', $customer->blocked_at ? 'blocked' : 'unblocked');
+
+        return back();
+    }
+
+    public function destroy(Customer $customer): RedirectResponse
+    {
+        if ($customer->events()->exists() || $customer->orders()->exists()) {
+            throw ValidationException::withMessages(['customer' => __('admin.customers.keep')]);
+        }
+
+        $customer->delete();
+        Audit::activity('customer_deleted', $customer->name);
+        Inertia::flash('done', 'deleted');
+
+        return to_route('admin.customers');
+    }
+
+    private function tab(Request $request): string
+    {
+        return $request->query('tab') === 'blocked' ? 'blocked' : 'all';
+    }
+
+    /**
+     * @return Builder<Customer>
+     */
+    private function query(Request $request): Builder
+    {
+        $text = trim((string) $request->string('q'));
+        $query = Customer::query()
+            ->when($this->tab($request) === 'blocked', fn (Builder $query) => $query->whereNotNull('blocked_at'))
+            ->when($text, fn (Builder $query) => $query->where(fn (Builder $query) => $query
+                ->whereAny(['name', 'email', 'phone'], 'like', "%$text%")
+                ->when(Customer::normalise($text), fn (Builder $query, string $phone) => $query->orWhere('phone', 'like', "%$phone%"))
+                ->orWhereHas('events', fn (Builder $event) => $event->where('name', 'like', "%$text%"))))
+            ->orderByDesc('id');
+        $this->sums($query);
+
+        return $query;
+    }
+
+    /**
+     * @param  Builder<Customer>  $query
+     */
+    private function sums(Builder $query): void
+    {
+        $query->withSum(['payments as received' => fn (Builder $payments) => $payments->incoming()->where('payments.status', Payment::DONE)], 'amount')
+            ->withSum(['payments as returned' => fn (Builder $payments) => $payments->refund()->where('payments.status', Payment::DONE)], 'amount');
+    }
+
+    private function spent(Customer $customer): int
+    {
+        return (int) $customer->received - (int) $customer->returned;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function locales(): array
+    {
+        return array_map(fn (array $locale) => $locale['name'], config('site.locales'));
+    }
+}

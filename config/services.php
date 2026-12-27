@@ -35,4 +35,20 @@ return [
         ],
     ],
 
+    // Nilai dari panel admin (Integrations) mengatasi nilai .env di bawah.
+    'chip' => [
+        'url' => 'https://gate.chip-in.asia/api/v1',
+        'brand_id' => env('CHIP_BRAND_ID'),
+        'secret' => env('CHIP_SECRET_KEY'),
+        // Diisi oleh panel apabila webhook didaftarkan dengan CHIP.
+        'webhook_id' => null,
+        'webhook_key' => null,
+    ],
+
+    'whatsapp' => [
+        'url' => 'https://graph.facebook.com/v26.0',
+        'phone_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'token' => env('WHATSAPP_TOKEN'),
+    ],
+
 ];
